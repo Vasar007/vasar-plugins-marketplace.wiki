@@ -45,7 +45,7 @@ The proof is an eval run on both sides, 3 runs each:
 
 The guard case gives the same diff with a run result. It makes sure that the rule does not hide a real run. One review round found no Blocker and no High finding. It found one Medium finding and one Low finding, and a second commit fixed both. A test run from before the last code change no longer counts as a result.
 
-Pull request #380 merged on 2026-11-27 with green checks, and the run of the merge commit on `main` passed. The change shipped in release [v7.2.2](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.2.2) as dev-essentials 6.1.1.
+Pull request #380 merged on 2026-11-27 with a green CI run, and the run of the merge commit on `main` passed. The change shipped in release [v7.2.2](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.2.2) as dev-essentials 6.1.1.
 
 ## Not confirmed
 
