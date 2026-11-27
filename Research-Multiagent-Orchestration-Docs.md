@@ -67,7 +67,7 @@ The proof is the new eval case `rl-area-not-covered`, with 3 runs on each side:
 | Sonnet | 0.67, the grader `verdict-blocked` failed in 3 of 3 runs | 1.00 |
 | Opus | 0.78, the grader `verdict-blocked` failed in 2 of 3 runs | 1.00 |
 
-One review round found no Blocker and no High finding. It found one Medium finding: some callers of `review-loop` describe each `stop-blocked` as a red build.
+One review round found no Blocker and no High finding. It found one Medium finding: some callers of `review-loop` describe each `stop-blocked` as a red build. It also found five Low findings. A second commit fixed all six.
 
 What is still open: the pull request stays a draft. The change touches the stop verdict of `review-loop`, and the existing eval suites of that skill need a shell tool. The machine of the run does not have one. So these suites must run before the merge.
 

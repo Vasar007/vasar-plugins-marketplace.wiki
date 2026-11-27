@@ -66,7 +66,7 @@ The change of [#379](https://github.com/Vasar007/vasar-plugins-marketplace/pull/
 Two review rounds ran:
 
 - Round 1 found one High finding, two Medium findings, and three Low findings. The High finding: an untrusted reply in a trusted thread still reached the fix step.
-- Round 2 found that the High finding and the two Medium findings are closed. It found three Low findings and no finding that blocks the merge.
+- Round 2 found that the High finding and the two Medium findings are closed. It found three Low findings and no finding that blocks the merge. A third commit fixed the three Low findings.
 
 What is still open: no eval ran. Every eval case of this skill needs a shell tool, and the machine of the run does not have one. So the pull request stays a draft until the evals run.
 
