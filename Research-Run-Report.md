@@ -9,7 +9,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Changes](#changes): the pull requests #380, #378, #379, and #384 are merged, in the releases v7.2.2 to v7.5.0.
 - [Evals](#evals): each change has a case that fails at the base and passes at the head. The suites that load the changed files hold.
 - [What the evals taught](#what-the-evals-taught): one planned rule showed no gap and left its change.
-- [Open points](#open-points-for-the-maintainer): five candidates, two new issues, and the choices that the run made alone.
+- [Open points](#open-points-for-the-maintainer): the decisions on the five candidates, two new issues, and the choices that the run made alone.
 
 ## Sources
 
@@ -117,7 +117,8 @@ The judge was a model of the Sonnet family. The first part of the run cost about
 
 ## Open points for the maintainer
 
-- Say "do" or "drop" for the five candidates: V7, M1, P3, P14, and U30.
+- The maintainer decided each candidate on 2026-11-27. V7, P3, and P14 get a change. M1 and U30 get a base probe first. The title rule of the finish steps comes back with its case as a guard. The reason: the title form of a model can change between versions. `feature-pipeline` gets a pointer to the template rule of `compose-pr` in the same change.
+- Four sources of the list of the maintainer are not analyzed yet. A later research run reads them.
 - Two new issues are open. [#381](https://github.com/Vasar007/vasar-plugins-marketplace/issues/381): the eval fixtures of the review threads do not have the shape that the GitHub MCP server returns. [#383](https://github.com/Vasar007/vasar-plugins-marketplace/issues/383): the stale base branch of the eval wrapper.
 - One deferred review finding of #384: `feature-pipeline` has its own template rule, so it can write another description than `compose-pr` for one repository.
 
