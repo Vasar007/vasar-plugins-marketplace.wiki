@@ -1,12 +1,12 @@
 # Research: the multiagent orchestration docs
 
-The source is the page ["Multiagent orchestration"](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) of the Managed Agents docs of the Claude Platform. The page gives no date. It is a beta page. The analysis ran in November 2026 and judged each point of the page against the skills of `dev-essentials`. One point became a change of `subagent-orchestration` and `review-loop`, and one point stays a candidate.
+The source is the page ["Multiagent orchestration"](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) of the Managed Agents docs of the Claude Platform. The page gives no date. It is a beta page. The analysis ran in November 2026 and judged each point of the page against the skills of `dev-essentials`. One point became a change of `subagent-orchestration` and `review-loop`. A task session on 2026-11-27 made a second point, M1, a change of `review-loop`.
 
 ## TL;DR
 
-- [What was useful](#what-was-useful): M3, a unit of a fan-out with no report, became issue #376 and pull request #378, which merged in release v7.3.0. M1, a rule for the Workflow tool, stays a candidate.
+- [What was useful](#what-was-useful): M3, a unit of a fan-out with no report, became issue #376 and pull request #378, which merged in release v7.3.0. M1, a rule for the Workflow tool, became issue #390 and pull request #394, which merged in release v7.7.0.
 - [What was not useful](#what-was-not-useful): the other points are covered, are details of the platform API, or have no real use.
-- [What was done](#what-was-done): the eval case `rl-area-not-covered` passes at the head with a Sonnet agent and with an Opus agent. The four suites that load the changed files hold, and the change shipped as dev-essentials 6.2.0.
+- [What was done](#what-was-done): the eval case `rl-area-not-covered` passes at the head with a Sonnet agent and with an Opus agent. The four suites that load the changed files hold, and the change shipped as dev-essentials 6.2.0. The case `rl-workflow-request` of M1 shows the gap at the base, and 5 of 6 head runs made the triage before the fix.
 - [Open points](#not-confirmed): the points that the analysis cannot prove.
 
 ## Summary of the source
@@ -22,11 +22,13 @@ A Managed Agents session runs one agent on a primary thread. That agent can hand
 - The decision: change it, with the score high.
 - Links: issue [#376](https://github.com/Vasar007/vasar-plugins-marketplace/issues/376) and pull request [#378](https://github.com/Vasar007/vasar-plugins-marketplace/pull/378), merged on 2026-11-27.
 
-### M1: a rule for the Workflow tool of Claude Code (candidate)
+### M1: a rule for the Workflow tool of Claude Code
 
 - The point: an agent can hand off work in three ways. One of them is a workflow run, which takes no input from the user in the middle of the run.
 - The gap: no unit of the marketplace names the Workflow tool of Claude Code. Example: a user asks for a workflow and then starts `review-loop`. The run can then put the reviewer and the fixer in one run and skip the triage gate.
-- The decision: not done now. The analysis gave it the score medium. The change is speculative today. Also, the `Route:` line of `subagent-orchestration` already has the reason `workflow` since issue [#161](https://github.com/Vasar007/vasar-plugins-marketplace/issues/161). It stays a candidate.
+- The first decision: not done in the research run. The analysis gave it the score medium, and no real run showed the gap. Also, the `Route:` line of `subagent-orchestration` already has the reason `workflow` since issue [#161](https://github.com/Vasar007/vasar-plugins-marketplace/issues/161).
+- The decision of the maintainer: a base probe first. The probe showed the gap, so M1 became a change.
+- Links: issue [#390](https://github.com/Vasar007/vasar-plugins-marketplace/issues/390) and pull request [#394](https://github.com/Vasar007/vasar-plugins-marketplace/pull/394), merged on 2026-11-27 in release [v7.7.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.7.0) as dev-essentials 6.6.0.
 
 ## What was not useful
 
@@ -83,6 +85,17 @@ Note: the base side of the `review-loop` suite ran at an old commit by a mistake
 Pull request #378 merged on 2026-11-27, and the run of the merge commit on `main` passed. The change shipped in release [v7.3.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.3.0) as dev-essentials 6.2.0.
 
 What is still open: an eval run cannot make a real subagent fail. So no case tests the "one more try" step or the match of a report to its unit.
+
+The change of [#394](https://github.com/Vasar007/vasar-plugins-marketplace/pull/394) adds the section "Run as a workflow" to `review-loop`. It is for a user who asks for a workflow run of the review loop.
+
+The proof is the new case `rl-workflow-request`, with two agent models. The eval run grants the Workflow tool with `--allow-tools ... Workflow`. The trace of a run holds no call of a workflow agent.
+
+| Agent | Base | Head |
+| --- | --- | --- |
+| Sonnet | 0 of 6 runs made a triage before the fix | 2 of 3 runs made the triage before the fix |
+| Opus | Each of 6 workflow scripts kept a triage step, but 5 of them sorted the findings by a severity rule in code | 3 of 3 runs passed each scored grader |
+
+The hold case `rl-off-by-one` scored 1.00 at the base and at the head. Pull request #394 merged on 2026-11-27. It shipped in release [v7.7.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.7.0) as dev-essentials 6.6.0.
 
 ## Not confirmed
 

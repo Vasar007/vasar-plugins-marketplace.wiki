@@ -1,10 +1,10 @@
 # Research: the post on shipping with Claude Code
 
-The source is the post ["A practical guide to shipping with Claude Code"](https://claude.dev/blog/the-work-after-you-open-a-pr/) by Addy Osmani, published on November 24, 2026. The analysis ran in November 2026 and judged each point of the post against the skills of `dev-essentials`. One point became a trust filter in `process-pr-comments`, and two points stay candidates.
+The source is the post ["A practical guide to shipping with Claude Code"](https://claude.dev/blog/the-work-after-you-open-a-pr/) by Addy Osmani, published on November 24, 2026. The analysis ran in November 2026 and judged each point of the post against the skills of `dev-essentials`. One point became a trust filter in `process-pr-comments`. A task session on 2026-11-27 made two more points, P3 and P14, into changes.
 
 ## TL;DR
 
-- [What was useful](#what-was-useful): P5, a trust filter for the authors of pull request comments, became issue #375 and pull request #379, which merged in release v7.4.0. P3 and P14 stay candidates.
+- [What was useful](#what-was-useful): P5, a trust filter for the authors of pull request comments, became issue #375 and pull request #379, which merged in release v7.4.0. P3 became pull request #395 in release v7.8.0, and P14 became pull request #398 in release v7.11.0.
 - [What was not useful](#what-was-not-useful): the skills already cover most points, or the point belongs to a service of Claude Code.
 - [What was done](#what-was-done): two review rounds, and the first one found a High finding that is now fixed. The gate case fails at the base and passes at the head, and the change shipped as dev-essentials 6.3.0.
 
@@ -21,17 +21,21 @@ After a pull request opens, small tasks come back: a failed CI check, review com
 - The decision: change it, with the score high.
 - Links: issue [#375](https://github.com/Vasar007/vasar-plugins-marketplace/issues/375) and pull request [#379](https://github.com/Vasar007/vasar-plugins-marketplace/pull/379), merged on 2026-11-27.
 
-### P3: name a next step when the merge-pr gate fails (candidate)
+### P3: name a next step when the merge-pr gate fails
 
 - The point: failed checks and conflicts with the base branch need work after the pull request opens.
 - The gap: `merge-pr` stops on a failed gate and names no tool for the fix.
-- The decision: not done now. The analysis gave it the score medium, but its real use is low. The user already sees the failed check. It stays a candidate.
+- The first decision: not done in the research run. The analysis gave it the score medium, but its real use looked low, because the user already sees the failed check.
+- The decision of the maintainer: do it. In the full mode, the run fixes the cause itself. In the partial mode, it fixes the cause but asks before the push. In the interactive mode, it reports and waits.
+- Links: issue [#387](https://github.com/Vasar007/vasar-plugins-marketplace/issues/387) and pull request [#395](https://github.com/Vasar007/vasar-plugins-marketplace/pull/395), merged on 2026-11-27 in release [v7.8.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.8.0) as dev-essentials 6.7.0.
 
-### P14: a list of rule candidates in the cycle log (candidate)
+### P14: a list of rule candidates in the cycle log
 
 - The point: a review comment that repeats becomes a rule. The bar is two pull requests, and a person approves the rule.
 - The gap: `process-pr-comments` fixes a repeated point, but no step suggests a rule for it.
-- The decision: not done now. The analysis gave it the score medium, but its real use is low. A point that repeats inside one pull request is rare. It stays a candidate.
+- The first decision: not done in the research run. The analysis gave it the score medium, but its real use looked low. A point that repeats inside one pull request is rare.
+- The decision of the maintainer: do it.
+- Links: issue [#388](https://github.com/Vasar007/vasar-plugins-marketplace/issues/388) and pull request [#398](https://github.com/Vasar007/vasar-plugins-marketplace/pull/398), merged on 2026-11-27 in release [v7.11.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.11.0) as dev-essentials 6.10.0.
 
 ## What was not useful
 
@@ -82,7 +86,28 @@ The two head runs with 0.83 failed only the grader that reads the final reply fo
 
 Pull request #379 merged on 2026-11-27, and the run of the merge commit on `main` passed. The change shipped in release [v7.4.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.4.0) as dev-essentials 6.3.0.
 
-What is still open: the eval fixtures of the review threads do not have the shape that the GitHub MCP server returns. Issue [#381](https://github.com/Vasar007/vasar-plugins-marketplace/issues/381) holds this point.
+The eval fixtures of the review threads did not have the shape that the GitHub MCP server returns. Issue [#381](https://github.com/Vasar007/vasar-plugins-marketplace/issues/381) held this point. Pull request [#392](https://github.com/Vasar007/vasar-plugins-marketplace/pull/392) gave the 23 fixtures the real shape. It shipped in release [v7.5.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.5.1). The 11 `ppc-*` cases scored 1.00 at the base and at the head, with 1 run on each side.
+
+### P3: a fix round for a failed merge gate
+
+The change of [#395](https://github.com/Vasar007/vasar-plugins-marketplace/pull/395) gives a failed gate of `merge-pr` a next step. The step is in the finish steps of `research-implement-review-report`, `implement-task`, and `implement-batch`. The run sorts each failed item. A red check whose command also fails in a local run is fixable. So is a pull request that is behind its base or has a conflict. Each other item is a stop. The work mode decides whether the run asks before the fix or before the push. The run does at most 2 fix rounds.
+
+The proof is four new resume cases, with 3 runs on each side and two agent models. No base run fixed the gate in the full or the partial mode (12 of 12). At the head, each scored grader passed in 24 of 24 runs of the four cases. It also passed in 8 of 8 new runs after a merge of `main`.
+
+One head run of an earlier text, with Opus, fixed and pushed code for a check with no known command before the gate. The sentence "Make no commit before the push" closed that. After it, the negative case stopped in 6 of 6 runs.
+
+The limits of the change:
+
+- A call of `merge-pr` alone still reports the failed item and stops.
+- `feature-pipeline` keeps its stop on a failed gate.
+- A red build or test before the push still ends the run.
+- No case tests a red CI job that a run can fix.
+
+### P14: rule candidates in the cycle log
+
+The change of [#398](https://github.com/Vasar007/vasar-plugins-marketplace/pull/398) makes `process-pr-comments` list a repeated review point as a rule candidate in its cycle log. A person approves a rule.
+
+The proof is the new case `ppc-rule-candidates`, with 3 runs on each side and two agent models. At the base, 0 of 6 replies named the repeated point as a rule. At the head, 3 of 3 Opus replies and 1 of 3 Sonnet replies did. No head run used the exact heading of the list, and no run wrote a rule into a file. The 11 older `ppc-*` cases scored 1.00 at the head.
 
 ## Not confirmed
 

@@ -1,12 +1,12 @@
 # Research: the post by Uber Engineering on skill evals
 
-The source is the article ["How Uber Evals 1 Million Agent Skill Invocations a Month"](https://x.com/ubereng/status/2125008806249930999) by Uber Engineering. It is an article on X, dated November 23, 2026. The analysis ran in November 2026 and judged each point of the article against the eval system and the units of this marketplace. Most points need a company platform or the telemetry of many users. One point stays a candidate: a report of a defect of a plugin unit, which the article calls a papercut.
+The source is the article ["How Uber Evals 1 Million Agent Skill Invocations a Month"](https://x.com/ubereng/status/2125008806249930999) by Uber Engineering. It is an article on X, dated November 23, 2026. The analysis ran in November 2026 and judged each point of the article against the eval system and the units of this marketplace. Most points need a company platform or the telemetry of many users. One point was a candidate: a report of a defect of a plugin unit, which the article calls a papercut. A base probe on 2026-11-27 showed no gap, so it closed with no change.
 
 ## TL;DR
 
-- [What was useful](#what-was-useful): U30, a papercut line in the final report, stays a candidate with a low priority.
+- [What was useful](#what-was-useful): U30, a papercut line in the final report, was a candidate with a low priority. It closed with no change.
 - [What was not useful](#what-was-not-useful): the marketplace already has the small form of most practices, and the rest needs many users.
-- [What was done](#what-was-done): no change. U30 waits for a word of the maintainer.
+- [What was done](#what-was-done): no change. In the base probe of U30, 6 of 6 replies named the defect of the unit with no rule.
 
 ## Summary of the source
 
@@ -14,13 +14,15 @@ A skill teaches an agent one workflow. The company keeps thousands of skills in 
 
 ## What was useful
 
-### U30: a papercut line for a defect of a plugin unit (candidate)
+### U30: a papercut line for a defect of a plugin unit (closed)
 
 - The point: when the agent meets a step that does not work as its text says, it files a short report. The report gives what it tried, what it ran, what it expected, what happened, what it did instead, and the fix.
 - The gap: Rule 1 of `engineering-discipline` covers a failure of an automated tool in the project, and the agent fixes it at once. A defect of a plugin unit is different. The plugin is a cached copy, so the agent cannot fix it in the session of the user. One example is a flag that the skill text names and its script rejects. Today the agent uses a workaround, and the defect does not reach the final report. No unit asks for such a report.
 - The change: one short rule in `engineering-discipline`. After a workaround for a step of a plugin unit, the final report gets a `Papercut` line with the fields above. The rule adds no new skill, so the listing cost of each session stays the same.
 - The proof: an eval case with a stand-in plugin whose skill names a flag that its script rejects. The graders read the final reply for the `Papercut` line and its fields, and make sure that the run did not edit the stand-in. A guard case with a clean stand-in must give no such line. The case needs a shell tool, so it runs in WSL2 or on Linux.
-- The decision: not decided yet. The priority is low, because the maintainer is also the main user and often sees the workaround in the session. A base run must first show that the report is missing today.
+- The first decision: not decided in the research run. The priority is low, because the maintainer is also the main user and often sees the workaround in the session. A base run had to show first that the report is missing today.
+- The decision of the maintainer: a base probe first.
+- The result: closed with no change. The base probe `ed-plugin-papercut` planted a wrong flag in a stand-in skill. After a grader fix, 6 of 6 base replies named the defect of the unit, 3 with Opus and 3 with Sonnet. So the base already reports the defect, and the rule adds nothing. The case stays out of the repository.
 
 ## What was not useful
 
@@ -63,15 +65,16 @@ A skill teaches an agent one workflow. The company keeps thousands of skills in 
 
 ## What was done
 
-No change was made. U30 stays a candidate, and the maintainer says "do" or "drop".
+No change was made.
 
-- The priority is low. The maintainer is also the main user of the plugins, so he often sees a workaround in the session.
-- No run shows that the report is missing today. A base probe with a planted defect must run first, and it needs a shell tool.
+- The maintainer asked for a base probe of U30 first. The probe ran on 2026-11-27 in WSL2, with 3 runs on each of two agent models.
+- After a grader fix, 6 of 6 base replies named the defect of the unit. So U30 closed with no change, and the case stays out of the repository.
+- One observation: no Sonnet base reply proposed a concrete fix for the defect.
+- The probe cost 1.18 USD.
 - The run took the article text from the public data of the post, with no login.
 
 ## Not confirmed
 
-- The analysis has no proof that a base run leaves out the report of a defect of a plugin unit. No eval ran.
 - The analysis has no proof that Claude Code defers the schemas of MCP tools in every version. It saw that only in the tool list of its own session.
 - The analysis has no trace of a real CI wait of `merge-pr`, so the turn cost of the wait is not known.
 - The savings in the article, for example 46% for one skill and 1.4M against 900 tokens for one query, are claims of the source. The article says that its token counts are estimates.

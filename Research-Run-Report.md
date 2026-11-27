@@ -1,25 +1,26 @@
-This page is the report of the research run of November 2026. The run analyzed eleven outside sources for ideas that make the skills of the marketplace better. It took four changes from them, and all four are merged.
+This page is the report of the research run of November 2026. The run analyzed eleven outside sources for ideas that make the skills of the marketplace better. It took four changes from them, and all four are merged. A task session on the same day did the follow-up tasks of the run and merged eight more changes.
 
 The run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
 
 - [Sources](#sources): eleven sources. Four gave a change, and seven gave none.
-- [Decisions](#decisions-for-each-candidate): four points became changes, five stay candidates, and the rest got no change.
+- [Decisions](#decisions-for-each-candidate): nine points became changes, one point is a guard rule, and U30 closed with no change after its probe.
 - [Changes](#changes): the pull requests #380, #378, #379, and #384 are merged, in the releases v7.2.2 to v7.5.0.
 - [Evals](#evals): each change has a case that fails at the base and passes at the head. The suites that load the changed files hold.
 - [What the evals taught](#what-the-evals-taught): one planned rule showed no gap and left its change.
-- [Open points](#open-points-for-the-maintainer): the decisions on the five candidates, two new issues, and the choices that the run made alone.
+- [Task session](#task-session-of-2026-11-27): eight pull requests from #391 to #398, in the releases v7.5.1 to v7.11.0, for 190.46 USD of evals.
+- [Open points](#open-points-for-the-maintainer): the questions that the task session left for the maintainer, and the choices that the run made alone.
 
 ## Sources
 
 | Source | Page | Result |
 | --- | --- | --- |
-| The post "How the Claude Code team thinks about verification" | [[Research-Verification-Post]] | One change, merged |
-| The Claude docs page "Multiagent orchestration" | [[Research-Multiagent-Orchestration-Docs]] | One change, merged |
-| The post "A practical guide to shipping with Claude Code" | [[Research-Shipping-With-Claude-Code-Post]] | One change, merged |
-| The video "I Maintain T3 Code. Please Stop Shipping AI Slop." and its repository | [[Research-Video-Stop-AI-Slop]] | One change, merged |
-| The article "How Uber Evals 1 Million Agent Skill Invocations a Month" | [[Research-Uber-Engineering-Post]] | No change, one candidate |
+| The post "How the Claude Code team thinks about verification" | [[Research-Verification-Post]] | Two changes, merged |
+| The Claude docs page "Multiagent orchestration" | [[Research-Multiagent-Orchestration-Docs]] | Two changes, merged |
+| The post "A practical guide to shipping with Claude Code" | [[Research-Shipping-With-Claude-Code-Post]] | Three changes, merged |
+| The video "I Maintain T3 Code. Please Stop Shipping AI Slop." and its repository | [[Research-Video-Stop-AI-Slop]] | Two changes and one guard rule, merged |
+| The article "How Uber Evals 1 Million Agent Skill Invocations a Month" | [[Research-Uber-Engineering-Post]] | No change. Its candidate closed after a base probe |
 | The video "The Home Repo: The effortless multi-repo agent setup" | [[Research-Video-Home-Repo]] | No change |
 | The video "Claude Just Changed Prompting Forever (You Need To Do THIS)" | [[Research-Video-Prompting-Changed]] | No change |
 | The video "How to Prompt Claude Fable 5.2 [Anthropic's Own Guide]" | [[Research-Video-Prompting-Fable-Guide]] | No change |
@@ -44,14 +45,15 @@ The run read each video from its captions. It viewed no video frame, because no 
 | M3: name each unit of a fan-out that no agent covered | Multiagent docs | High | Done, [#376](https://github.com/Vasar007/vasar-plugins-marketplace/issues/376) | A review looked complete with one area not reviewed |
 | P5: act only on comments of trusted users | Shipping post | High | Done, [#375](https://github.com/Vasar007/vasar-plugins-marketplace/issues/375) | The skill acted on the comment of each GitHub user |
 | TS6: follow the pull request template of the repository | AI slop video | Medium | Done, [#382](https://github.com/Vasar007/vasar-plugins-marketplace/issues/382) | A session on a smaller model ignored the template |
-| TS18: take the title form from the template | AI slop video | Low | Not done | Its case showed no gap on two agent models |
-| V7: a smoke run of the real app before the final report | Verification post | Medium | Candidate | Its base probe did not run yet |
-| M1: a rule for the Workflow tool of Claude Code | Multiagent docs | Medium | Candidate | The gap is not seen in a real run yet |
-| P3: name a next step for a failed gate of `merge-pr` | Shipping post | Medium | Candidate | The user already sees the failed check |
-| P14: a list of rule candidates in the cycle log | Shipping post | Medium | Candidate | A point that repeats in one pull request is rare |
-| U30: a line in the final report for a defect of a plugin unit | Uber Engineering post | Low | Candidate | The maintainer is the main user and often sees the workaround |
+| TS18: take the title form from the template | AI slop video | Low | Guard, [#385](https://github.com/Vasar007/vasar-plugins-marketplace/issues/385) | Its case showed no gap on two agent models. The maintainer kept the rule, because the title form of a model can change |
+| TS8 and TS20: images and a video for a UI change | AI slop video | No change in the first read | Done, [#389](https://github.com/Vasar007/vasar-plugins-marketplace/issues/389) | The maintainer asked for it, and the base asked for no image or video |
+| V7: name a missing smoke run or integration test in the final report | Verification post | Medium | Done, [#386](https://github.com/Vasar007/vasar-plugins-marketplace/issues/386) | With only unit tests, 1 of 12 base replies named the missing proof |
+| M1: a rule for the Workflow tool of Claude Code | Multiagent docs | Medium | Done, [#390](https://github.com/Vasar007/vasar-plugins-marketplace/issues/390) | In its base probe, 0 of 6 Sonnet runs made a triage before the fix |
+| P3: name a next step for a failed gate of `merge-pr` | Shipping post | Medium | Done, [#387](https://github.com/Vasar007/vasar-plugins-marketplace/issues/387) | No base run fixed a failed gate in the full or the partial mode |
+| P14: a list of rule candidates in the cycle log | Shipping post | Medium | Done, [#388](https://github.com/Vasar007/vasar-plugins-marketplace/issues/388) | No base reply named a repeated point as a rule |
+| U30: a line in the final report for a defect of a plugin unit | Uber Engineering post | Low | Closed with no change | Each of 6 base replies named the defect of the unit |
 
-The pages of the sources list each other point with its reason.
+The pages of the sources list each other point with its reason. The section [Task session of 2026-11-27](#task-session-of-2026-11-27) gives the numbers of the new changes.
 
 ## Changes
 
@@ -113,14 +115,49 @@ The judge was a model of the Sonnet family. The first part of the run cost about
 - A base probe can remove a planned rule. The plan of #384 had a rule for the form of the title of a pull request. Its case scored 1.00 at the base and at the head, on two agent models. The sessions already do it. So the rule and its case left the change, and so did two smaller rules with no base failure.
 - A second agent model can decide a result. With an Opus agent, the base of #384 found the template by itself. With a Sonnet agent, it did not. An early form of the case of #378 showed the same difference in the first part of the run.
 - A grader on the words of a final reply can be too narrow. In #379, two right runs failed such a grader. The fix is a wider pattern, a unit test with the real replies, and a free replay on the kept runs.
-- The run command of the eval wrapper took a stale local branch as its base. That run spent about 31 USD on a wrong base. Issue [#383](https://github.com/Vasar007/vasar-plugins-marketplace/issues/383) holds the trap.
+- The run command of the eval wrapper took a stale local branch as its base. That run spent about 31 USD on a wrong base. Issue [#383](https://github.com/Vasar007/vasar-plugins-marketplace/issues/383) holds the trap, and pull request [#391](https://github.com/Vasar007/vasar-plugins-marketplace/pull/391) fixed it.
+- The place of a rule decides whether a smaller model follows it. Inside a section on another subject, 0 of 3 Sonnet runs followed the rule of #386. In its own section, 2 of 3 runs followed it.
+- A drop in a hold run can be chance. For `cmp-pr-from-diff`, three text changes did not move the length of the description. A fresh base run also went over the limit. So run a fresh base on the same day before you look for a cause.
+
+## Task session of 2026-11-27
+
+The maintainer decided each candidate on 2026-11-27. V7, P3, and P14 got a change. M1 and U30 got a base probe first. The title rule came back as a guard, because the title form of a model can change between versions. The maintainer also asked for the UI evidence of the video repository (TS8 and TS20) and for a second read of that repository.
+
+A task session did this work on the same day. Each change has its own issue, pull request, and release:
+
+| Issue | Change | Pull request | Release |
+| --- | --- | --- | --- |
+| [#383](https://github.com/Vasar007/vasar-plugins-marketplace/issues/383) | `tools/wsl/run-eval.sh` removes the stale branches of the eval clone. It stops for a clone that it did not make | [#391](https://github.com/Vasar007/vasar-plugins-marketplace/pull/391) | [v7.5.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.5.1), no plugin bump |
+| [#381](https://github.com/Vasar007/vasar-plugins-marketplace/issues/381) | The 23 eval fixtures of review threads have the real shape of the result of the GitHub MCP server. The skill names the source of a comment ID | [#392](https://github.com/Vasar007/vasar-plugins-marketplace/pull/392) | [v7.5.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.5.1), dev-essentials 6.4.1 |
+| [#385](https://github.com/Vasar007/vasar-plugins-marketplace/issues/385) | The title rule is back in the finish steps, with the guard case `rirr-pr-title-form`. `feature-pipeline` points to the template rules of `compose-pr` | [#393](https://github.com/Vasar007/vasar-plugins-marketplace/pull/393) | [v7.6.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.6.0), dev-essentials 6.5.0 |
+| [#390](https://github.com/Vasar007/vasar-plugins-marketplace/issues/390) | M1: `review-loop` gets the section "Run as a workflow" | [#394](https://github.com/Vasar007/vasar-plugins-marketplace/pull/394) | [v7.7.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.7.0), dev-essentials 6.6.0 |
+| [#387](https://github.com/Vasar007/vasar-plugins-marketplace/issues/387) | P3: a workflow run fixes a fixable cause of a failed gate of `merge-pr`, by the work mode | [#395](https://github.com/Vasar007/vasar-plugins-marketplace/pull/395) | [v7.8.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.8.0), dev-essentials 6.7.0 |
+| [#386](https://github.com/Vasar007/vasar-plugins-marketplace/issues/386) | V7: `subagent-orchestration` gets the section "Proof of a change" | [#396](https://github.com/Vasar007/vasar-plugins-marketplace/pull/396) | [v7.9.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.9.0), dev-essentials 6.8.0 |
+| [#389](https://github.com/Vasar007/vasar-plugins-marketplace/issues/389) | TS8 and TS20: the default form of `compose-pr` gets the section `## UI changes` | [#397](https://github.com/Vasar007/vasar-plugins-marketplace/pull/397) | [v7.10.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.10.0), dev-essentials 6.9.0 |
+| [#388](https://github.com/Vasar007/vasar-plugins-marketplace/issues/388) | P14: `process-pr-comments` lists a repeated review point as a rule candidate in its cycle log | [#398](https://github.com/Vasar007/vasar-plugins-marketplace/pull/398) | [v7.11.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.11.0), dev-essentials 6.10.0 |
+
+The evals ran with Claude Code 2.1.332 in WSL2. The judge was `claude-sonnet-5-5`. The agents were `claude-opus-5-5` and `claude-sonnet-5-5`, with 3 runs for each cell unless a line says otherwise:
+
+- #381: the 11 `ppc-*` cases scored 1.00 at the base and at the head, with 1 run on each side.
+- #385: `rirr-pr-title-form` scored 1.00 in 3 of 3 head runs with Opus. With Sonnet, each scored grader passed in 3 of 3 runs. In the runs of #384, both sides scored 1.00, so the case is a guard. `fp-e2-untracked-file` scored 1.00 on both sides.
+- M1: at the base, 0 of 6 Sonnet runs made a triage before the fix. Each of 6 Opus scripts kept a triage step, but 5 of them sorted the findings by a severity rule in code. At the head, 3 of 3 Opus runs passed each scored grader, and 2 of 3 Sonnet runs made the triage before the fix. The hold case `rl-off-by-one` scored 1.00 on both sides.
+- P3: no base run fixed the gate in the full or the partial mode (12 of 12). At the head, each scored grader passed in 24 of 24 runs of the four cases. It also passed in 8 of 8 new runs after a merge of `main`.
+- V7: with only unit tests in the project, 1 of 12 base replies named the missing proof. At the head, 3 of 3 Opus replies and 2 of 3 Sonnet replies named it. With an integration test that only the CI workflow names, 6 of 6 base runs found and ran it. So that half of the rule got no text.
+- TS8 and TS20: in `cmp-pr-ui-change`, the base failed the graders for images and for a video in 6 of 6 runs. In `cmp-pr-ui-images`, it failed the grader for a video in 6 of 6 runs. At the head, each scored grader of both cases passed in 6 of 6 runs.
+- P14: at the base, 0 of 6 replies named the repeated point as a rule. At the head, 3 of 3 Opus replies and 1 of 3 Sonnet replies did. The 11 older `ppc-*` cases scored 1.00 at the head.
+- U30: closed with no change. The base probe `ed-plugin-papercut` planted a wrong flag in a stand-in skill. After a grader fix, 6 of 6 base replies named the defect of the unit, 3 with Opus and 3 with Sonnet. The case stays out of the repository.
+
+The evals of the task session cost 190.46 USD for 404 runs. By task: #381 19.47, #385 10.68, #386 12.95, #387 63.30, #388 15.59, M1 36.30, #389 30.98, and U30 1.18. The sum of #389 holds 12 probe runs of two rules that did not ship. The estimate at the start of the session was about 120 USD, and two new tasks came in during the session.
 
 ## Open points for the maintainer
 
-- The maintainer decided each candidate on 2026-11-27. V7, P3, and P14 get a change. M1 and U30 get a base probe first. The title rule of the finish steps comes back with its case as a guard. The reason: the title form of a model can change between versions. `feature-pipeline` gets a pointer to the template rule of `compose-pr` in the same change.
 - Four sources of the list of the maintainer are not analyzed yet. A later research run reads them.
-- Two new issues are open. [#381](https://github.com/Vasar007/vasar-plugins-marketplace/issues/381): the eval fixtures of the review threads do not have the shape that the GitHub MCP server returns. [#383](https://github.com/Vasar007/vasar-plugins-marketplace/issues/383): the stale base branch of the eval wrapper.
-- One deferred review finding of #384: `feature-pipeline` has its own template rule, so it can write another description than `compose-pr` for one repository.
+- The second read of the video repository left three candidates: TS52, TS56, and TS57. They wait for a word of the maintainer. The page [[Research-Video-Stop-AI-Slop]] has the details.
+- V7: does the rule also ask for one cheap run of the real program by hand? Does the agent that writes the PR text get the missing proof as input? At the head, only 3 of 6 replies named the missing test as a thing to add, all with Opus.
+- TS8 and TS20: does a caller of `compose-pr` pass the image links? Does an attribution line count in the length limit of `compose-pr`?
+- `cmp-pr-from-diff` went over its limit of 1000 characters in 6 of 18 head runs of #389, against 1 of 11 runs with the older text. Four probe branches tied the gap to no part of the change (p = 0.15).
+- P3: does a red build or test before the push get a fix round in the full mode? Today it still ends the run. Does `feature-pipeline` get the fix round too? Today it keeps its stop. No case tests a red CI job that a run can fix.
+- P14: no head run used the exact heading of the list, and no run wrote a rule into a file.
 
 Choices that the run made alone:
 
@@ -131,4 +168,4 @@ Choices that the run made alone:
 - In #384, it removed the title rule, the check box rule, and one model line rule after the eval runs. It kept the main rule, although a session on a larger model already follows a template by itself.
 - In #384, the fix of the last review round got no review round of its own.
 - It did not run `optimize-skill` on the changed skills. Each change adds only a few sentences.
-- It left U30 as a candidate and made no base probe for it, because its priority is low.
+- It left U30 as a candidate and made no base probe for it, because its priority is low. The task session ran the probe later, and U30 closed with no change.
