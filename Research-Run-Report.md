@@ -80,7 +80,7 @@ No eval ran for this change. Each case of this skill needs a shell tool. Do not 
 | #378 | `rl-area-not-covered` | Sonnet | 0.67 | 1.00 |
 | #378 | `rl-area-not-covered` | Opus | 0.78 | 1.00 |
 
-Each score is the mean of 3 runs, and the trigger cases ran one time. The judge was a model of the Sonnet family. All eval runs of the run cost about 13 USD.
+Each score is the mean of 3 runs, and the trigger cases ran one time. The judge was a model of the Sonnet family. All eval runs of the run cost about 11 USD.
 
 The machine of the run has no sandbox. So `claude plugin eval` refused each case that grants a shell tool. These suites did not run:
 
