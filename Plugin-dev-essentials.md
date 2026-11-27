@@ -1,0 +1,71 @@
+# Plugin: dev-essentials
+
+`dev-essentials` holds cross-stack workflows to plan, implement, review, and document changes, and to keep git and pull requests in order. It is the base plugin of the marketplace. Its source is in [`essentials/dev-essentials`](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/essentials/dev-essentials).
+
+Install it:
+
+```text
+/plugin install dev-essentials@vasar-plugins-marketplace
+```
+
+## Requirements
+
+- The GitHub MCP server for the units that read or post pull requests. The `github` plugin of the official marketplace adds it.
+- A POSIX shell and Python 3 for the units that run scripts, for example `bug-hunt`, `review-loop`, and `merge-worktree-projects`. On Windows, use Git Bash.
+- Git for the units that work with branches and worktrees.
+
+## What it holds, by job
+
+This list is a map, not a full list. Ask Claude, or read the folders [`skills`](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/essentials/dev-essentials/skills), [`commands`](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/essentials/dev-essentials/commands), and [`agents`](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/essentials/dev-essentials/agents) for all units.
+
+### Build a task from start to end
+
+- Skill `feature-pipeline`: runs one task through a gated pipeline of subagents in an isolated git worktree. You must name it to start it.
+- Skill `research-implement-review-report`: research, plan, implement, review, and report for one task in one session.
+- Command `implement-task`: works one task end-to-end, with research, a plan, the implementation, a review, and a report.
+- Skill `implement-batch`: implements several related tasks in one branch or worktree.
+- Command `implement`: implements the tasks of a plan file.
+
+### Review
+
+- Skill `review-loop`: an iterative multi-agent review of a branch, a pull request, a diff, a spec, or a file. Each cycle reviews, triages, fixes the proven findings, and reviews the fixes again.
+- Command `help-review-pr`: reviews a GitHub pull request and writes an HTML report. It edits no code. It can post the findings as comments.
+- Command `audit-plan` and command `audit-team`: audit a design plan, or review a design from several views.
+- Skill `bug-hunt`: a read-only hunt for new bugs in a repository, with its agents `bug-hunter`, `bug-verifier`, and `bug-report-auditor`.
+
+### Pull requests and git
+
+- Skill `process-pr-comments`: handles the review comments of your pull request. It fixes what the comment settles and drafts replies for the rest.
+- Skill `merge-pr`: merges one pull request after green checks and a clean merge state. It merges only on your request.
+- Skills `compose-pr` and `compose-task`: write a pull request description, or a task description or issue.
+- Skills `git-sync`, `git-worktree-management`, and `github-mcp-conventions`: rules and steps for rebase, merge, worktrees, and GitHub MCP calls.
+
+### Write and document
+
+- Skills `create-documentation`, `write-markdown`, `generate-xml-docs`, and `create-html-artifact`.
+- Skill `trim-artifacts`: trims notes, plans, and handoff files.
+- Command `save-context`: saves session context to a file for a later session.
+
+### Conventions and tooling
+
+- Skills `engineering-discipline`, `general-conventions`, `dotnet-build-test`, `subagent-orchestration`, and `work-modes`: rules that the workflows load.
+- Skills `optimize-skill`, `audit-personal-conventions`, `promote-conventions`, and `project-claude-md-preamble`: help to maintain skills, conventions, and `CLAUDE.md` files.
+- Command `merge-worktree-projects`: merges the Claude Code project folders of git worktrees back into the main folder. It is a dry run by default.
+- Agents `code-locator`, `fact-gatherer`, `pr-composer`, and `test-runner`: helpers that the workflows dispatch.
+
+## Typical requests
+
+- "Run the feature pipeline on issue 123."
+- `/dev-essentials:implement-task <issue reference or task description>`
+- "Run a review loop on this branch."
+- `/dev-essentials:help-review-pr <pull request URL>`
+- "Process the comments of my pull request."
+- "Merge pull request 42." (The skill merges only after this explicit request.)
+
+## Settings
+
+The plugin has one option, `branch_prefix`. It is the first segment of the task branches that the implement workflows create. Leave it empty to use the branch-naming rule of a `CLAUDE.md` file. See [plugin.json](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/dev-essentials/.claude-plugin/plugin.json).
+
+## See also
+
+[[Workflows-and-Work-Modes]], [[FAQ]], and the notes-folder rules in [Working across sessions](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/docs/workflows.md).
