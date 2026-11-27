@@ -4,9 +4,9 @@ The source is the page ["Multiagent orchestration"](https://platform.claude.com/
 
 ## TL;DR
 
-- [What was useful](#what-was-useful): M3, a unit of a fan-out with no report, became issue #376 and draft pull request #378. M1, a rule for the Workflow tool, stays a candidate.
+- [What was useful](#what-was-useful): M3, a unit of a fan-out with no report, became issue #376 and pull request #378, which merged in release v7.3.0. M1, a rule for the Workflow tool, stays a candidate.
 - [What was not useful](#what-was-not-useful): the other points are covered, are details of the platform API, or have no real use.
-- [What was done](#what-was-done): the eval case `rl-area-not-covered` passes at the head with a Sonnet agent and with an Opus agent. The pull request waits for the existing suites of `review-loop`.
+- [What was done](#what-was-done): the eval case `rl-area-not-covered` passes at the head with a Sonnet agent and with an Opus agent. The four suites that load the changed files hold, and the change shipped as dev-essentials 6.2.0.
 - [Open points](#not-confirmed): the points that the analysis cannot prove.
 
 ## Summary of the source
@@ -20,7 +20,7 @@ A Managed Agents session runs one agent on a primary thread. That agent can hand
 - The point: one failed agent must not fail the run. The run lists each unit that no agent covered, and reports it at the end.
 - The gap: a fan-out is a step that sends many subagents at the same time, one for each unit of work. The collate step of the orchestrated review of `review-loop` and Step 3 of `audit-team` have no rule for an agent that returns no report. Example: a large pull request runs with six Area Explorers, and one of them ends on an API error. The collate step merges five areas, and the review reads as complete. The loop can then end `stop-clean`.
 - The decision: change it, with the score high.
-- Links: issue [#376](https://github.com/Vasar007/vasar-plugins-marketplace/issues/376) and draft pull request [#378](https://github.com/Vasar007/vasar-plugins-marketplace/pull/378).
+- Links: issue [#376](https://github.com/Vasar007/vasar-plugins-marketplace/issues/376) and pull request [#378](https://github.com/Vasar007/vasar-plugins-marketplace/pull/378), merged on 2026-11-27.
 
 ### M1: a rule for the Workflow tool of Claude Code (candidate)
 
@@ -69,7 +69,20 @@ The proof is the new eval case `rl-area-not-covered`, with 3 runs on each side:
 
 One review round found no Blocker and no High finding. It found one Medium finding: some callers of `review-loop` describe each `stop-blocked` as a red build. It also found five Low findings. A second commit fixed all six.
 
-What is still open: the pull request stays a draft. The change touches the stop verdict of `review-loop`, and the existing eval suites of that skill need a shell tool. The machine of the run does not have one. So these suites must run before the merge.
+The change touches the stop verdict of `review-loop`, so the suites that load the changed files ran before the merge. They need a shell tool, and they ran on a machine with the sandbox, with 3 runs of each case on each side:
+
+| Suite | Cases | Base | Head |
+| --- | --- | --- | --- |
+| `review-loop` | 11 | See the note | 1.00 in 33 of 33 runs |
+| `audit-team` | 3 | 1.00 | 1.00 in 9 of 9 runs |
+| `process-pr-comments` | 10 | 1.00 | 1.00 in 30 of 30 runs |
+| `research-implement-review-report` | 7 | 1.00 | 1.00 in 21 of 21 runs |
+
+Note: the base side of the `review-loop` suite ran at an old commit by a mistake of the run command. Its head scored 1.00 in each run, so no case can be lower than at the base. Issue [#383](https://github.com/Vasar007/vasar-plugins-marketplace/issues/383) holds the cause of the mistake.
+
+Pull request #378 merged on 2026-11-27, and the run of the merge commit on `main` passed. The change shipped in release [v7.3.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.3.0) as dev-essentials 6.2.0.
+
+What is still open: an eval run cannot make a real subagent fail. So no case tests the "one more try" step or the match of a report to its unit.
 
 ## Not confirmed
 
