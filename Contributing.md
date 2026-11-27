@@ -10,10 +10,12 @@ This page is a short map. The rules are in [`CLAUDE.md`](https://github.com/Vasa
    - Run `git add` on each new `.md` file. The linters read only the files that git tracks.
    - Run all tests with `python3 -m unittest discover -s tests -v`.
 3. Bump the `version` in the `plugin.json` of each affected plugin, in the same pull request. Only a new version reaches the installed users.
-4. Add a CHANGELOG entry. The script `tools/release.py` writes the release section. See the [maintainer tools](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/docs/tools.md).
+4. Add a CHANGELOG entry. For a release, the script `tools/release.py` puts the release section that you wrote into `CHANGELOG.md`, and writes the new versions into `plugin.json`. See the [maintainer tools](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/docs/tools.md).
 5. Open a pull request.
 
-The repository docs do not define a rule for issues. One case is a blocker, for example a new linter release that breaks the lint test. For it, the docs say to open an issue. See the [issue tracker](https://github.com/Vasar007/vasar-plugins-marketplace/issues).
+Report a bug or a change idea in the [issue tracker](https://github.com/Vasar007/vasar-plugins-marketplace/issues).
+
+If a new linter release breaks the lint test, open an issue. Then fix the failure at once in its own pull request.
 
 ## Version bump rules
 

@@ -1,6 +1,6 @@
 # Plugin: kb
 
-`kb` wires Claude Code to a personal knowledge base (KB). The KB is a private git repository of Markdown notes. The plugin holds no notes and no hook logic itself. The hook scripts and the procedures stay in your KB clone. Its source is in [`knowledge/kb`](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/knowledge/kb). The [README of the plugin](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/knowledge/kb/README.md) is the full reference.
+`kb` wires Claude Code to a personal knowledge base (KB). The KB is a private git repository of Markdown notes. The plugin holds no notes and no hook logic itself. The hook scripts and the procedures stay in the `_claude/` folder of your KB clone. This repository does not hold the KB or these scripts. Without such a clone, the plugin does nothing. Its source is in [`knowledge/kb`](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/knowledge/kb). The [README of the plugin](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/knowledge/kb/README.md) is the full reference.
 
 Install it:
 
@@ -19,7 +19,7 @@ The plugin adds hooks. Each hook calls a launcher script, and the launcher runs 
 - `Stop`: if a file changed, syncs the KB after a turn.
 - `SessionEnd`: removes the folder claims of the session.
 
-It also adds three skills:
+It also adds these skills:
 
 - `capture`: writes a solved problem, a lesson, or an owner rule into the KB.
 - `close-task`: closes the task folder of a merged pull request.
@@ -31,7 +31,7 @@ It also adds three skills:
 - A local clone of the KB repository. It must hold the file `_claude/RULES.md`.
 - The environment variable `KB_DIR` with the full path of that clone. `/kb:setup` writes it into the `env` block of `~/.claude/settings.json`.
 
-If `KB_DIR` is not set, is not a full path, or names a folder with no `_claude/RULES.md`, the hooks find no clone. Then every hook exits with code 0, so the session still works.
+If `KB_DIR` is not set, is not a full path, or names a folder with no `_claude/RULES.md`, the hooks find no clone. Then the `SessionStart` hook prints one line, and every other hook exits with code 0. So the session still works.
 
 ## Setup
 

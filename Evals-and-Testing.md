@@ -6,7 +6,7 @@ This page is an overview. The guides in the repository have the commands and the
 
 The repository tests skills in two ways:
 
-- Unit tests run with Python. They test the scripts of the plugins and the maintainer tools. They also test the lint of the text, the rules inside the units, the manifests and versions, and the eval cases themselves. No unit test calls a model.
+- Unit tests run with Python. They test the scripts of the plugins and the maintainer tools. They also test the lint of the text, the rules inside the units, the manifests and versions, and the eval cases themselves. The tests of the eval cases call no model.
 - Eval cases test the behavior of a skill, an agent, or a command. An eval case is a prompt and its graders. A grader is a pass or fail test of a run. Each eval run calls a model on your account, so CI does not run the evals.
 
 ## Run the unit tests
@@ -29,10 +29,10 @@ Each test must be able to fail for a bug or a bad change. The section "Useful te
 - Behavior suites run a workflow skill on a small planted repository. The graders test the files, the commits, the pushes, and the final message.
 - Probes test the run environment.
 
-The cases are in the `evals/` folder of each plugin. To compare two commits, use `tests/evals/compare_versions.py`. The evals guide says how, including the runs for plugins with dependencies and the setup of WSL2.
+The cases are in the `evals/` folder of their plugin. To compare two commits, use `tests/evals/compare_versions.py`. The evals guide says how, including the runs for plugins with dependencies and the setup of WSL2.
 
 ## When a new unit comes in
 
-A new skill, agent, or command needs trigger cases. If it changes files, it needs behavior cases too. The maintainers record a baseline with the unit and one without it. A unit that does not beat the run without it does not ship. See [[Contributing]].
+A new skill, agent, or command needs trigger cases. If it changes files or runs a workflow, it needs behavior cases too. The maintainers record a baseline with the unit and one without it. If the unit does not beat the run without it, the maintainers fix the unit or drop it. See [[Contributing]].
 
 Related: [[Workflows-and-Work-Modes]].

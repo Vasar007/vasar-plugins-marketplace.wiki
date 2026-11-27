@@ -27,4 +27,4 @@ The hook needs `python3` on `PATH`. Without it, the hook does nothing. The plugi
 
 ## See also
 
-The [skill file](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/doc-styles/skills/openbsd-style-docs/SKILL.md) names the real OpenBSD pages that it uses as the reference.
+The [skill file](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/doc-styles/skills/openbsd-style-docs/SKILL.md) says how the skill uses the real OpenBSD manual pages as the reference.

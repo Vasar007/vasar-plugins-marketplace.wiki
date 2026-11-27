@@ -48,7 +48,8 @@ This list is a map, not a full list. Ask Claude, or read the folders [`skills`](
 
 ### Conventions and tooling
 
-- Skills `engineering-discipline`, `general-conventions`, `dotnet-build-test`, `subagent-orchestration`, and `work-modes`: rules that the workflows load.
+- Skills `engineering-discipline`, `dotnet-build-test`, `subagent-orchestration`, and `work-modes`: rules that the workflows load.
+- Skill `general-conventions`: conventions for PowerShell scripts.
 - Skills `optimize-skill`, `audit-personal-conventions`, `promote-conventions`, and `project-claude-md-preamble`: help to maintain skills, conventions, and `CLAUDE.md` files.
 - Command `merge-worktree-projects`: merges the Claude Code project folders of git worktrees back into the main folder. It is a dry run by default.
 - Agents `code-locator`, `fact-gatherer`, `pr-composer`, and `test-runner`: helpers that the workflows dispatch.
@@ -64,7 +65,7 @@ This list is a map, not a full list. Ask Claude, or read the folders [`skills`](
 
 ## Settings
 
-The plugin has one option, `branch_prefix`. It is the first segment of the task branches that the implement workflows create. Leave it empty to use the branch-naming rule of a `CLAUDE.md` file. See [plugin.json](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/dev-essentials/.claude-plugin/plugin.json).
+The plugin has the option `branch_prefix`. It is the first segment of the task branches that the implement workflows create. Leave it empty to use the branch-naming rule of a `CLAUDE.md` file. See [plugin.json](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/dev-essentials/.claude-plugin/plugin.json).
 
 ## See also
 
