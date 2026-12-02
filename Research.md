@@ -17,4 +17,9 @@ This section holds one page for each outside source that the maintainers analyze
 | The video "Fable 5.2 or Opus? When to use each model in Claude Code" | No change. The model rules of `subagent-orchestration` already match it. | [[Research-Video-Fable-Or-Opus]] |
 | The video "Everything You Know About Skills IS OUTDATED" | No change. An earlier research already shipped its points. | [[Research-Video-Skills-Outdated]] |
 | The video "5 GitHub Repos: Agent Skills for Design, Security and Fewer Tokens (Nov 2026)" | No change. No repository gives a new unit or a change of a unit. | [[Research-Video-Five-Skill-Repos]] |
-| All sources of the run | Report of the November 2026 run and of its task session | [[Research-Run-Report]] |
+| The repository `romulorgc/occam`, a hook and a skill for model routing | No change. The ladder change after `high` waits for a decision, and the measure found only a gain in cost. The self-test rule closed after a base probe. | [[Research-Occam-Model-Routing]] |
+| The article "Автор «Чистого кода» выпустил бесплатный скилл для ИИ-агентов" and the repository `unclebob/ub-mode` | `engineering-discipline` gets three test rules. See a new test of a bug fix fail. See a new test fail against one changed line. Pin the behavior before a refactor. | [[Research-Clean-Code-Skill]] |
+| The articles "Test F.I.R.S.T." and "TDD guided by ZOMBIES" | The reviewer brief of `review-loop` tells a read-back test from a test that calls the code. | [[Research-Unit-Test-Notes]] |
+| The video "The Joy of coding is Gone \| Prime Reacts" and its view of state machines | No change. The base already gives a complete and true map of the code flow. | [[Research-State-Machine-View-Video]] |
+| The video "How I Review AI Code" by John Kim | `help-review-pr` gives each changed file a reading depth, and `compose-pr` names the behavior that stays on purpose. | [[Research-AI-Code-Review-Talk]] |
+| All sources of the runs | Report of the November 2026 run with its task session, and of the run of December 1, 2026 | [[Research-Run-Report]] |

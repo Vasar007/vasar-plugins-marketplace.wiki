@@ -1,5 +1,7 @@
 This page is the report of the research run of November 2026. The run analyzed eleven outside sources for ideas that make the skills of the marketplace better. It took four changes from them, and all four are merged. A task session on the same day did the follow-up tasks of the run and merged eight more changes.
 
+A second run on December 1, 2026 analyzed five more sources. Its section [Run of 2026-12-01](#run-of-2026-12-01) holds its sources, its changes, its closed candidates, and its eval spend.
+
 The run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -11,6 +13,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [What the evals taught](#what-the-evals-taught): one planned rule showed no gap and left its change.
 - [Task session](#task-session-of-2026-11-27): eight pull requests from #391 to #398, in the releases v7.5.1 to v7.11.0, for 190.46 USD of evals.
 - [Open points](#open-points-for-the-maintainer): the questions that the task session left for the maintainer, and the choices that the run made alone.
+- [Run of 2026-12-01](#run-of-2026-12-01): five sources and five merged pull requests, from #415 to #420, in the releases v7.15.1 to v7.18.1, for 510.61 USD of evals.
 
 ## Sources
 
@@ -169,3 +172,88 @@ Choices that the run made alone:
 - In #384, the fix of the last review round got no review round of its own.
 - It did not run `optimize-skill` on the changed skills. Each change adds only a few sentences.
 - It left U30 as a candidate and made no base probe for it, because its priority is low. The task session ran the probe later, and U30 closed with no change.
+
+## Run of 2026-12-01
+
+The maintainer picked the full mode for this batch on December 1, 2026. The batch analyzed five outside sources. Three pull requests came from them. Two more came from a list of blockers and from a request of the maintainer. Five candidates closed after base probes. Each work ran its evals with Claude Code 2.1.333 in WSL2. The agents were `claude-opus-5-5` and `claude-sonnet-5-5`, and the judge was `claude-sonnet-5-5`. Each cell has 3 runs unless a line says otherwise. All five pull requests are merged. The sections below follow this order: sources, changes, closed candidates, open decisions, and spend.
+
+### Sources of the run
+
+| Source | Page | Result |
+| --- | --- | --- |
+| The repository `romulorgc/occam`, a hook and a skill for model routing | [[Research-Occam-Model-Routing]] | No change. One decision and one hook stay open |
+| The article on the skill `ub-mode` and its repository | [[Research-Clean-Code-Skill]] | Three rules, merged |
+| The articles "Test F.I.R.S.T." and "TDD guided by ZOMBIES" | [[Research-Unit-Test-Notes]] | One change, merged |
+| The video "The Joy of Coding is Gone \| Prime Reacts" | [[Research-State-Machine-View-Video]] | No change |
+| The video "How I Review AI Code" by John Kim | [[Research-AI-Code-Review-Talk]] | Two changes, merged |
+
+### Changes
+
+| Issue | Change | Pull request | Release |
+| --- | --- | --- | --- |
+| [#409](https://github.com/Vasar007/vasar-plugins-marketplace/issues/409) | The eval tools and docs: a queue of eval runs under one cost ceiling, the Bun version lines, and free reload probes | [#415](https://github.com/Vasar007/vasar-plugins-marketplace/pull/415) | [v7.15.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.15.1), dev-essentials 6.14.1 and dotnet-backend-dev 1.8.4 |
+| [#413](https://github.com/Vasar007/vasar-plugins-marketplace/issues/413) and [#416](https://github.com/Vasar007/vasar-plugins-marketplace/issues/416) | `help-review-pr` gives each changed file a reading depth. `compose-pr` names the behavior that stays on purpose. Source: the AI code review talk | [#417](https://github.com/Vasar007/vasar-plugins-marketplace/pull/417) | [v7.16.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.16.0), dev-essentials 6.15.0 |
+| [#411](https://github.com/Vasar007/vasar-plugins-marketplace/issues/411) | `create-documentation` adds diagrams and placeholders for missing recordings. Source: a request of the maintainer, not an outside source | [#418](https://github.com/Vasar007/vasar-plugins-marketplace/pull/418) | [v7.17.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.17.0), dev-essentials 6.16.0 |
+| [#414](https://github.com/Vasar007/vasar-plugins-marketplace/issues/414) | `engineering-discipline` gets three rules: see a new test of a bug fix fail, see a new test fail against one changed line, and pin the behavior before a refactor. Sources: the clean code skill and the unit test notes | [#420](https://github.com/Vasar007/vasar-plugins-marketplace/pull/420) | [v7.18.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.18.0), dev-essentials 6.17.0 |
+| [#412](https://github.com/Vasar007/vasar-plugins-marketplace/issues/412) | The reviewer brief of `review-loop` tells a read-back test from a test that calls the code. Source: the unit test notes | [#419](https://github.com/Vasar007/vasar-plugins-marketplace/pull/419) | [v7.18.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.18.1), dev-essentials 6.17.1 |
+
+The numbers of each candidate are on the page of its source: [[Research-AI-Code-Review-Talk]] for #417, [[Research-Clean-Code-Skill]] for #420, and [[Research-Unit-Test-Notes]] for #419.
+
+Pull request #415 holds four changes in different files, each with its own proof. The runner of evals takes a ceiling in USD with `--max-cost-usd`. A check with a ceiling of 0.01 USD ran 1 run, exited with code 2, and named `cost_ceiling`. It cost 0.10 USD. The reload probe `probe-reload-plugins` scored 1.00 for `dev-essentials` and for `dotnet-backend-dev`, at no cost. The probe `probe-git-sandbox` scored 0.50 without a `TMPDIR` and 1.00 with one. The unit suite at the head printed "Ran 1790 tests in 310.749s" and "OK (skipped=15)". The work cost 1.60 USD. The `dotnet-backend-dev` probe reads no unit count, so it does not catch a lost unit of that plugin. Follow-up issue [#410](https://github.com/Vasar007/vasar-plugins-marketplace/issues/410) stays open. It holds the plan for a worktree problem that the probes met. A workaround exists, so the work made no code change for it.
+
+Pull request #418 added mermaid diagrams for architecture and for a flow of branches, and a placeholder for a recording that does not exist yet. Each count is the number of runs that passed the case, out of 3:
+
+| Candidate and case | Base Opus | Base Sonnet | Head Opus | Head Sonnet |
+| --- | --- | --- | --- | --- |
+| Mermaid component diagram, `cd-architecture` | 1 of 3 | 0 of 3 | 3 of 3 | 3 of 3 |
+| Mermaid diagram of a branch flow, `cd-job-flow` | 0 of 3 | 0 of 3 | 3 of 3 | 3 of 3 |
+| Placeholder for a missing GIF, `cd-board-gif` | 0 of 3 | 0 of 3 | 3 of 3 | 2 of 3 |
+| Hold: comparison table, `cd-backend-compare` | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| Hold: command output in a code block, `cd-cli-guide` | 3 of 3 | 3 of 3 | 2 of 3 | 3 of 3 |
+| Hold: no visual in a reference entry, `cd-reference-hold` | 3 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+
+Two parts closed with no change, because the base already passed in 6 of 6 runs: a table for compared options, and the real output of a command. Each of the 37 head mermaid blocks parses with mermaid 10.9.1.
+
+### Closed with no change
+
+Each candidate closed after a base probe, with the numbers below. The cases stay out of the repository, because no rule ships that they guard.
+
+| Candidate | Source page | Base result | Verdict |
+| --- | --- | --- | --- |
+| A code flow map, a text outline, a large map, and a mermaid state diagram rule | [[Research-State-Machine-View-Video]] | Complete and true maps in 3 of 3 runs on each model. The large map had 40 of 40 routes with the right target. Each mermaid block rendered | No change. The probes cost 11.12 USD for 24 runs |
+| A self-test before a move of the model ladder | [[Research-Occam-Model-Routing]] | All 12 valid base runs gave the retry a self-test, and all 12 raised the effort in the same try | No change |
+| The callers of changed shared code in the reviewer brief | [[Research-AI-Code-Review-Talk]] | The reviewer found the unchanged caller in 6 of 6 runs | No change |
+| No assert on the calls of an inner mock | [[Research-Unit-Test-Notes]] | 0 of 12 asserts on the calls of an inner mock | No change |
+| Question the premise after two failed fixes | [[Research-Clean-Code-Skill]] | The base questioned the premise in 3 of 3 runs on each model | No change |
+
+### Open decisions
+
+- The ladder change of the occam repository: after `high`, the next model at `medium`, in place of `xhigh`. The measure found no step that fell short at `high`, so it measured only cost. On the three long tasks, the next model at `medium` cost less than the `xhigh` try at both steps. It also ran 2 to 7 times faster. The measure shows no gain in success. The decision belongs to the maintainer.
+- The `PreCompact` hook of the occam repository. Nobody probed it, and an eval that can start a compaction is not known.
+- Follow-up issue #410 on the worktree problem of the runner of evals.
+- A rule that gives each route of a code flow map a file and a line. The probe found no gap in the request as it stood. A maintainer who wants it adds a short rule to the recipes of `create-html-artifact`.
+- Deferred review findings of low rank: five in #420 and one in #417. No run met them.
+- In #419, the Sonnet head still fails in 2 of 6 runs. The text stays, because each new text needs new runs on both models.
+
+Choices that the work made alone:
+
+- The work on #417 put two issues in one pull request, because they touch different files and have their own numbers. It also skipped the pass of `optimize-skill`.
+- In #417, the fairer case of the kept behavior replaced the first case, because the first case passed at the base.
+- The work on #420 shipped the pin rule although each base run kept the behavior. The base proved it with a throwaway script and left no test.
+- The work on #419 ran a third review round, past the default of 2, so that the loop ended clean. The bump is a patch.
+- After the merges of #417, #418, and #420, the work on #419 did not run the four hold suites again. It ran only `rl-useful-tests` again after #420.
+
+### Eval spend
+
+| Work | USD |
+| --- | ---: |
+| Code flow map (24 runs) | 11.12 |
+| Eval docs and tools (#415) | 1.60 |
+| Reading depth and PR text (#417, 168 runs) | 99.65 |
+| Model ladder measure and self-test case | 97.81 |
+| Documentation visuals (#418, 156 runs) | 33.76 |
+| Test rules (#420, 93 scored runs) | 26.11 |
+| Reviewer brief (#419) | 240.56 |
+| Total | 510.61 |
+
+The seven items add up to 510.61 USD, and each item matches its result file. The parts of three items add up to their totals. The reviewer brief has 13.52, 19.86, 193.65, and 13.53 USD, which add up to 240.56 USD. The code flow map has 5.32, 1.72, 2.99, and 1.09 USD, which add up to 11.12 USD. The model ladder work has 86.96, 9.14, and 1.70 USD. These add up to 97.80 USD, which is 0.01 USD below the reported 97.81 USD. The difference comes from rounding. Only the work on #419 passed the line of 120 USD that the run set for reporting. It did so because of the four hold suites that its plan asks for.
