@@ -1,13 +1,14 @@
 # Research: the video with a view of state machines
 
-The source is the video ["The Joy of coding is Gone | Prime Reacts"](https://www.youtube.com/watch?v=z8Up6gLL3k8) of the channel ThePrimeagenHighlights, published on November 24, 2026. It runs 31:27. The host reacts to the essay video ["The Joy of Coding Is Gone: My Honest Take on AI"](https://www.youtube.com/watch?v=gIvVjepvdMg) by Michael Hoff. The analysis ran on December 1, 2026 and judged one part of the video, from 8:38 to 10:26, against `create-html-artifact` of `dev-essentials`. In that part, the host shows a view of the state machines of his own program. No change shipped. Each part of the candidate closed at the base on both agent models.
+The source is the video ["The Joy of coding is Gone | Prime Reacts"](https://www.youtube.com/watch?v=z8Up6gLL3k8) of the channel ThePrimeagenHighlights, published on November 24, 2026. It runs 31:27. The host reacts to the essay video ["The Joy of Coding Is Gone: My Honest Take on AI"](https://www.youtube.com/watch?v=gIvVjepvdMg) by Michael Hoff. The analysis ran on December 1, 2026 and judged one part of the video, from 8:38 to 10:26, against `create-html-artifact` of `dev-essentials`. In that part, the host shows a view of the state machines of his own program. The first probe closed with no change on December 1. A second probe on December 2 and 3 looked at the form of the map and at the sources of its routes. It found a gap on both models, and the recipe shipped in pull request #428 and release v7.21.0.
 
 ## TL;DR
 
 - [What the video is](#what-the-video-is): a reaction video. The part that matters shows a Neovim view that draws the state machines of a job system as a text outline.
-- [Can the marketplace give this output](#can-the-marketplace-give-this-output): not the live tool. A static HTML map of the same content is in reach of `create-html-artifact` today.
+- [Can the marketplace give this output](#can-the-marketplace-give-this-output): not the live tool. A static HTML map of the same content is in reach of `create-html-artifact`. Since release v7.21.0 it has a recipe for it.
 - [Point table](#point-table): 23 points. 2 lead to candidates, 4 are already covered, and 17 get no change.
-- [What the probes found](#what-the-probes-found): the base already gives a complete and true map on both models. It does so at two sizes, in a text form, and in the mermaid state diagram form. No recipe and no rule ships.
+- [What the probes found](#what-the-probes-found): when the request names HTML, the base gives a complete and true map on both models. It does so at two sizes, in a text form, and in the mermaid state diagram form.
+- [The second probe and the recipe](#the-second-probe-and-the-recipe): the base maps have three forms and give no line for a route. The skill starts in 0 of 12 runs with no word of HTML. The recipe fixes the form and the source of each route. Pull request #428, release v7.21.0.
 - [Text of the key frames](#text-of-the-key-frames): the view of each of eight key frames, copied as text with the timecodes.
 
 ## What the video is
@@ -53,8 +54,8 @@ The verdict of the analysis: no skill can give the live tool. It is code of one 
 | 5 | 5:54 | Agents now explore the code, run tests, and iterate on their own. | none | no change | A fact of the tools. |
 | 6 | 6:32 | Most old work was boring. Agents make a large change of the architecture cheap. | none | no change | An opinion. |
 | 7 | 7:58 | It is not clear how a new engineer learns in depth now. | none | no change | An open question with no rule. |
-| 8 | 8:38 | A view of the shape of the program: machines, states, steps, error routes, end values. | `create-html-artifact` | candidate 1 | The mechanics exist. No recipe covers a map of code flow. Closed with no change. |
-| 9 | 9:42 | The view comes from a `visualize` call in the code, so it shows the real code. | `create-html-artifact` | candidate 1 | The recipe can say: prefer a dump that the code makes, and else cite the file and line of each route. Closed with no change. |
+| 8 | 8:38 | A view of the shape of the program: machines, states, steps, error routes, end values. | `create-html-artifact` | candidate 1 | The mechanics existed. No recipe covered a map of code flow. The first probe closed with no change. The second probe found a gap, and the recipe shipped. |
+| 9 | 9:42 | The view comes from a `visualize` call in the code, so it shows the real code. | `create-html-artifact` | candidate 1 | The recipe can say: prefer a dump that the code makes, and else cite the file and line of each route. The first probe saw no gap. The second probe shipped the file and line of each route. |
 | 10 | 10:07 | Zig compile-time code can give a representation of the program. | none | no change | Tied to one language. |
 | 11 | 11:02 | A search agent grabs the first match. He asks it to try again. | `bug-hunt` | already covered | Bug hunt runs several hunters and a verifier. |
 | 12 | 12:10 | Intellect solves a problem. Wisdom picks which problem to solve. | none | no change | An opinion. |
@@ -73,9 +74,13 @@ The verdict of the analysis: no skill can give the live tool. It is code of one 
 ## Candidates
 
 1. A recipe "code flow map" in `create-html-artifact`. It starts with a header and a stats grid, then a tree of the flows. Each flow gets one section with its states, steps, error routes, catch routes, and end values. The recipe has two rules. Use the flow data that the code prints. Else read the code and give the file and line of each route. Invent no route, and drop none.
-2. Rules for the mermaid `stateDiagram-v2` form in the gotchas file of the skill, so that a state diagram renders the first time.
+2. Rules for the mermaid `stateDiagram-v2` form in the gotchas file of the skill, so that a state diagram renders the first time. Closed with no change.
+
+Candidate 1 closed after the first probe and shipped after the second.
 
 ## What the probes found
+
+This section holds the first probe, of December 1, 2026. The next section holds the second probe, which changed the verdict.
 
 The base is `main` at `b1c8fb7`, with dev-essentials 6.14.0. Each line is 3 runs with an Opus agent and 3 runs with a Sonnet agent. The judge was Sonnet, and Claude Code was 2.1.333. The analysis read each output file by hand and rendered each mermaid block with `mmdc` 10.9.1.
 
@@ -95,7 +100,7 @@ Details:
 
 Spend: 11.12 USD for 24 runs. The small probes cost 5.32 USD with Opus and 1.72 USD with Sonnet. The scale probe cost 2.99 USD with Opus and 1.09 USD with Sonnet. No run failed or was void.
 
-Decisions:
+Decisions of the first probe, before the second probe:
 
 - Static form: no recipe, no mode, no reference file, and no extraction script. The base already gives a complete and true map on both models at both sizes.
 - Live form: none ships. A skill cannot ship an editor plugin. The nearest form with real use is a text outline in the terminal or in a Markdown file, and the base gives it on request.
@@ -107,6 +112,49 @@ Decisions:
 How a user gets the map today. Ask in words that name HTML or the skill. Example: "Visualize the jobs in src/jobs for me: make an HTML map of their states, their steps, and the routes between the states, with the error paths. Save it as job-map.html." For the text form, ask for an indented text outline that you can read in the terminal.
 
 Two findings for other work. A judge grader is noisy on an HTML file of more than about 10 KB: it voted FAIL on 2 right maps. For a large artifact, a regex grader or a script check is more reliable. A regex grader on the trace can read each HTML file that a run writes. The trace holds each Write or Edit call on one line.
+
+## The second probe and the recipe
+
+The first probe asked for the HTML map by name, and the maps were true. A second look asked two other questions. Do two maps of the same code have the same form? Does each route say where it comes from? Issue #421 holds the work. Each case ran 3 times on Opus and 3 times on Sonnet, on Claude Code 2.1.334, at the base and at the head.
+
+What the base did:
+
+- The three HTML maps, the three text outlines, and the three large maps of each model had three different forms.
+- No HTML map and no text outline gave a line of code for each route.
+- The skill started in 0 of 12 runs whose request did not name HTML.
+
+What shipped, in pull request #428 and release v7.21.0 (`dev-essentials` 6.19.0 to 6.20.0):
+
+- The recipe `references/code-flow-map.md` fixes the parts of the map, their order, the marks, and the source of each route as `path:line`. It has rules for plain code and one small example.
+- The skill uses the form only on a request for such a map. If the request has no word of HTML, page, browser, diagram, or "visualize", the map is a text outline in the reply or in the named file. Else it is an HTML page. Both outputs hold the same parts and lines.
+- A map of more than 30 states becomes an index file and one file for each flow.
+- The recipe is its own file, so that the plan and review workflows do not load it.
+- Five cases guard it, plus a trigger case and a near-miss case. Unit tests check the graders.
+
+Numbers, as runs that pass out of 3:
+
+| Case | Base Opus | Base Sonnet | Head Opus | Head Sonnet |
+| --- | --- | --- | --- | --- |
+| HTML map, each grader | 0 of 3 | 0 of 3 | 3 of 3 | 3 of 3 |
+| Outline, skill starts | 0 of 3 | 0 of 3 | 3 of 3 | 3 of 3 |
+| Outline, each grader | 0 of 3 | 0 of 3 | 3 of 3 | 2 of 3 |
+| Request with no form, skill starts | 0 of 3 | 0 of 3 | 3 of 3 | 3 of 3 |
+| Request with no form, each grader | 0 of 3 | 0 of 3 | 2 of 3 | 3 of 3 |
+| Large map, each grader | 0 of 3 | 0 of 3 | 3 of 3 | 3 of 3 |
+| Plan view, no part of the map | 3 of 3 | 3 of 3 | 6 of 6 | 6 of 6 |
+| Trigger case, map of the states | not run | not run | 3 of 3 | 3 of 3 |
+
+A script compared the large maps with the code: 60 of 60 routes had the right line in 6 of 6 maps. The hold suites showed no drop, base against head. Unit suite at the head: 1833 tests, OK, 15 skipped. Spend: 125.11 USD. The recipe changed in five rounds, and each round ran on two models.
+
+Limits:
+
+- A request such as "Show me the state machine of this code" started the skill in 1 of 6 Sonnet runs. On Opus it started in 6 of 6 runs. The docs name this limit.
+- Two head outlines missed. One Sonnet outline gave line 16 for a route on line 15. One Opus outline had two lines in the wrong order.
+- Two large maps can still differ in small parts of the flow tree, such as the name of a caller. Each line was true.
+- The first text of the recipe leaked into one plan view on Sonnet. The pointer then moved to another section, and the plan view stayed clean in 12 of 12 runs.
+- A route grader of the form cannot pass a map in another form, so the score leaves these graders out.
+- The review loop ended at its round limit. Nobody reviewed the last edits of two documentation files. No blocking finding was open.
+- The mermaid state diagram rule and the live view stay out. A skill cannot ship an editor plugin.
 
 ## Text of the key frames
 

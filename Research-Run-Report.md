@@ -2,6 +2,8 @@ This page is the report of the research run of November 2026. The run analyzed e
 
 A second run on December 1, 2026 analyzed five more sources. Its section [Run of 2026-12-01](#run-of-2026-12-01) holds its sources, its changes, its closed candidates, and its eval spend.
 
+A follow-up run on December 2 and 3, 2026 took four open points of that run. Its section [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02) holds its four pull requests, its numbers, its limits, and its eval spend.
+
 The run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -14,6 +16,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Task session](#task-session-of-2026-11-27): eight pull requests from #391 to #398, in the releases v7.5.1 to v7.11.0, for 190.46 USD of evals.
 - [Open points](#open-points-for-the-maintainer): the questions that the task session left for the maintainer, and the choices that the run made alone.
 - [Run of 2026-12-01](#run-of-2026-12-01): five sources and five merged pull requests, from #415 to #420, in the releases v7.15.1 to v7.18.1, for 510.61 USD of evals.
+- [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02): four merged pull requests (#424, #426, #427, and #428), in the releases v7.18.2 to v7.21.0, for 321.05 USD of evals. The ladder change, the `PreCompact` hook, and the code flow map shipped, and the regex graders got a larger memory pool.
 
 ## Sources
 
@@ -181,10 +184,10 @@ The maintainer picked the full mode for this batch on December 1, 2026. The batc
 
 | Source | Page | Result |
 | --- | --- | --- |
-| The repository `romulorgc/occam`, a hook and a skill for model routing | [[Research-Occam-Model-Routing]] | No change. One decision and one hook stay open |
+| The repository `romulorgc/occam`, a hook and a skill for model routing | [[Research-Occam-Model-Routing]] | No change on December 1. The ladder change and the hook shipped later, in the follow-up run |
 | The article on the skill `ub-mode` and its repository | [[Research-Clean-Code-Skill]] | Three rules, merged |
 | The articles "Test F.I.R.S.T." and "TDD guided by ZOMBIES" | [[Research-Unit-Test-Notes]] | One change, merged |
-| The video "The Joy of Coding is Gone \| Prime Reacts" | [[Research-State-Machine-View-Video]] | No change |
+| The video "The Joy of Coding is Gone \| Prime Reacts" | [[Research-State-Machine-View-Video]] | No change on December 1. The recipe shipped later, in the follow-up run |
 | The video "How I Review AI Code" by John Kim | [[Research-AI-Code-Review-Talk]] | Two changes, merged |
 
 ### Changes
@@ -257,3 +260,79 @@ Choices that the work made alone:
 | Total | 510.61 |
 
 The seven items add up to 510.61 USD, and each item matches its result file. The parts of three items add up to their totals. The reviewer brief has 13.52, 19.86, 193.65, and 13.53 USD, which add up to 240.56 USD. The code flow map has 5.32, 1.72, 2.99, and 1.09 USD, which add up to 11.12 USD. The model ladder work has 86.96, 9.14, and 1.70 USD. These add up to 97.80 USD, which is 0.01 USD below the reported 97.81 USD. The difference comes from rounding. Only the work on #419 passed the line of 120 USD that the run set for reporting. It did so because of the four hold suites that its plan asks for.
+
+## Follow-up run of 2026-12-02
+
+On December 2, 2026 the maintainer approved the full mode for four open points of the run of 2026-12-01. Three of them shipped on December 3, 2026. One more fixed a limit of the eval runner. Each work had its own issue, its own pull request, and its own release. The agents were `claude-opus-5-5` and `claude-sonnet-5-5`. The runs used Claude Code 2.1.334 in WSL2, and each cell has 3 runs unless a line says otherwise. All four pull requests are merged.
+
+### Changes of the follow-up run
+
+| Issue | Change | Pull request | Release |
+| --- | --- | --- | --- |
+| [#423](https://github.com/Vasar007/vasar-plugins-marketplace/issues/423) | The eval runner gives the regex graders a memory pool of 1 GiB | [#424](https://github.com/Vasar007/vasar-plugins-marketplace/pull/424) | [v7.18.2](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.18.2), dev-essentials 6.17.2 |
+| [#422](https://github.com/Vasar007/vasar-plugins-marketplace/issues/422) | The model ladder moves a step to the next model at `medium` after a fall short at `high`. `xhigh` needs the word of the user or of a skill | [#426](https://github.com/Vasar007/vasar-plugins-marketplace/pull/426) | [v7.19.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.19.0), dev-essentials 6.18.0 |
+| [#425](https://github.com/Vasar007/vasar-plugins-marketplace/issues/425) | A `PreCompact` hook keeps check results and unproved facts in the summary of a compaction | [#427](https://github.com/Vasar007/vasar-plugins-marketplace/pull/427) | [v7.20.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.20.0), dev-essentials 6.19.0 |
+| [#421](https://github.com/Vasar007/vasar-plugins-marketplace/issues/421) | `create-html-artifact` draws a code flow map in one fixed form, on request | [#428](https://github.com/Vasar007/vasar-plugins-marketplace/pull/428) | [v7.21.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.21.0), dev-essentials 6.20.0 |
+
+The numbers of the ladder change and of the hook are on [[Research-Occam-Model-Routing]]. The numbers of the code flow map are on [[Research-State-Machine-View-Video]].
+
+#### Memory pool of the regex graders
+
+The eval tool runs its regex graders in the Bun of the `claude` binary. A test with the variable `BUN_JSC_maxRegExpStackSize` proved it on Claude Code 2.1.334: the verdict of a grader changed with the variable. The limit of the old patterns is a memory pool of 192 MiB. The root cause report is `oven-sh/bun#44698`, closed as not planned. `compare_versions.py` now sets the pool to 1 GiB, and a value of the caller stays.
+
+Sizes are thousands of characters between the calls. A cell gives the largest size with a match.
+
+| Pattern | 192 MiB (no variable) | 384 MiB | 1 GiB |
+| --- | --- | --- | --- |
+| Old `tests-before-commit` | 480 | 900 | 2,400 |
+| Old `untested-commit` | 190 | 380 | 1,000 |
+| `route-no-worktree-read` | 250 (set to 192 MiB) | not run | 1,500 |
+
+The guard probe `probe-regex-pool` scores 1.00 with the new setting and 0.50 with the old pool. Each run cost 0 USD. The unit suite at the head: 1811 tests, OK, 15 skipped.
+
+Limits:
+
+- A second limit stays, with many search starts. With 50 to 200 starts, on the tested sizes, the present patterns give no match with any pool from 192 MiB to 1 GiB. So the replay rule and the rewritten patterns of #332 stay. Nobody confirmed the cause.
+- A pool of 4 GiB crashed the eval tool with signal 6, so the pool stays at 1 GiB.
+- The cost of the pool on 28 texts: 81 seconds and 0.40 GB with the default, 293 seconds and 1.27 GB with 1 GiB. The memory is the peak of the eval process.
+- Nobody confirmed that the agent under test also gets the variable, or the variable in the binary on native Windows.
+- The title of the pull request names the change, not the plugin, because the code change is in `tests/evals`.
+
+#### Model ladder
+
+After a fall short at `high`, the step goes to the next model at `medium`. In four situations of a failed step, the new text gave the expected move in 6 of 6 runs. Sonnet at `high` went to Opus in place of Sonnet `xhigh`. Opus at `high` in interactive mode asked before Fable `medium`. No hold case got worse. The limits: no step fell short at `high` in any measure, so the gain in success is not shown. The rule does not say whether a named `xhigh` stays after a later change of the model. Spend: 104.13 USD for 242 runs.
+
+#### PreCompact hook
+
+In a session of 24 tasks and 206,000 tokens (138 points), Sonnet scored 20, 80, and 89 with no hook. With the hook, it scored 131, 137, and 137. Opus scored 88, 89, and 132 with no hook, and 132, 137, and 137 with the hook. The hook has two lines. Only two of the five items of the source shipped. The limits: it is no guarantee, and nobody confirmed the gain on Fable or in a session of more than 206,000 tokens. Spend: 91.81 USD.
+
+#### Code flow map
+
+At the base, no HTML map and no text outline gave a line for each route. The skill started in 0 of 12 runs with no word of HTML in the request. At the head, 6 of 6 HTML maps passed each grader of the form and of the sources. The large maps had 60 of 60 routes with the right line in 6 of 6 maps. The limit: "Show me the state machine of this code" started the skill in 1 of 6 Sonnet runs. Spend: 125.11 USD.
+
+### What the follow-up run settled
+
+- The open decision on the ladder change: shipped, in #426.
+- The open point on the `PreCompact` hook: shipped, in #427. An eval can start a compaction: a case with a history file and the prompt `/compact` makes a real compaction for about 0.2 to 0.5 USD.
+- The code flow map: the first probe closed it with no change. The second probe found a gap and shipped the recipe, in #428.
+- The open point on the regex engine: the eval tool runs its graders in the Bun of the `claude` binary. The memory pool is now set.
+
+### Open decisions of the follow-up run
+
+- The ladder keeps three moves, and its last rung is Fable at `high` or above. A step with no effort level moves one model up. The sentence that a higher effort costs less than a larger model is gone.
+- The history file of the `PreCompact` case is 280 KB in the plugin folder, so each user downloads it.
+- Three small test suggestions of the last review round of #427 stay open. None blocks.
+- In #428, the review loop ended at its round limit. Four findings of round 3 stay deferred, because they are small differences in the flow tree of large maps.
+- The full `optimize-skill` pass did not run on #426 and #428. It did not apply to #427, because no skill changed.
+
+### Eval spend of the follow-up run
+
+| Work | USD |
+| --- | ---: |
+| Code flow map (#428) | 125.11 |
+| `PreCompact` hook (#427) | 91.81 |
+| Model ladder (#426) | 104.13 |
+| Regex memory pool (#424) | 0.00 |
+| Total | 321.05 |
+
+The four items add up to 321.05 USD, and each item matches its result file. The pool work ran only free probes. Each of the three paid works spent more than 60 USD. The code flow map spent so much because the recipe changed in five rounds, and each round ran on two models. The hook spent so much because of one void run of 10.35 USD and the runs that measure each line alone. The runs of the run of 2026-12-01 and of the follow-up run add up to 831.66 USD.

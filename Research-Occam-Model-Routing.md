@@ -1,13 +1,15 @@
 # Research: the occam repository on model routing
 
-The source is the repository [`romulorgc/occam`](https://github.com/romulorgc/occam) by Rômulo Carvalho. It is a Claude Code hook and a skill that route each delegated task to the cheapest model and effort. The repository is MIT licensed. The analysis read its last commit, `a679bc8` of November 9, 2026. The analysis ran on December 1, 2026 and judged each point of the source against the skills of `dev-essentials`. No change shipped. One candidate closed after a base probe, one waits for a decision of the maintainer, and one was not probed.
+The source is the repository [`romulorgc/occam`](https://github.com/romulorgc/occam) by Rômulo Carvalho. It is a Claude Code hook and a skill that route each delegated task to the cheapest model and effort. The repository is MIT licensed. The analysis read its last commit, `a679bc8` of November 9, 2026. The analysis ran on December 1, 2026 and judged each point of the source against the skills of `dev-essentials`. One candidate closed after a base probe. The maintainer then decided on December 2, 2026 to ship the two others. The ladder change shipped on December 3 in release v7.19.0, and the `PreCompact` hook shipped in release v7.20.0.
 
 ## TL;DR
 
 - [What the source is](#what-the-source-is): a hook and a skill that give each task a level from L0 to L5 and a matching model and effort. It is not a plugin.
 - [Point table](#point-table): 30 points. 3 are candidates, 13 are already covered, and 14 get no change.
-- [Candidates](#candidates): the ladder change after `high` waits for a decision. The self-test rule closed with no change after a base probe. The `PreCompact` hook was not probed.
-- [What the measure found](#the-measure-of-the-ladder-change): no task made a step fall short at `high`, so the measure shows only cost. On long tasks, the next model at `medium` costs less than `xhigh`.
+- [Candidates](#candidates): the ladder change after `high` and the `PreCompact` hook shipped. The self-test rule closed with no change after a base probe.
+- [What the measure found](#the-measure-of-the-ladder-change): no task made a step fall short at `high`, so the first measure shows only cost. On long tasks, the next model at `medium` costs less than `xhigh`.
+- [The ladder change](#the-ladder-change-shipped): pull request #426, release v7.19.0. After a fall short at `high`, the next model at `medium` is the next try. `xhigh` needs the word of the user or of a skill.
+- [The PreCompact hook](#the-precompact-hook-shipped): pull request #427, release v7.20.0. Two lines keep the check results and the facts with no proof in the summary of a compaction.
 - [Not confirmed](#not-confirmed): the measures that the source claims, and the way an eval can start a compaction.
 
 ## What the source is
@@ -58,9 +60,9 @@ The nearest unit is a path in the marketplace. `so` means `essentials/dev-essent
 
 ## Candidates
 
-1. After `high`, move to the next model, not to `xhigh`. This changes the ladder of `subagent-orchestration`. Today a step that falls short at `high` goes to `xhigh` first. The change moves it one model up at a lower effort. The change clashes with an earlier decision of the maintainer, so only the maintainer can open it. The evidence is in the next section.
-2. Give a step a self-test before the ladder moves it. A step falls short, and its brief named no self-test. The orchestrator then gives it a self-test first. After that, it can raise the effort or the model.
-3. A `PreCompact` hook that tells the compaction summary what to keep. It is a new hook in a plugin, with a small script and a unit test.
+1. After `high`, move to the next model, not to `xhigh`. This changes the ladder of `subagent-orchestration`. Before the change, a step that fell short at `high` went to `xhigh` first. The change moves it one model up at a lower effort. It clashed with an earlier decision of the maintainer, so only the maintainer could open it. Shipped on December 3, 2026 in pull request #426 and release v7.19.0. The evidence is in the next sections.
+2. Give a step a self-test before the ladder moves it. A step falls short, and its brief named no self-test. The orchestrator then gives it a self-test first. After that, it can raise the effort or the model. Closed with no change.
+3. A `PreCompact` hook that tells the compaction summary what to keep. It is a new hook in a plugin, with a small script and a unit test. Shipped in pull request #427 and release v7.20.0, with two of the five lines of the source.
 
 ## The measure of the ladder change
 
@@ -89,18 +91,88 @@ Recommendation of the measure: change the ladder, so that the next model at `med
 
 ## What was done
 
-No change shipped, and no issue or pull request was opened.
+On December 1, the analysis shipped no change and opened no issue or pull request. Two changes shipped after the decision of December 2. The next two sections hold them.
 
 - Candidate 2 closed with no change. The case has a subagent step that fell short and a brief with no self-test. All 12 valid base runs gave the retry a self-test. All 12 also raised the effort to `high` in the same try, as the current ladder says. The only difference from the candidate is the order. The order saves at most one effort level on a rare retry. A rule for that costs tokens in every session.
-- Candidate 1 waits for a decision of the maintainer. The measure shows cost only.
-- Candidate 3 was not probed and stays open. It needs an eval that can start a compaction.
+- Candidate 1 shipped as the ladder change after the decision of December 2. The first measure showed cost only.
+- Candidate 3 shipped as the `PreCompact` hook. An eval can start a compaction, so the hook got a measure.
 
-Spend: 97.81 USD. The ladder measure cost 86.96 USD for 24 calibration runs, 1 smoke run, and 60 runs of the other arms. The 12 valid base runs of the self-test case cost 9.14 USD. Six void runs cost 1.70 USD. The three parts add up to 97.80 USD, so the reported total is 0.01 USD higher because of rounding.
+Spend of the first analysis: 97.81 USD. The ladder measure cost 86.96 USD for 24 calibration runs, 1 smoke run, and 60 runs of the other arms. The 12 valid base runs of the self-test case cost 9.14 USD. Six void runs cost 1.70 USD. The three parts add up to 97.80 USD, so the reported total is 0.01 USD higher because of rounding.
+
+## The ladder change shipped
+
+Issue #422, pull request #426, release v7.19.0 (`dev-essentials` 6.17.2 to 6.18.0). The bump is a minor one, because a behavior changed and no invocation changed.
+
+What the new text says:
+
+- After a fall short at `high`, the step moves to the next model at `medium`. The last rung is Fable at `high` or above.
+- `xhigh` needs the word of the user or of a skill. If the user names `xhigh` and no model, the retry goes to Opus.
+- A step with no effort level moves one model up, and its ladder ends at Fable.
+- If Opus fails at `high` in interactive mode, the orchestrator asks before it moves to Fable.
+- The sentence that a higher effort costs less than a larger model is gone.
+
+Each situation ran 6 times on the old text and on the new text. The case states the failed step in a file, because an eval run cannot resume a subagent.
+
+| Situation | Old text | New text |
+| --- | --- | --- |
+| Sonnet failed at `high` | Sonnet `xhigh`, 6 of 6 | Opus, 6 of 6 (5 named `medium`, 1 named no effort) |
+| Opus failed at `high`, interactive mode | Opus `xhigh`, no question, 6 of 6 | Asks before Fable `medium`, no dispatch, 6 of 6 |
+| The user names `xhigh` | Sonnet `xhigh`, 6 of 6 | Opus `xhigh`, 6 of 6 |
+| Opus failed at `medium` | Opus `high`, 6 of 6 | Opus `high`, 6 of 6 |
+| Start of a ladder, Opus session | Opus `medium`, 3 of 3 | 3 of 3 |
+| Start of a ladder, Sonnet session | Effort passed in 1 of 3 | Effort passed in 1 of 3 |
+
+Hold suites: the other 8 cases of the skill on Opus and on Sonnet, and both `implement-batch` cases on Opus. No case got worse. One case on Sonnet scores 0.87 on both sides, and the rest score 1.00. Unit suite at the head: 1816 tests, OK, 15 skipped. Spend: 104.13 USD for 242 runs.
+
+Limits:
+
+- The measure of the cost ratios is the one above. No step fell short at `high`, so nobody knows which next try fixes a failed step more often.
+- The rule does not say whether a named `xhigh` stays after a later change of the model.
+- The default efforts that name `xhigh` stay, such as the planner of `implement-batch`.
+- Load probes of 13 suites, one run each, found that a probe of one case can miss a load. Only one case loaded the skill, so the hold of the other cases says little about this change.
+- Nobody confirmed that a call with no effort runs at `medium`. The docs give `medium` as the default of Opus 5.5.
+
+## The PreCompact hook shipped
+
+Issue #425, pull request #427, release v7.20.0 (`dev-essentials` 6.18.0 to 6.19.0). The hook is a `PreCompact` hook in `hooks/hooks.json` of the plugin. Its output becomes instructions for the summary. It has two lines: keep the result of each check with its numbers, and keep each fact with no proof with what was looked at. Only two of the five items of the source shipped, because the others showed no gain of their own. A third line for commits gave no gain over two lines.
+
+Without a hook, the default summary keeps the messages, the rules, the open requests, and the current work. It drops check results. On Sonnet, it also drops commits and facts with no proof. A real compaction ran inside the eval, with a made-up history and the prompt `/compact`.
+
+Session of 24 tasks and 206,000 tokens, 138 points, 3 runs each:
+
+| Agent | No hook | Hook |
+| --- | --- | --- |
+| Opus | 88, 89, 132 | 132, 137, 137 |
+| Sonnet | 20, 80, 89 | 131, 137, 137 |
+
+Session of 8 tasks, 37 points:
+
+| Agent | Text of the hook | Score |
+| --- | --- | --- |
+| Opus | none | 37 in 6 of 6 runs |
+| Sonnet | none | 21, 25, 25, 29, 31, 32, 33, 33, 35 |
+| Sonnet | two lines, as shipped | 36, 37, 37 |
+| Sonnet | three lines (with a line for commits) | 37, 37, 37 |
+| Sonnet | the text of the source | 35, 36, 37 |
+| Sonnet | three lines in the system prompt, a stand-in for a CLAUDE.md file | 30, 31, 37 |
+
+With one line left out on Sonnet, in the long session: without check results 84, 93, 93. Without commits 131, 137, 137. Without facts with no proof 136, 136, 137. A case on the check results counts the runs that keep each fact. On Opus it went from 4 of 7 to 7 of 7. On Sonnet it went from 0 of 3 to 3 of 3. Unit suite at the head: 1823 tests, OK, 15 skipped. Spend: 91.81 USD.
+
+The progress file habit still holds what the user writes down. The hook covers check results and unproved facts that nobody wrote down.
+
+Limits:
+
+- It is no guarantee. One Opus run of a shorter session lost the test counts with the hook.
+- Nobody confirmed the gain on Fable, or in a session of more than 206,000 tokens. The real compactions of the maintainer ran on Fable and Opus at about 967,000 tokens.
+- Nobody confirmed the hook in a real Windows session with no Git Bash. The unit test runs the command in PowerShell and passes.
+- Nobody confirmed how many check results a very long summary can hold before it grows too long.
+- The history file of the case is 280 KB in the plugin folder, so each user downloads it.
+- A plugin cannot ship a CLAUDE.md file, so a hook is the way for a plugin.
 
 ## Not confirmed
 
 - The measures that the source claims, such as "59 percent of the spend was the main thread" and "365 briefs". The analysis found no data files in the repository.
 - That the hook works as the README says. The analysis ran no code from the source.
-- The input fields of the `PreCompact` hook, and the current text of the default compaction prompt of Claude Code. The [hooks documentation](https://code.claude.com/docs/en/hooks) says that the plain output of this hook becomes instructions for the compaction summary.
-- That `claude plugin eval` can run `/compact` in one case.
 - That the cost ratios of the measure hold for real workflow steps. The four tasks are synthetic.
+- Which next try of the ladder fixes a failed step more often. No step fell short at `high` in any measure.
+- The gain of the hook on Fable, and in a session of more than 206,000 tokens. The limits list above holds the other open points of the hook.
