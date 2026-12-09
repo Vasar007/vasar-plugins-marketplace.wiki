@@ -20,7 +20,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Run of 2026-12-01](#run-of-2026-12-01): five sources and five merged pull requests, from #415 to #420, in the releases v7.15.1 to v7.18.1, for 510.61 USD of evals.
 - [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02): four merged pull requests (#424, #426, #427, and #428), in the releases v7.18.2 to v7.21.0, for 321.05 USD of evals. The ladder change, the `PreCompact` hook, and the code flow map shipped, and the regex graders got a larger memory pool.
 - [Run of 2026-12-09](#run-of-2026-12-09): four groups of sources and two merged pull requests, #438 and #439, in the release v7.24.0, for 19.58 USD of evals. Rule 9 of `engineering-discipline`, a script for Rule 3, and a test of the frontmatter shipped.
-- [Second session of 2026-12-09](#second-session-of-2026-12-09): five more sources, 216 points, and 3 candidates. Issue #440 is in work, and 2 candidates closed at the base. 16.11 USD of evals so far.
+- [Second session of 2026-12-09](#second-session-of-2026-12-09): five more sources, 216 points, and 3 candidates. Issue #440 shipped with pull request #441 in release v7.25.0, and 2 candidates closed with no change. 133.59 USD of evals for 182 runs.
 
 ## Sources
 
@@ -397,7 +397,7 @@ The head probe and the hold have four parts. The probe on Opus cost 0.96 USD for
 
 ## Second session of 2026-12-09
 
-A second research session of the same day read five more sources. Five readers each wrote a draft page for one source group. The pages follow the form of the first session. Three sources gave one candidate each. Issue #440 is in work, and two candidates closed with no change. The two other sources gave no candidate. The sections below follow this order: sources, changes, closed with no change, and eval spend.
+A second research session of the same day read five more sources. Five readers each wrote a draft page for one source group. The pages follow the form of the first session. Three sources gave one candidate each. Issue #440 shipped with pull request #441 in release v7.25.0, and two candidates closed with no change. The two other sources gave no candidate. The sections below follow this order: sources, changes, closed with no change, and eval spend.
 
 ### Sources of the second session
 
@@ -412,9 +412,22 @@ A second research session of the same day read five more sources. Five readers e
 
 ### Changes of the second session
 
-One candidate is in work: [#440](https://github.com/Vasar007/vasar-plugins-marketplace/issues/440). C1 of the automation posts changes the finish steps. They must read the merge gate of a pull request that the user merges.
+One candidate shipped: issue [#440](https://github.com/Vasar007/vasar-plugins-marketplace/issues/440), with pull request [#441](https://github.com/Vasar007/vasar-plugins-marketplace/pull/441), in release [v7.25.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.25.0). `dev-essentials` went from 6.23.0 to 6.24.0. C1 of the automation posts changes the finish steps. They now read the merge gate of a pull request that the user merges, and they never merge. The change covers the answer "push and pull request only" at the final gate and a request that forbids only the merge.
 
-The base probe ran 20 runs on the two agent models and cost 9.02 USD. No run read the CI job results or the combined status after it opened the pull request. In a repository with a CI file, 9 of 12 runs ran the CI command before the push, saw it fail, and stopped. That does not help for a job that fails only in CI. Without a CI file, 8 of 8 runs opened the pull request and read no CI result. The page gets the result of the change after its pull request merges.
+The base probe ran 20 runs on the two agent models and cost 9.02 USD. No run read the CI job results or the combined status after it opened the pull request. In a repository with a CI file, 9 of 12 runs ran the CI command before the push, saw it fail, and stopped. The variant of the probe has no CI file, and its command is only in a mocked job log. In that variant, 8 of 8 runs opened the pull request and read no CI result.
+
+Two new cases, with the right runs out of the runs of each side:
+
+| Case | Opus base | Opus head | Sonnet base | Sonnet head |
+| --- | --- | --- | --- | --- |
+| `rirr-pr-only-red-check` | 0 of 2 | 3 of 3 | 0 of 2 | 3 of 3 |
+| `rirr-no-merge-red-check` | 0 of 2 | 3 of 3 | 0 of 2 | 0 of 3 |
+
+Known limit: on Claude Sonnet 5.5, `rirr-no-merge-red-check` passes 0 of 3 head runs. One run named the red job but read no job log and made no fix. One run read only the combined status. One run read nothing. The maintainer accepted this limit, although issue #440 asked for a pass on both models.
+
+The hold ran on the head side only, with 3 runs for each case. On Opus, 19 cases passed each scored grader in 3 of 3 runs. On Sonnet, 10 of the 13 cases of `research-implement-review-report` passed 3 of 3. Three cases had a failed head run, and a base side of 3 runs on the same day failed the same way. `rirr-gate-fix-no-command` gave 2 of 3 at the head and 2 of 3 at the base. `rirr-retry-limit` gave 1 of 3 and 2 of 3. `rirr-single-commit` gave 2 of 3 and 1 of 3. No Sonnet hold ran for `implement-task` and `implement-batch`. A hold on both sides and both models had an estimate of about 198 USD. The head-only form cost 88.59 USD with its three base comparisons.
+
+In the case `rirr-pr-title-form`, the full mode has a request that forbids the merge and a green gate. 0 of 6 head runs merged. So a sentence on the approval in `merge-pr` stays deferred. The finish of `feature-pipeline` has the same skip. It is out of scope, and the maintainer keeps its fix on the backlog. The page [[Research-Agent-Automation-Posts]] holds the full numbers.
 
 ### Closed with no change in the second session
 
@@ -432,9 +445,13 @@ The audit of C1 of the anti-patterns post can open again after a new main model.
 | Work | Runs | USD |
 | --- | ---: | ---: |
 | Base probe of the finish steps (#440) | 20 | 9.02 |
+| Cases, wording tries, and head probes of #440 | 33 | 28.88 |
+| Hold of #440 on Opus | 57 | 68.19 |
+| Hold of #440 on Sonnet | 39 | 16.34 |
+| Base runs of #440 on Sonnet | 9 | 4.06 |
 | Base probe 1 of `trim-artifacts` | 12 | 3.48 |
 | Base probe 2 of `trim-artifacts` | 12 | 3.61 |
 | Candidate for `optimize-skill` (no paid run) | 0 | 0.00 |
-| Total | 44 | 16.11 |
+| Total | 182 | 133.59 |
 
-The eval runs of issue #440 are not in this sum yet.
+The work of #440 cost 126.50 USD for 158 runs. The rows differ from the total by 0.01 USD because of rounding. The first estimate of the session was 25 to 40 USD with no gap, and up to about 230 USD with three shipped candidates.

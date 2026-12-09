@@ -19,7 +19,7 @@ The pages are in groups. Each group has the start date of its research run as it
 | Four scanners for the marks of AI work in code | A script holds the search list of Rule 3 of `engineering-discipline`. It shipped with Rule 9 in release v7.24.0. | [[Research-Code-Slop-Scanners]] |
 | The rule file `andrej-karpathy-skills` and the reply skill `caveman` | No change. Neither source gave a candidate for the marketplace. | [[Research-Agent-Rule-File-And-Terse-Output]] |
 | The post `Unhobbling agent harnesses` on anti-patterns | No change. C1, the prompt audit of Claude Code, closed after a read-only audit. | [[Research-Agent-Program-Anti-Patterns-Post]] |
-| Two X articles on agent automation | C1, a read of the merge gate, is in work as issue #440. | [[Research-Agent-Automation-Posts]] |
+| Two X articles on agent automation | With a request to keep the merge, the finish steps read the merge gate and never merge. Issue #440, release v7.25.0. One known limit on Claude Sonnet 5.5. | [[Research-Agent-Automation-Posts]] |
 | The LangChain post "Building Persistent Agents" | No change. C1, a question about facts that contradict each other, closed at the base probe. | [[Research-Persistent-Agents-Post]] |
 | The research, plan, implement method of one team and its guide for agent programs | No change. The sources gave no candidate. | [[Research-Research-Plan-Implement-Method]] |
 | The repository of skills for context engineering | No change. The source gave no candidate. | [[Research-Context-Engineering-Skills]] |
