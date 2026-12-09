@@ -8,7 +8,7 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| All sources of the runs | Report of the November 2026 run with its task session, and of the runs of December 1, 2026 and December 9, 2026 | [[Research-Run-Report]] |
+| All sources of the runs | Report of the November 2026 run with its task session, and of the runs of December 1 and December 9, 2026, with its second session | [[Research-Run-Report]] |
 
 ## 2026-12-09
 
@@ -18,6 +18,11 @@ The pages are in groups. Each group has the start date of its research run as it
 | Three skills that remove the marks of AI text from prose | No change. Five points for the linter of the outside plugin `simple-english` stay on the page, and the maintainer posted no upstream issue. | [[Research-Prose-Slop-Skills]] |
 | Four scanners for the marks of AI work in code | A script holds the search list of Rule 3 of `engineering-discipline`. It shipped with Rule 9 in release v7.24.0. | [[Research-Code-Slop-Scanners]] |
 | The rule file `andrej-karpathy-skills` and the reply skill `caveman` | No change. Neither source gave a candidate for the marketplace. | [[Research-Agent-Rule-File-And-Terse-Output]] |
+| The post `Unhobbling agent harnesses` on anti-patterns | No change. C1, the prompt audit of Claude Code, closed after a read-only audit. | [[Research-Agent-Program-Anti-Patterns-Post]] |
+| Two X articles on agent automation | C1, a read of the merge gate, is in work as issue #440. | [[Research-Agent-Automation-Posts]] |
+| The LangChain post "Building Persistent Agents" | No change. C1, a question about facts that contradict each other, closed at the base probe. | [[Research-Persistent-Agents-Post]] |
+| The research, plan, implement method of one team and its guide for agent programs | No change. The sources gave no candidate. | [[Research-Research-Plan-Implement-Method]] |
+| The repository of skills for context engineering | No change. The source gave no candidate. | [[Research-Context-Engineering-Skills]] |
 
 ## 2026-12-01
 

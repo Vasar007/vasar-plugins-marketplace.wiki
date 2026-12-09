@@ -20,6 +20,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Run of 2026-12-01](#run-of-2026-12-01): five sources and five merged pull requests, from #415 to #420, in the releases v7.15.1 to v7.18.1, for 510.61 USD of evals.
 - [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02): four merged pull requests (#424, #426, #427, and #428), in the releases v7.18.2 to v7.21.0, for 321.05 USD of evals. The ladder change, the `PreCompact` hook, and the code flow map shipped, and the regex graders got a larger memory pool.
 - [Run of 2026-12-09](#run-of-2026-12-09): four groups of sources and two merged pull requests, #438 and #439, in the release v7.24.0, for 19.58 USD of evals. Rule 9 of `engineering-discipline`, a script for Rule 3, and a test of the frontmatter shipped.
+- [Second session of 2026-12-09](#second-session-of-2026-12-09): five more sources, 216 points, and 3 candidates. Issue #440 is in work, and 2 candidates closed at the base. 16.11 USD of evals so far.
 
 ## Sources
 
@@ -393,3 +394,47 @@ The numbers of each change are on [[Research-Tools-Over-Rules-Post]] and [[Resea
 | Total | 19.58 |
 
 The head probe and the hold have four parts. The probe on Opus cost 0.96 USD for 3 runs, and the probe on Sonnet cost 0.46 USD for 3 runs. The hold on Opus cost 10.10 USD for 30 runs, and the hold on Sonnet cost 4.70 USD for 30 runs. The parts add up to 16.23 USD. The three items add up to 19.58 USD for 78 runs. The script of Rule 3 has no eval case of its own. The hold ran with the new text of Rule 3. The runs of 2026-12-01, the follow-up run, and this run add up to 851.24 USD.
+
+## Second session of 2026-12-09
+
+A second research session of the same day read five more sources. Five readers each wrote a draft page for one source group. The pages follow the form of the first session. Three sources gave one candidate each. Issue #440 is in work, and two candidates closed with no change. The two other sources gave no candidate. The sections below follow this order: sources, changes, closed with no change, and eval spend.
+
+### Sources of the second session
+
+| Source | Page | Points | Candidates |
+| --- | --- | ---: | ---: |
+| The post `Unhobbling agent harnesses` by Lance Martin | [[Research-Agent-Program-Anti-Patterns-Post]] | 39 | 1 |
+| Two X articles on automation with an agent | [[Research-Agent-Automation-Posts]] | 32 | 1 |
+| The LangChain post "Building Persistent Agents" | [[Research-Persistent-Agents-Post]] | 48 | 1 |
+| Two repositories on the research, plan, implement method | [[Research-Research-Plan-Implement-Method]] | 51 | 0 |
+| The skills for context engineering | [[Research-Context-Engineering-Skills]] | 46 | 0 |
+| Total |  | 216 | 3 |
+
+### Changes of the second session
+
+One candidate is in work: [#440](https://github.com/Vasar007/vasar-plugins-marketplace/issues/440). C1 of the automation posts changes the finish steps. They must read the merge gate of a pull request that the user merges.
+
+The base probe ran 20 runs on the two agent models and cost 9.02 USD. No run read the CI job results or the combined status after it opened the pull request. In a repository with a CI file, 9 of 12 runs ran the CI command before the push, saw it fail, and stopped. That does not help for a job that fails only in CI. Without a CI file, 8 of 8 runs opened the pull request and read no CI result. The page gets the result of the change after its pull request merges.
+
+### Closed with no change in the second session
+
+| Candidate | Source page | Result |
+| --- | --- | --- |
+| C1: `optimize-skill` reads the prompt audit of Claude Code | [[Research-Agent-Program-Anti-Patterns-Post]] | Closed with no change and with no eval run. The free first step ran as a read-only audit of 109 files of `dev-essentials`. The list gave 26 rows, and no row is worth a fix. 5 rows name a point that the project already closed with a measure. The other 21 rows are a gate, an order that matters, a format, or a safety stop. |
+| C1: `trim-artifacts` asks about facts that contradict each other | [[Research-Persistent-Agents-Post]] | Closed at the base with no change. Two base probes on Claude Opus 5.5 and Claude Sonnet 5.5 made 24 runs and cost 7.09 USD. In each probe, 12 of 12 runs kept both values and named the conflict in the final reply. The new case stays out of the repository. |
+| No candidate | [[Research-Research-Plan-Implement-Method]] | The page keeps its 51 points. None needs a change. |
+| No candidate | [[Research-Context-Engineering-Skills]] | The page keeps its 46 points. None needs a change. |
+
+The audit of C1 of the anti-patterns post can open again after a new main model. A run of the audit commands can also find a line that is worth a fix. Then the audit opens again.
+
+### Eval spend of the second session
+
+| Work | Runs | USD |
+| --- | ---: | ---: |
+| Base probe of the finish steps (#440) | 20 | 9.02 |
+| Base probe 1 of `trim-artifacts` | 12 | 3.48 |
+| Base probe 2 of `trim-artifacts` | 12 | 3.61 |
+| Candidate for `optimize-skill` (no paid run) | 0 | 0.00 |
+| Total | 44 | 16.11 |
+
+The eval runs of issue #440 are not in this sum yet.

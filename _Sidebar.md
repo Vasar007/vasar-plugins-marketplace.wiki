@@ -19,6 +19,11 @@
     - [[Research-Prose-Slop-Skills]]
     - [[Research-Code-Slop-Scanners]]
     - [[Research-Agent-Rule-File-And-Terse-Output]]
+    - [[Research-Agent-Program-Anti-Patterns-Post]]
+    - [[Research-Agent-Automation-Posts]]
+    - [[Research-Persistent-Agents-Post]]
+    - [[Research-Research-Plan-Implement-Method]]
+    - [[Research-Context-Engineering-Skills]]
   - 2026-12-01
     - [[Research-Occam-Model-Routing]]
     - [[Research-Clean-Code-Skill]]
