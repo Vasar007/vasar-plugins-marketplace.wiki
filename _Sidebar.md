@@ -14,6 +14,11 @@
 - **Research**
   - [[Research]]
   - [[Research-Run-Report]]
+  - 2026-12-09
+    - [[Research-Tools-Over-Rules-Post]]
+    - [[Research-Prose-Slop-Skills]]
+    - [[Research-Code-Slop-Scanners]]
+    - [[Research-Agent-Rule-File-And-Terse-Output]]
   - 2026-12-01
     - [[Research-Occam-Model-Routing]]
     - [[Research-Clean-Code-Skill]]

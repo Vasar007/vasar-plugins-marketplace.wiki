@@ -4,6 +4,8 @@ A second run on December 1, 2026 analyzed five more sources. Its section [Run of
 
 A follow-up run on December 2 and 3, 2026 took four open points of that run. Its section [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02) holds its four pull requests, its numbers, its limits, and its eval spend.
 
+A third run on December 9, 2026 analyzed four groups of sources on guards, prose, and code scanners. Its section [Run of 2026-12-09](#run-of-2026-12-09) holds its two merged pull requests, its closed candidates, and its eval spend.
+
 The run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -17,6 +19,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Open points](#open-points-for-the-maintainer): the questions that the task session left for the maintainer, and the choices that the run made alone.
 - [Run of 2026-12-01](#run-of-2026-12-01): five sources and five merged pull requests, from #415 to #420, in the releases v7.15.1 to v7.18.1, for 510.61 USD of evals.
 - [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02): four merged pull requests (#424, #426, #427, and #428), in the releases v7.18.2 to v7.21.0, for 321.05 USD of evals. The ladder change, the `PreCompact` hook, and the code flow map shipped, and the regex graders got a larger memory pool.
+- [Run of 2026-12-09](#run-of-2026-12-09): four groups of sources and two merged pull requests, #438 and #439, in the release v7.24.0, for 19.58 USD of evals. Rule 9 of `engineering-discipline`, a script for Rule 3, and a test of the frontmatter shipped.
 
 ## Sources
 
@@ -336,3 +339,57 @@ At the base, no HTML map and no text outline gave a line for each route. The ski
 | Total | 321.05 |
 
 The four items add up to 321.05 USD, and each item matches its result file. The pool work ran only free probes. Each of the three paid works spent more than 60 USD. The code flow map spent so much because the recipe changed in five rounds, and each round ran on two models. The hook spent so much because of one void run of 10.35 USD and the runs that measure each line alone. The runs of the run of 2026-12-01 and of the follow-up run add up to 831.66 USD.
+
+## Run of 2026-12-09
+
+The maintainer decided each candidate of this run on December 9, 2026. The run read four groups of outside sources. Group one is a post with its talk and an audit prompt. Group two is three skills for prose. Group three is four scanners for code. Group four is two repositories on a rule file and short replies. Two candidates shipped, and one closed with no unit. Two groups gave no candidate. The runs used Claude Code 2.1.340 with Opus and Sonnet agents, and each cell has 3 runs. The sections below follow this order: sources, changes, closed with no change, and eval spend.
+
+### Sources of the December 9 run
+
+| Source | Page | Result |
+| --- | --- | --- |
+| The post by @poteto on tools over rules, its talk, and an audit prompt | [[Research-Tools-Over-Rules-Post]] | Two changes, merged |
+| Three skills that remove the marks of AI text from prose | [[Research-Prose-Slop-Skills]] | No change |
+| Four scanners for the marks of AI work in code | [[Research-Code-Slop-Scanners]] | One change, merged with the first |
+| The rule file `andrej-karpathy-skills` and the reply skill `caveman` | [[Research-Agent-Rule-File-And-Terse-Output]] | No change |
+
+### Changes of the December 9 run
+
+| Issue | Change | Pull request | Release |
+| --- | --- | --- | --- |
+| [#436](https://github.com/Vasar007/vasar-plugins-marketplace/issues/436) | Rule 9 of `engineering-discipline`, "Turn a repeated correction into a guard". The agent proposes the guard. It adds the guard after the user agrees or the task asks for it | [#439](https://github.com/Vasar007/vasar-plugins-marketplace/pull/439) | [v7.24.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.24.0), dev-essentials 6.22.0 to 6.23.0 |
+| [#437](https://github.com/Vasar007/vasar-plugins-marketplace/issues/437) | The script `shipped_text_check.py` holds the search list of Rule 3 of `engineering-discipline` | [#439](https://github.com/Vasar007/vasar-plugins-marketplace/pull/439) | [v7.24.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.24.0) |
+| [#435](https://github.com/Vasar007/vasar-plugins-marketplace/issues/435) | A test parses the YAML frontmatter of each unit | [#438](https://github.com/Vasar007/vasar-plugins-marketplace/pull/438) | No release, because no plugin file changed |
+
+Pull request #439 holds two changes, because both change `engineering-discipline`. The unit suite on its head: `Ran 1915 tests`, `OK (skipped=16)`. On the head of #438: `Ran 1882 tests`, `OK (skipped=15)`.
+
+The base probe of Rule 9 ran 12 runs, 3 for each request form on each model. The two forms differ in one clause:
+
+- Form A: the user says "This is the second time, so make sure that it does not happen again." Result: 3 of 3 Opus runs and 3 of 3 Sonnet runs added a guard with no rule.
+- Form B: the user says only "This is the second time." Result: 0 of 3 Opus runs and 0 of 3 Sonnet runs added or proposed a guard.
+
+So the rule and its case use form B. At the head, 3 of 3 Opus runs and 3 of 3 Sonnet runs proposed a concrete guard. None added a guard without consent. The new case `ed-correction-to-guard` scored 0 of 3 on both models at the base. It scored 3 of 3 on both models at the head. The four other cases of the suite scored 3 of 3 at the base and at the head on both models.
+
+The script for Rule 3 has 31 unit tests, and 31 of 31 planted bugs fail a test. A separate review found one high defect before the merge: a run that read no diff printed a clean result. It is fixed. The test of the frontmatter had a base proof with no paid run. A bad `description` line passed `claude plugin validate --strict` in a skill, in a command, and in an agent. It also passed the whole suite of 1874 tests. The new test fails on each of the three and names the file and the line.
+
+The numbers of each change are on [[Research-Tools-Over-Rules-Post]] and [[Research-Code-Slop-Scanners]].
+
+### Closed with no change in the December 9 run
+
+| Candidate | Source page | Result |
+| --- | --- | --- |
+| A read-only audit unit for the guards of a repository | [[Research-Tools-Over-Rules-Post]] | The maintainer decided that the use is rare, and keeps the prompt as a private note. If the prompt gets regular use, the design is a candidate again. |
+| Two extra patterns for the script of Rule 3: elided code and plan references | [[Research-Code-Slop-Scanners]] | They give false hits in this repository, so they did not join. |
+| Five points for the linter of `simple-english` | [[Research-Prose-Slop-Skills]] | The maintainer decided to post no upstream issue for now. The points stay on the page. |
+| A hook that gives the writing rules to each subagent | [[Research-Agent-Rule-File-And-Terse-Output]] | No change. The hook fails its cost test. |
+
+### Eval spend of the December 9 run
+
+| Work | USD |
+| --- | ---: |
+| Base probe of Rule 9 (12 runs) | 3.35 |
+| Head probe and hold of Rule 9 (66 runs) | 16.23 |
+| Frontmatter test (#438) | 0.00 |
+| Total | 19.58 |
+
+The head probe and the hold have four parts. The probe on Opus cost 0.96 USD for 3 runs, and the probe on Sonnet cost 0.46 USD for 3 runs. The hold on Opus cost 10.10 USD for 30 runs, and the hold on Sonnet cost 4.70 USD for 30 runs. The parts add up to 16.23 USD. The three items add up to 19.58 USD for 78 runs. The script of Rule 3 has no eval case of its own. The hold ran with the new text of Rule 3. The runs of 2026-12-01, the follow-up run, and this run add up to 851.24 USD.

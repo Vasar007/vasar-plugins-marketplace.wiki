@@ -8,7 +8,16 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| All sources of the runs | Report of the November 2026 run with its task session, and of the run of December 1, 2026 | [[Research-Run-Report]] |
+| All sources of the runs | Report of the November 2026 run with its task session, and of the runs of December 1, 2026 and December 9, 2026 | [[Research-Run-Report]] |
+
+## 2026-12-09
+
+| Source | Result | Page |
+| --- | --- | --- |
+| The post by @poteto on tools over rules, its talk, and an audit prompt | `engineering-discipline` gets Rule 9, which proposes a guard after a repeated correction. A repository test parses the frontmatter of each unit. The audit unit closed with no change. Release v7.24.0. | [[Research-Tools-Over-Rules-Post]] |
+| Three skills that remove the marks of AI text from prose | No change. Five points for the linter of the outside plugin `simple-english` stay on the page, and the maintainer posted no upstream issue. | [[Research-Prose-Slop-Skills]] |
+| Four scanners for the marks of AI work in code | A script holds the search list of Rule 3 of `engineering-discipline`. It shipped with Rule 9 in release v7.24.0. | [[Research-Code-Slop-Scanners]] |
+| The rule file `andrej-karpathy-skills` and the reply skill `caveman` | No change. Neither source gave a candidate for the marketplace. | [[Research-Agent-Rule-File-And-Terse-Output]] |
 
 ## 2026-12-01
 
