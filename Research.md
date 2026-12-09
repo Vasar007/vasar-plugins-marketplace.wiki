@@ -2,7 +2,25 @@
 
 This section holds one page for each outside source that the maintainers analyzed for ideas. Each page says what was useful, what was not, and what was done with it.
 
-## Pages
+The pages are in groups. Each group has the start date of its research run as its name. In the wiki repository, the pages of a group are in the folder `research/<date>/`. The address of a page does not change with its folder.
+
+## Run report
+
+| Source | Result | Page |
+| --- | --- | --- |
+| All sources of the runs | Report of the November 2026 run with its task session, and of the run of December 1, 2026 | [[Research-Run-Report]] |
+
+## 2026-12-01
+
+| Source | Result | Page |
+| --- | --- | --- |
+| The repository `romulorgc/occam`, a hook and a skill for model routing | After a fall short at `high`, the ladder moves a step to the next model at `medium`, and `xhigh` needs the word of the user or of a skill. A `PreCompact` hook keeps check results and unproved facts in the summary of a compaction. The self-test rule closed after a base probe. | [[Research-Occam-Model-Routing]] |
+| The article "Автор «Чистого кода» выпустил бесплатный скилл для ИИ-агентов" and the repository `unclebob/ub-mode` | `engineering-discipline` gets three test rules. See a new test of a bug fix fail. See a new test fail against one changed line. Pin the behavior before a refactor. | [[Research-Clean-Code-Skill]] |
+| The articles "Test F.I.R.S.T." and "TDD guided by ZOMBIES" | The reviewer brief of `review-loop` tells a read-back test from a test that calls the code. | [[Research-Unit-Test-Notes]] |
+| The video "The Joy of coding is Gone \| Prime Reacts" and its view of state machines | A code flow map in one fixed form, on request. The first probe closed with no change, and the second probe found a gap. Release v7.21.0. | [[Research-State-Machine-View-Video]] |
+| The video "How I Review AI Code" by John Kim | `help-review-pr` gives each changed file a reading depth, and `compose-pr` names the behavior that stays on purpose. | [[Research-AI-Code-Review-Talk]] |
+
+## 2026-11-27
 
 | Source | Result | Page |
 | --- | --- | --- |
@@ -17,9 +35,3 @@ This section holds one page for each outside source that the maintainers analyze
 | The video "Fable 5.2 or Opus? When to use each model in Claude Code" | No change. The model rules of `subagent-orchestration` already match it. | [[Research-Video-Fable-Or-Opus]] |
 | The video "Everything You Know About Skills IS OUTDATED" | No change. An earlier research already shipped its points. | [[Research-Video-Skills-Outdated]] |
 | The video "5 GitHub Repos: Agent Skills for Design, Security and Fewer Tokens (Nov 2026)" | No change. No repository gives a new unit or a change of a unit. | [[Research-Video-Five-Skill-Repos]] |
-| The repository `romulorgc/occam`, a hook and a skill for model routing | After a fall short at `high`, the ladder moves a step to the next model at `medium`, and `xhigh` needs the word of the user or of a skill. A `PreCompact` hook keeps check results and unproved facts in the summary of a compaction. The self-test rule closed after a base probe. | [[Research-Occam-Model-Routing]] |
-| The article "Автор «Чистого кода» выпустил бесплатный скилл для ИИ-агентов" and the repository `unclebob/ub-mode` | `engineering-discipline` gets three test rules. See a new test of a bug fix fail. See a new test fail against one changed line. Pin the behavior before a refactor. | [[Research-Clean-Code-Skill]] |
-| The articles "Test F.I.R.S.T." and "TDD guided by ZOMBIES" | The reviewer brief of `review-loop` tells a read-back test from a test that calls the code. | [[Research-Unit-Test-Notes]] |
-| The video "The Joy of coding is Gone \| Prime Reacts" and its view of state machines | A code flow map in one fixed form, on request. The first probe closed with no change, and the second probe found a gap. Release v7.21.0. | [[Research-State-Machine-View-Video]] |
-| The video "How I Review AI Code" by John Kim | `help-review-pr` gives each changed file a reading depth, and `compose-pr` names the behavior that stays on purpose. | [[Research-AI-Code-Review-Talk]] |
-| All sources of the runs | Report of the November 2026 run with its task session, and of the run of December 1, 2026 | [[Research-Run-Report]] |
