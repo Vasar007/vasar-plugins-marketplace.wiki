@@ -14,6 +14,12 @@
 - **Research**
   - [[Research]]
   - [[Research-Run-Report]]
+  - 2026-12-10
+    - [[Research-Skills-Of-One-Engineer]]
+    - [[Research-Development-Method-Framework]]
+    - [[Research-Review-QA-And-Ship-Skills]]
+    - [[Research-Change-Lifecycle-Skills]]
+    - [[Research-Compound-Loop-And-Self-Written-Rules]]
   - 2026-12-09
     - [[Research-Tools-Over-Rules-Post]]
     - [[Research-Prose-Slop-Skills]]

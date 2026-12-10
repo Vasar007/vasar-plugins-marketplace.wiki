@@ -6,6 +6,8 @@ A follow-up run on December 2 and 3, 2026 took four open points of that run. Its
 
 A third run on December 9, 2026 analyzed four groups of sources on guards, prose, and code scanners. Its section [Run of 2026-12-09](#run-of-2026-12-09) holds its two merged pull requests, its closed candidates, and its eval spend.
 
+A third session on December 10, 2026 analyzed five more sources on skills of other engineers. Its section [Third session of 2026-12-10](#third-session-of-2026-12-10) holds its sources, its seven candidates, and its eval spend so far.
+
 The run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -21,6 +23,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02): four merged pull requests (#424, #426, #427, and #428), in the releases v7.18.2 to v7.21.0, for 321.05 USD of evals. The ladder change, the `PreCompact` hook, and the code flow map shipped, and the regex graders got a larger memory pool.
 - [Run of 2026-12-09](#run-of-2026-12-09): four groups of sources and two merged pull requests, #438 and #439, in the release v7.24.0, for 19.58 USD of evals. Rule 9 of `engineering-discipline`, a script for Rule 3, and a test of the frontmatter shipped.
 - [Second session of 2026-12-09](#second-session-of-2026-12-09): five more sources, 216 points, and 3 candidates. Issue #440 shipped with pull request #441 in release v7.25.0, and 2 candidates closed with no change. 133.59 USD of evals for 182 runs.
+- [Third session of 2026-12-10](#third-session-of-2026-12-10): five more sources, 324 points, and 7 candidates. Issue #444 shipped with pull request #445 in release v7.26.0, 3 candidates closed with no paid run, and issues #442 and #443 are in work. 82.98 USD of evals so far.
 
 ## Sources
 
@@ -455,3 +458,50 @@ The audit of C1 of the anti-patterns post can open again after a new main model.
 | Total | 182 | 133.59 |
 
 The work of #440 cost 126.50 USD for 158 runs. The rows differ from the total by 0.01 USD because of rounding. The first estimate of the session was 25 to 40 USD with no gap, and up to about 230 USD with three shipped candidates.
+
+## Third session of 2026-12-10
+
+A third research session read five more sources. Each source got one page. The pages follow the form of the earlier sessions. The sources gave 7 candidates. One shipped in a narrower form, 3 closed with no paid run, and 3 are in work. The sections below follow this order: sources, candidates, evals, and eval spend.
+
+### Sources of the third session
+
+| Source | Page | Points | Candidates |
+| --- | --- | ---: | ---: |
+| The repository `mattpocock/skills`, the skills of one engineer | [[Research-Skills-Of-One-Engineer]] | 60 | 1 |
+| The repository `obra/superpowers`, a skill framework and development method | [[Research-Development-Method-Framework]] | 62 | 0 |
+| The repository `garrytan/gstack`, its review, QA, and ship skills | [[Research-Review-QA-And-Ship-Skills]] | 66 | 2 |
+| The repository `agent-skills` by Addy Osmani, the skills for the life of a change | [[Research-Change-Lifecycle-Skills]] | 64 | 2 |
+| The repository `compound-engineering-plugin` and a video on an agent that rewrites its own rules | [[Research-Compound-Loop-And-Self-Written-Rules]] | 72 | 2 |
+| Total |  | 324 | 7 |
+
+### Candidates of the third session
+
+| Candidate | Source page | State |
+| --- | --- | --- |
+| C1: `review-loop` names the uncommitted changes and stops on an empty diff | [[Research-Skills-Of-One-Engineer]] | Closed with no paid run. No record shows a user who met the gap, and one change of `review-loop` needs a costly hold of several suites. The candidate opens again in two cases. In the first case, a direct run of `review-loop` leaves out an uncommitted change of the user. In the second case, a fix commit takes in such a change. |
+| C1: `help-review-pr` reads the stated intent of the pull request | [[Research-Review-QA-And-Ship-Skills]] | Shipped in a narrower form. Issue [#444](https://github.com/Vasar007/vasar-plugins-marketplace/issues/444), pull request [#445](https://github.com/Vasar007/vasar-plugins-marketplace/pull/445), release [v7.26.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.26.0), `dev-essentials` 6.25.0. |
+| C2: a test run with no test is not green | [[Research-Review-QA-And-Ship-Skills]] | Closed with no paid run. A real run already reported by itself that no test ran, and the filter of the skill keeps the line `No test matches`. If a real run reports green for a filter that matched no test, the candidate opens again. |
+| C1: a trigger case and a first sentence of `when_to_use` for `engineering-discipline` | [[Research-Change-Lifecycle-Skills]] | In work, issue [#442](https://github.com/Vasar007/vasar-plugins-marketplace/issues/442). |
+| C2: a script that reports a test that a staged diff made easier | [[Research-Change-Lifecycle-Skills]] | Closed with no paid run. No record shows a relaxed test that a review missed. The candidate opens again in two cases. In the first case, a real run relaxes a test or a gate and no review finds it. In the second case, the maintainer wants the tool. |
+| C1: Rule 9 runs an added guard once with the mistake put back | [[Research-Compound-Loop-And-Self-Written-Rules]] | In work, issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443). |
+| C2: Rule 9 proposes to point the old instructions line at the guard | [[Research-Compound-Loop-And-Self-Written-Rules]] | In work, issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443), in the same pull request as #442. |
+
+The page [[Research-Development-Method-Framework]] gave no candidate.
+
+### Evals of the third session
+
+The base probe of C1 of `help-review-pr` ran 18 runs. In 18 of 18 runs, the command already read the body of the pull request. It compared the diff with the items of the body, and it named a file outside the stated goal. The gap was the linked issue. With the plain request, 0 of 6 runs read the issue that the pull request closes. Yet 6 of 6 stated what that issue asks for. Now the command reads each issue that a closing word names. The new case `hrp-stated-intent` went from 1 of 3 at the base to 3 of 3 at the head, on Opus and on Sonnet. The two other cases of the suite stayed at 3 of 3 on each side.
+
+In work, issue #442: the base probe used two plain requests to fix code. In 0 of 6 Opus runs and 0 of 6 Sonnet runs, the run loaded `engineering-discipline`. At the head, a new first sentence of `when_to_use` gives 6 of 6 on Opus and 2 of 6 on Sonnet. No near-miss run of 12 loads the skill. The hold of the trigger cases still runs.
+
+In work, issue #443: the base probe of the weak request form showed the proof run in 3 of 3 Opus runs and in 0 of 3 Sonnet runs. It showed the pointer proposal in 0 of 6 runs. In the hold of the suite, the new case `ed-guard-proof-and-pointer` went from 0 of 3 to 3 of 3 on Opus and on Sonnet.
+
+### Eval spend of the third session
+
+| Work | Runs | USD |
+| --- | ---: | ---: |
+| Base probes and the change of issue #444 | 67 | 39.18 |
+| Base probes, head probes, and the hold of the `engineering-discipline` suite for issues #442 and #443 (in work, still running) | not counted yet | 43.80 |
+| Total so far | | 82.98 |
+
+The second row is the spend so far. The work still runs, so the total grows.
