@@ -127,7 +127,7 @@ The analysis read 15 skills in full and the other 11 in part: headings, excuse t
 | C1 | In work, issue #442. |
 | C2 | Closed with no paid run on December 10, 2026. |
 
-C1 is in work as issue #442. A base probe used two plain requests to fix code. In 0 of 6 Opus runs and 0 of 6 Sonnet runs, the run loaded `engineering-discipline`. At the head, a new first sentence of `when_to_use` gives 6 of 6 on Opus and 2 of 6 on Sonnet. No near-miss run of 12 loads the skill. The hold of the trigger cases still runs.
+C1 is in work as issue #442. A base probe used two plain requests to fix code. In 0 of 6 Opus runs and 0 of 6 Sonnet runs, the run loaded `engineering-discipline`. At the head, a new first sentence of `when_to_use` gives 6 of 6 on Opus and 2 of 6 on Sonnet. No near-miss run of 12 loads the skill. The hold of the trigger suite ran its head side: each of the 38 older trigger cases passed 3 of 3 on both models. Pull request #446 is open.
 
 C2 closed with no paid run, because no record shows a relaxed test that a review missed. The candidate opens again in two cases. In the first case, a real run relaxes a test or a gate and no review finds it. In the second case, the maintainer wants the tool.
 

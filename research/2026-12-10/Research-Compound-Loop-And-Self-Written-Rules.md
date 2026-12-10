@@ -165,5 +165,5 @@ The block keeps the frame text word for word, so it uses the names of the source
 
 - The numbers of RW17, RW18, RW20, and RW21. The analysis did not read the paper arXiv 2610.14224.
 - The claim of the plugin that the tool set gets better with each use. The repository shows no measure of it.
-- The head result of the hold of the whole suite, which still runs.
+- The base side of the hold of the trigger suite. Only the head side ran.
 - How Rule 9 behaves in a repository with no lint tool.
