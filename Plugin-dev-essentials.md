@@ -40,6 +40,13 @@ This list is a map, not a full list. Ask Claude, or read the folders [`skills`](
 - Skills `compose-pr` and `compose-task`: write a pull request description, or a task description or issue.
 - Skills `git-sync`, `git-worktree-management`, and `github-mcp-conventions`: rules and steps for rebase, merge, worktrees, and GitHub MCP calls.
 
+### Research and decide
+
+- Skill `research-sources`: reads outside material for one goal of a project, such as an article, a video, or a repository. It gives each point a verdict against the project (`already there`, `no change`, or `candidate`), and it writes one page for each source. It can also search for sources. For a change goal, it reads the license of each source before it allows a copy of text. Readers run in parallel as subagents. Start it with "judge each point of this article against our repository" or "find units like ours". Its option `--goal` takes `change`, `decision`, or `facts`.
+- Skill `decision-interview`: interviews you on the open decisions of a plan, an idea, or a research run. It asks the whole frontier of open questions in one message, and it records each answer in a file before the next round. If you run it in the full mode or you are away, it takes the recommended answers and lists them for your review. Start it with "interview me on the open questions" or "grill me on this plan".
+
+Both skills take the option `--mode` of the work modes, and `research-sources` hands its candidates to `decision-interview`. See [[Research-Skill-Or-Workflow-Note]] for the measure behind them.
+
 ### Write and document
 
 - Skills `create-documentation`, `write-markdown`, `generate-xml-docs`, and `create-html-artifact`.

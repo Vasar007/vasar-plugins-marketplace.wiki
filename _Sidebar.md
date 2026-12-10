@@ -5,6 +5,7 @@
   - [[Plugin-doc-styles]]
   - [[Plugin-dotnet-backend-dev]]
   - [[Plugin-kb]]
+  - [[Plugin-meetings]]
 - **Guides**
   - [[Workflows-and-Work-Modes]]
   - [[Evals-and-Testing]]
@@ -15,6 +16,9 @@
   - [[Research]]
   - [[Research-Run-Report]]
   - 2026-12-10
+    - [[Research-Public-Research-And-Interview-Skills]]
+    - [[Research-Public-Meeting-Preparation-Skills]]
+    - [[Research-Skill-Or-Workflow-Note]]
     - [[Research-Skills-Of-One-Engineer]]
     - [[Research-Development-Method-Framework]]
     - [[Research-Review-QA-And-Ship-Skills]]

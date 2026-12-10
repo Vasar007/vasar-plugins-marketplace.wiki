@@ -8,6 +8,8 @@ A third run on December 9, 2026 analyzed four groups of sources on guards, prose
 
 A third session on December 10, 2026 analyzed five more sources on skills of other engineers. Its section [Third session of 2026-12-10](#third-session-of-2026-12-10) holds its sources, its seven candidates, and its eval spend so far.
 
+A fourth session on December 10, 2026 read 16 public units for three new skills. Its section [Fourth session of 2026-12-10](#fourth-session-of-2026-12-10) holds its two reads, its three new units, its numbers, and its eval spend.
+
 The run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -24,6 +26,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Run of 2026-12-09](#run-of-2026-12-09): four groups of sources and two merged pull requests, #438 and #439, in the release v7.24.0, for 19.58 USD of evals. Rule 9 of `engineering-discipline`, a script for Rule 3, and a test of the frontmatter shipped.
 - [Second session of 2026-12-09](#second-session-of-2026-12-09): five more sources, 216 points, and 3 candidates. Issue #440 shipped with pull request #441 in release v7.25.0, and 2 candidates closed with no change. 133.59 USD of evals for 182 runs.
 - [Third session of 2026-12-10](#third-session-of-2026-12-10): five more sources, 324 points, and 7 candidates. Issue #444 shipped with pull request #445 in release v7.26.0. Issues #442 and #443 shipped with pull request #446 in release v7.27.0. 3 candidates closed with no paid run. 159.22 USD of evals.
+- [Fourth session of 2026-12-10](#fourth-session-of-2026-12-10): two reads of 16 public sources, 178 points, and 6 candidates. Three new skills shipped. `decision-interview` and `research-sources` are in pull request #451 (release v7.29.0). `prepare-meeting` is in the new plugin `meetings`, in pull request #450 (release v7.28.0). 196.94 USD of evals.
 
 ## Sources
 
@@ -507,3 +510,60 @@ Two limits stay. A Sonnet agent loads the skill in 2 of 6 runs of the two start 
 | Total | 732 | 159.22 |
 
 The trigger hold with both sides cost 75.46 USD of the 120.04 USD. Pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446) merged on 2026-12-10. It closed issues #442 and #443 and shipped in release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0).
+
+## Fourth session of 2026-12-10
+
+A fourth session did not look for ideas for present units. It wrote three new units from three private procedures of the maintainer. Two readers read 16 public units with the same jobs, 8 for each reader. They judged 178 points and found 6 candidates. Two workers wrote the units and measured each one with the unit and with no unit. A coordinator ran the session in the full work mode.
+
+### Reads of the fourth session
+
+| Read | Page | Sources | Points | Candidates |
+| --- | --- | ---: | ---: | ---: |
+| Public units that research outside material or interview the user | [[Research-Public-Research-And-Interview-Skills]] | 8 | 90 | 3 |
+| Public units that prepare a meeting or write its follow-up | [[Research-Public-Meeting-Preparation-Skills]] | 8 | 88 | 3 |
+| Total |  | 16 | 178 | 6 |
+
+### The new units
+
+| Unit | Plugin | Issue | Pull request | Release |
+| --- | --- | --- | --- | --- |
+| `decision-interview` | `dev-essentials` 6.27.0 | [#447](https://github.com/Vasar007/vasar-plugins-marketplace/issues/447) | [#451](https://github.com/Vasar007/vasar-plugins-marketplace/pull/451) | v7.29.0 |
+| `research-sources` | `dev-essentials` 6.27.0 | [#448](https://github.com/Vasar007/vasar-plugins-marketplace/issues/448) | [#451](https://github.com/Vasar007/vasar-plugins-marketplace/pull/451) | v7.29.0 |
+| `prepare-meeting` | The new plugin `meetings` 0.1.0, group `workplace` | [#449](https://github.com/Vasar007/vasar-plugins-marketplace/issues/449) | [#450](https://github.com/Vasar007/vasar-plugins-marketplace/pull/450) | [v7.28.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.28.0) |
+
+Pull request #450 merged on 2026-12-10. Pull request #451 merged on 2026-12-10. The plugin page is [[Plugin-meetings]].
+
+### Candidates of the fourth session
+
+| Candidate | State |
+| --- | --- |
+| C1 of the research page: a step that finds the sources | Shipped in `research-sources`, with the case `rs-find-sources` |
+| C2 of the research page: a license read for a change goal | Shipped in `research-sources`, with the case `rs-license-read` |
+| C3 of the research page: a branch for a run with no person to answer | Shipped in `decision-interview`, with the case `di-no-person` |
+| C1 to C3 of the meetings page | Did not ship. The runs with no skill already passed them. Their graders stay in the eval cases as a hold. |
+
+One sentence of `prepare-meeting` came from an answer of the maintainer: a follow-up with no date stays as it is.
+
+### Evals of the fourth session
+
+Each case ran 3 times on each model. The mean case scores with no skill and with the skill are in the table. The tables of each case are on the two research pages.
+
+| Unit | Opus, no skill | Opus, skill | Sonnet, no skill | Sonnet, skill |
+| --- | --- | --- | --- | --- |
+| `decision-interview` | 0.61 | 0.97 | 0.55 | 0.98 |
+| `research-sources` | 0.96 | 1.00 | 0.78 | 1.00 |
+| `prepare-meeting` | 0.71 | 1.00 | 0.70 | 0.98 |
+
+A start case of each unit scored 0.00 with no skill and 1.00 with the skill. A near-miss case scored 1.00 on both sides. The hold of the trigger suite ran the 38 older cases and the 7 new cases on both models. On Opus, each older case passed 3 of 3 runs at the base and at the head. On Sonnet, 36 of 38 older cases passed at the base and at the head. No older case loaded a new skill.
+
+The maintainer asked one question: is a workflow note enough, or does a skill give more? The page [[Research-Skill-Or-Workflow-Note]] answers it. The answer is a skill for each of the three units, with a smaller gain for `research-sources`.
+
+### Eval spend of the fourth session
+
+| Work | USD |
+| --- | ---: |
+| `decision-interview` and `research-sources`, with the trigger hold | 154.45 |
+| `prepare-meeting` | 42.49 |
+| Total | 196.94 |
+
+Of the 154.45 USD, 83.12 USD is the trigger hold with its extra runs. The caps of the session were 220 USD for the two units of `dev-essentials` and 90 USD for `prepare-meeting`.

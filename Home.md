@@ -12,13 +12,14 @@ This wiki is a guide and a map. The files in the repository are the source of tr
 | `doc-styles` | Writes and rewrites Markdown docs in the style of the OpenBSD manual pages. You must name the style to start it. | [[Plugin-doc-styles]] |
 | `dotnet-backend-dev` | Skills, a command, and an agent for .NET backend services with Clean Architecture, DDD, and EF Core. | [[Plugin-dotnet-backend-dev]] |
 | `kb` | Wiring for a personal knowledge base kept in git: hooks, and skills to capture a solved problem and close a task. | [[Plugin-kb]] |
+| `meetings` | Prepares a work meeting in the format that you pick, and writes its follow-up from the transcript or your notes. | [[Plugin-meetings]] |
 
 Most plugins are generic. `dotnet-backend-dev` is the exception. It is for a .NET backend, and most of its templates assume a private shared framework of guard and wrapper types.
 
 ## Map of the wiki
 
 - [[Getting-Started]]: requirements, install, first use, and updates.
-- [[Plugin-dev-essentials]], [[Plugin-doc-styles]], [[Plugin-dotnet-backend-dev]], [[Plugin-kb]]: one page for each plugin.
+- [[Plugin-dev-essentials]], [[Plugin-doc-styles]], [[Plugin-dotnet-backend-dev]], [[Plugin-kb]], [[Plugin-meetings]]: one page for each plugin.
 - [[Workflows-and-Work-Modes]]: the main workflows and the three work modes.
 - [[Evals-and-Testing]]: how the repository tests its skills.
 - [[Contributing]]: how a change gets in.

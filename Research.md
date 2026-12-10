@@ -8,12 +8,15 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| All sources of the runs | Report of the November 2026 run with its task session. It also covers the runs of December 1 and December 9, 2026, and the session of December 10, 2026 | [[Research-Run-Report]] |
+| All sources of the runs | Report of the November 2026 run with its task session. It also covers the runs of December 1 and December 9, 2026, and the two sessions of December 10, 2026 | [[Research-Run-Report]] |
 
 ## 2026-12-10
 
 | Source | Result | Page |
 | --- | --- | --- |
+| Eight public units that research outside material or interview the user | `research-sources` and `decision-interview` shipped as new skills of `dev-essentials`. Issues #447 and #448, pull request #451, release v7.29.0. | [[Research-Public-Research-And-Interview-Skills]] |
+| Eight public units that prepare a meeting or write its follow-up | The new plugin `meetings` with the skill `prepare-meeting`. Issue #449, pull request #450, release v7.28.0. The three candidates did not ship, because the runs with no skill passed them. | [[Research-Public-Meeting-Preparation-Skills]] |
+| The question: a workflow note or a skill, for the three new units | A skill for each unit. The gain is large for `decision-interview` and `prepare-meeting`, and smaller for `research-sources`. | [[Research-Skill-Or-Workflow-Note]] |
 | The repository `mattpocock/skills`, the skills of one engineer | No change. C1, a stop on an uncommitted change for `review-loop`, closed with no paid run. | [[Research-Skills-Of-One-Engineer]] |
 | The repository `obra/superpowers`, a skill framework and development method | No change. The source gave no candidate. | [[Research-Development-Method-Framework]] |
 | The repository `garrytan/gstack`, its review, QA, and ship skills | `help-review-pr` reads each issue that a pull request closes. Issue #444, release v7.26.0. The candidate for a test run with no test closed with no paid run. | [[Research-Review-QA-And-Ship-Skills]] |
