@@ -23,7 +23,7 @@ The run had two parts. The first part analyzed three texts and made three change
 - [Follow-up run of 2026-12-02](#follow-up-run-of-2026-12-02): four merged pull requests (#424, #426, #427, and #428), in the releases v7.18.2 to v7.21.0, for 321.05 USD of evals. The ladder change, the `PreCompact` hook, and the code flow map shipped, and the regex graders got a larger memory pool.
 - [Run of 2026-12-09](#run-of-2026-12-09): four groups of sources and two merged pull requests, #438 and #439, in the release v7.24.0, for 19.58 USD of evals. Rule 9 of `engineering-discipline`, a script for Rule 3, and a test of the frontmatter shipped.
 - [Second session of 2026-12-09](#second-session-of-2026-12-09): five more sources, 216 points, and 3 candidates. Issue #440 shipped with pull request #441 in release v7.25.0, and 2 candidates closed with no change. 133.59 USD of evals for 182 runs.
-- [Third session of 2026-12-10](#third-session-of-2026-12-10): five more sources, 324 points, and 7 candidates. Issue #444 shipped with pull request #445 in release v7.26.0, and 3 candidates closed with no paid run. Issues #442 and #443 are in work as pull request #446. 126.08 USD of evals.
+- [Third session of 2026-12-10](#third-session-of-2026-12-10): five more sources, 324 points, and 7 candidates. Issue #444 shipped with pull request #445 in release v7.26.0. Issues #442 and #443 shipped with pull request #446 in release v7.27.0. 3 candidates closed with no paid run. 159.22 USD of evals.
 
 ## Sources
 
@@ -461,7 +461,7 @@ The work of #440 cost 126.50 USD for 158 runs. The rows differ from the total by
 
 ## Third session of 2026-12-10
 
-A third research session read five more sources. Each source got one page. The pages follow the form of the earlier sessions. The sources gave 7 candidates. One shipped in a narrower form, 3 closed with no paid run, and 3 are in work. The sections below follow this order: sources, candidates, evals, and eval spend.
+A third research session read five more sources. Each source got one page. The pages follow the form of the earlier sessions. The sources gave 7 candidates. 4 shipped, one of them in a narrower form, and 3 closed with no paid run. The sections below follow this order: sources, candidates, evals, and eval spend.
 
 ### Sources of the third session
 
@@ -481,10 +481,10 @@ A third research session read five more sources. Each source got one page. The p
 | C1: `review-loop` names the uncommitted changes and stops on an empty diff | [[Research-Skills-Of-One-Engineer]] | Closed with no paid run. No record shows a user who met the gap, and one change of `review-loop` needs a costly hold of several suites. The candidate opens again in two cases. In the first case, a direct run of `review-loop` leaves out an uncommitted change of the user. In the second case, a fix commit takes in such a change. |
 | C1: `help-review-pr` reads the stated intent of the pull request | [[Research-Review-QA-And-Ship-Skills]] | Shipped in a narrower form. Issue [#444](https://github.com/Vasar007/vasar-plugins-marketplace/issues/444), pull request [#445](https://github.com/Vasar007/vasar-plugins-marketplace/pull/445), release [v7.26.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.26.0), `dev-essentials` 6.25.0. |
 | C2: a test run with no test is not green | [[Research-Review-QA-And-Ship-Skills]] | Closed with no paid run. A real run already reported by itself that no test ran, and the filter of the skill keeps the line `No test matches`. If a real run reports green for a filter that matched no test, the candidate opens again. |
-| C1: a trigger case and a first sentence of `when_to_use` for `engineering-discipline` | [[Research-Change-Lifecycle-Skills]] | In work, issue [#442](https://github.com/Vasar007/vasar-plugins-marketplace/issues/442). |
+| C1: a trigger case and a first sentence of `when_to_use` for `engineering-discipline` | [[Research-Change-Lifecycle-Skills]] | Shipped. Issue [#442](https://github.com/Vasar007/vasar-plugins-marketplace/issues/442), pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446), release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0), `dev-essentials` 6.26.0. |
 | C2: a script that reports a test that a staged diff made easier | [[Research-Change-Lifecycle-Skills]] | Closed with no paid run. No record shows a relaxed test that a review missed. The candidate opens again in two cases. In the first case, a real run relaxes a test or a gate and no review finds it. In the second case, the maintainer wants the tool. |
-| C1: Rule 9 runs an added guard once with the mistake put back | [[Research-Compound-Loop-And-Self-Written-Rules]] | In work, issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443). |
-| C2: Rule 9 proposes to point the old instructions line at the guard | [[Research-Compound-Loop-And-Self-Written-Rules]] | In work, issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443), in the same pull request as #442. |
+| C1: Rule 9 runs an added guard once with the mistake put back | [[Research-Compound-Loop-And-Self-Written-Rules]] | Shipped. Issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443), pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446), release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0), `dev-essentials` 6.26.0. |
+| C2: Rule 9 proposes to point the old instructions line at the guard | [[Research-Compound-Loop-And-Self-Written-Rules]] | Shipped. Issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443), in the same pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446) and release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0) as issue #442. |
 
 The page [[Research-Development-Method-Framework]] gave no candidate.
 
@@ -492,16 +492,18 @@ The page [[Research-Development-Method-Framework]] gave no candidate.
 
 The base probe of C1 of `help-review-pr` ran 18 runs. In 18 of 18 runs, the command already read the body of the pull request. It compared the diff with the items of the body, and it named a file outside the stated goal. The gap was the linked issue. With the plain request, 0 of 6 runs read the issue that the pull request closes. Yet 6 of 6 stated what that issue asks for. Now the command reads each issue that a closing word names. The new case `hrp-stated-intent` went from 1 of 3 at the base to 3 of 3 at the head, on Opus and on Sonnet. The two other cases of the suite stayed at 3 of 3 on each side.
 
-In work, issue #442: the base probe used two plain requests to fix code. In 0 of 6 Opus runs and 0 of 6 Sonnet runs, the run loaded `engineering-discipline`. At the head, a new first sentence of `when_to_use` gives 6 of 6 on Opus and 2 of 6 on Sonnet. No near-miss run of 12 loads the skill. The hold of the trigger suite ran its head side: each of the 38 older trigger cases passed 3 of 3 on both models. Pull request #446 is open.
+Issue #442: a new first sentence of `when_to_use` makes `engineering-discipline` start on a plain request to fix code. The sentence is "Load it first in any task that can change code, even a quick bug fix or a failing test." The base probe used two plain requests to fix code. In 0 of 6 Opus runs and 0 of 6 Sonnet runs, the run loaded the skill. At the head, 6 of 6 Opus runs and 2 of 6 Sonnet runs loaded it, each before the first edit. No near-miss run of 12 loaded the skill. The hold of the trigger suite ran both sides, on the 38 older trigger cases and on both models. At the head, each case passed 3 of 3 on both models. At the base, 38 of 38 cases passed 3 of 3 on Opus, and 36 of 38 on Sonnet. No case passes at the base and fails at the head. The four new start cases are in the eval suite of the skill, not in the trigger suite. They need a scaffold and a shell grant.
 
-In work, issue #443: the base probe of the weak request form showed the proof run in 3 of 3 Opus runs and in 0 of 3 Sonnet runs. It showed the pointer proposal in 0 of 6 runs. In the hold of the suite, the new case `ed-guard-proof-and-pointer` went from 0 of 3 to 3 of 3 on Opus and on Sonnet.
+Issue #443: two new sentences in Rule 9 of `engineering-discipline` change the run. The run puts the mistake back for one run and sees the new guard fail. It proposes to cut the old instructions line to a pointer at the guard. It edits that line only after consent. The new case `ed-guard-proof-and-pointer` went from 0 of 3 to 3 of 3 on Opus and on Sonnet. The proof step in the weak request form ran 6 of 6 on Opus at the base and 5 of 6 at the head. On Sonnet it ran 0 of 6 at the base and 3 of 6 at the head.
+
+Two limits stay. A Sonnet agent loads the skill in 2 of 6 runs of the two start cases. The skill also loads in one older near-miss case of another unit. The request of that case changes code. The skill loaded in 2 of 3 Opus runs there before the change too.
 
 ### Eval spend of the third session
 
 | Work | Runs | USD |
 | --- | ---: | ---: |
 | Base probes and the change of issue #444 | 67 | 39.18 |
-| Issues #442 and #443: the probes, three wordings, and the two holds (in work, pull request #446) | 437 | 86.90 |
-| Total | 504 | 126.08 |
+| Issues #442 and #443: the probes, three wordings, and the two holds | 665 | 120.04 |
+| Total | 732 | 159.22 |
 
-Pull request #446 is open. Its merge waits for the maintainer.
+The trigger hold with both sides cost 75.46 USD of the 120.04 USD. Pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446) merged on 2026-12-10. It closed issues #442 and #443 and shipped in release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0).

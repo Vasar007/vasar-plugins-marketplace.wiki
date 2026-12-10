@@ -17,8 +17,8 @@ The pages are in groups. Each group has the start date of its research run as it
 | The repository `mattpocock/skills`, the skills of one engineer | No change. C1, a stop on an uncommitted change for `review-loop`, closed with no paid run. | [[Research-Skills-Of-One-Engineer]] |
 | The repository `obra/superpowers`, a skill framework and development method | No change. The source gave no candidate. | [[Research-Development-Method-Framework]] |
 | The repository `garrytan/gstack`, its review, QA, and ship skills | `help-review-pr` reads each issue that a pull request closes. Issue #444, release v7.26.0. The candidate for a test run with no test closed with no paid run. | [[Research-Review-QA-And-Ship-Skills]] |
-| The repository `agent-skills` by Addy Osmani, the skills for the life of a change | A trigger case and a new first sentence of `when_to_use` for `engineering-discipline`, in work as issue #442. The script for a test that a diff made easier closed with no paid run. | [[Research-Change-Lifecycle-Skills]] |
-| The repository `compound-engineering-plugin` and a video on an agent that rewrites its own rules | Rule 9 of `engineering-discipline` proves a new guard and proposes a pointer at it, in work as issue #443. | [[Research-Compound-Loop-And-Self-Written-Rules]] |
+| The repository `agent-skills` by Addy Osmani, the skills for the life of a change | A trigger case and a new first sentence of `when_to_use` for `engineering-discipline`, Issue #442, pull request #446, release v7.27.0. The script for a test that a diff made easier closed with no paid run. | [[Research-Change-Lifecycle-Skills]] |
+| The repository `compound-engineering-plugin` and a video on an agent that rewrites its own rules | Rule 9 of `engineering-discipline` proves a new guard and proposes a pointer at it, Issue #443, pull request #446, release v7.27.0. | [[Research-Compound-Loop-And-Self-Written-Rules]] |
 
 ## 2026-12-09
 

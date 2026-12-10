@@ -8,7 +8,7 @@ This page covers two sources on one subject: an agent that turns each lesson int
 - [Point table of the plugin](#point-table-of-the-plugin): 48 points, EC1 to EC48. 2 lead to candidates, 26 are already there, and 20 get no change.
 - [Point table of the video](#point-table-of-the-video): 24 points, RW1 to RW24. No candidate. 12 are already there, and 12 get no change.
 - [Candidates](#candidates): C1 makes Rule 9 of `engineering-discipline` run an added guard once with the mistake put back. C2 makes Rule 9 propose to point the old instructions line at the new guard.
-- [State of each candidate](#state-of-each-candidate): both are in work, issue #443.
+- [State of each candidate](#state-of-each-candidate): both shipped as issue #443 in release v7.27.0.
 - [Text of the key frames](#text-of-the-key-frames): the text of the frames of the video.
 - [Not confirmed](#not-confirmed): the numbers of the paper, and the base chance of each candidate.
 
@@ -140,10 +140,10 @@ The video carries the label "AI GENERATED" on each frame. It shows the project `
 
 | Candidate | State |
 | --- | --- |
-| C1 | In work, issue #443. |
-| C2 | In work, issue #443. |
+| C1 | Shipped. Issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443), pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446), release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0). |
+| C2 | Shipped. Issue [#443](https://github.com/Vasar007/vasar-plugins-marketplace/issues/443), pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446), release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0). |
 
-Both candidates are in work as issue #443, in the same pull request as issue #442 of [[Research-Change-Lifecycle-Skills]]. A base probe of the weak request form showed the proof run in 3 of 3 Opus runs and in 0 of 3 Sonnet runs. The pointer proposal showed in 0 of 6 runs. In the hold of the suite, the new case `ed-guard-proof-and-pointer` went from 0 of 3 to 3 of 3 on Opus and on Sonnet.
+Both candidates shipped as issue #443, in the same pull request as issue #442 of [[Research-Change-Lifecycle-Skills]]. Two new sentences in Rule 9 make the run put the mistake back for one run and see the new guard fail. The run proposes to cut the old instructions line to a pointer at the guard, and it edits that line only after consent. The new case `ed-guard-proof-and-pointer` went from 0 of 3 to 3 of 3 on Opus and on Sonnet. The proof step in the weak request form ran 6 of 6 on Opus at the base and 5 of 6 at the head. On Sonnet it ran 0 of 6 at the base and 3 of 6 at the head. Pull request #446 merged on 2026-12-10 and shipped in release v7.27.0.
 
 ## Text of the key frames
 
@@ -165,5 +165,4 @@ The block keeps the frame text word for word, so it uses the names of the source
 
 - The numbers of RW17, RW18, RW20, and RW21. The analysis did not read the paper arXiv 2610.14224.
 - The claim of the plugin that the tool set gets better with each use. The repository shows no measure of it.
-- The base side of the hold of the trigger suite. Only the head side ran.
 - How Rule 9 behaves in a repository with no lint tool.

@@ -7,7 +7,7 @@ The source is the public repository [agent-skills](https://github.com/addyosmani
 - [Summary of the source](#summary-of-the-source): one pack of skills, agents, and commands, with its own eval framework.
 - [What was useful](#what-was-useful): two candidates. C1 adds a trigger case for `engineering-discipline`. C2 adds a script that reports a test that a diff made easier.
 - [What was not useful](#what-was-not-useful): 62 points that the marketplace already holds or that no user meets.
-- [State of the candidates](#state-of-the-candidates): C1 is in work, issue #442. C2 closed with no paid run.
+- [State of the candidates](#state-of-the-candidates): C1 shipped as issue #442 in release v7.27.0. C2 closed with no paid run.
 - [Not confirmed](#not-confirmed): the numbers of the source and the base chances.
 
 ## Summary of the source
@@ -124,10 +124,10 @@ The analysis read 15 skills in full and the other 11 in part: headings, excuse t
 
 | Candidate | State |
 | --- | --- |
-| C1 | In work, issue #442. |
+| C1 | Shipped. Issue [#442](https://github.com/Vasar007/vasar-plugins-marketplace/issues/442), pull request [#446](https://github.com/Vasar007/vasar-plugins-marketplace/pull/446), release [v7.27.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.27.0). |
 | C2 | Closed with no paid run on December 10, 2026. |
 
-C1 is in work as issue #442. A base probe used two plain requests to fix code. In 0 of 6 Opus runs and 0 of 6 Sonnet runs, the run loaded `engineering-discipline`. At the head, a new first sentence of `when_to_use` gives 6 of 6 on Opus and 2 of 6 on Sonnet. No near-miss run of 12 loads the skill. The hold of the trigger suite ran its head side: each of the 38 older trigger cases passed 3 of 3 on both models. Pull request #446 is open.
+C1 shipped as issue #442. A base probe used two plain requests to fix code. In 0 of 6 Opus runs and 0 of 6 Sonnet runs, the run loaded `engineering-discipline`. At the head, 6 of 6 Opus runs and 2 of 6 Sonnet runs loaded it, each before the first edit. No near-miss run of 12 loaded the skill. The hold of the trigger suite ran both sides on both models. At the head, each of the 38 older cases passed 3 of 3. At the base, 38 of 38 cases passed on Opus. On Sonnet, 36 of 38 passed. No case passes at the base and fails at the head. The four new start cases are in the eval suite of the skill, not in the trigger suite. They need a scaffold and a shell grant. A Sonnet agent loads the skill in 2 of 6 runs of the start cases. Pull request #446 merged on 2026-12-10 and shipped in release v7.27.0. The new sentence reads "Load it first in any task that can change code, even a quick bug fix or a failing test".
 
 C2 closed with no paid run, because no record shows a relaxed test that a review missed. The candidate opens again in two cases. In the first case, a real run relaxes a test or a gate and no review finds it. In the second case, the maintainer wants the tool.
 
