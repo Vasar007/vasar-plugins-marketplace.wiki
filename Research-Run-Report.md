@@ -10,7 +10,9 @@ A third session on December 10, 2026 analyzed five more sources on skills of oth
 
 A fourth session on December 10, 2026 read 16 public units for three new skills. Its section [Fourth session of 2026-12-10](#fourth-session-of-2026-12-10) holds its two reads, its three new units, its numbers, and its eval spend.
 
-The run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
+The [run of December 12, 2026](#run-of-2026-12-12) covers the client guides, desktop alerts and tests of the HTML author.
+
+The November run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
 
@@ -302,10 +304,10 @@ The guard probe `probe-regex-pool` scores 1.00 with the new setting and 0.50 wit
 
 Limits:
 
-- A second limit stays, with many search starts. With 50 to 200 starts, on the tested sizes, the present patterns give no match with any pool from 192 MiB to 1 GiB. So the replay rule and the rewritten patterns of #332 stay. Nobody confirmed the cause.
+- A second limit stays, with many search starts. With 50 to 200 starts, on the tested sizes, the present patterns give no match with any pool from 192 MiB to 1 GiB. So the replay rule and the rewritten patterns of #332 stay. The cause remains unknown.
 - A pool of 4 GiB crashed the eval tool with signal 6, so the pool stays at 1 GiB.
 - The cost of the pool on 28 texts: 81 seconds and 0.40 GB with the default, 293 seconds and 1.27 GB with 1 GiB. The memory is the peak of the eval process.
-- Nobody confirmed that the agent under test also gets the variable, or the variable in the binary on native Windows.
+- It remains unclear whether the agent under test receives the variable or the native Windows binary uses it.
 - The title of the pull request names the change, not the plugin, because the code change is in `tests/evals`.
 
 #### Model ladder
@@ -314,7 +316,7 @@ After a fall short at `high`, the step goes to the next model at `medium`. In fo
 
 #### PreCompact hook
 
-In a session of 24 tasks and 206,000 tokens (138 points), Sonnet scored 20, 80, and 89 with no hook. With the hook, it scored 131, 137, and 137. Opus scored 88, 89, and 132 with no hook, and 132, 137, and 137 with the hook. The hook has two lines. Only two of the five items of the source shipped. The limits: it is no guarantee, and nobody confirmed the gain on Fable or in a session of more than 206,000 tokens. Spend: 91.81 USD.
+In a session of 24 tasks and 206,000 tokens (138 points), Sonnet scored 20, 80, and 89 with no hook. With the hook, it scored 131, 137, and 137. Opus scored 88, 89, and 132 with no hook, and 132, 137, and 137 with the hook. The hook has two lines. Only two of the five items of the source shipped. The results give no guarantee of a gain on Fable or in a session of more than 206,000 tokens. Spend: 91.81 USD.
 
 #### Code flow map
 
@@ -567,3 +569,51 @@ The maintainer asked one question: is a workflow note enough, or does a skill gi
 | Total | 196.94 |
 
 Of the 154.45 USD, 83.12 USD is the trigger hold with its extra runs. The caps of the session were 220 USD for the two units of `dev-essentials` and 90 USD for `prepare-meeting`.
+
+## Run of 2026-12-12
+
+The [source pages](Research#2026-12-12) cover eight studies. No outside package earned approval for installation.
+The first tests used local examples. The results below distinguish checks of the test cases from changes to the plugins.
+
+### Changes and remaining tests
+
+| Issue | Scope | What remains to test |
+| --- | --- | --- |
+| [Issue 468](https://github.com/Vasar007/vasar-plugins-marketplace/issues/468) | [PR 472](https://github.com/Vasar007/vasar-plugins-marketplace/pull/472) added [[Plugin-desktop-sounds]] for Windows. | Tests used temporary profiles and a substitute player. Live delivery and audio quality remain open. |
+| [Issue 469](https://github.com/Vasar007/vasar-plugins-marketplace/issues/469) | [PR 470](https://github.com/Vasar007/vasar-plugins-marketplace/pull/470) clarified the first review and the requirements for each client. | The links and commands refer to the installed files. A live review request remains untested. |
+
+### First results and remaining tests
+
+The first tests used the existing HTML author and its current callers.
+The offline graders accepted 28 correct trials and rejected 41 faults and three stale inputs.
+These results measure the graders. They do not measure an improvement in the HTML author.
+
+The first six author runs produced six files. Two passed the browser tests on the supplied data.
+Only one of those two also used the skill and returned the required file path.
+The limited sample and different tool grants rule out a comparison of the models.
+
+With the same tools, nine of 12 pages passed the browser tests. One guide ran past the screen edge.
+One player kept running after a click on Back. One result was unclear.
+Only three of the 12 runs started the skill and returned the correct path. [Issue 471](https://github.com/Vasar007/vasar-plugins-marketplace/issues/471) covers skill selection.
+The HTML tests cost USD 3.88 at list prices. The matched set includes some earlier runs. The total counts each run once.
+
+The document tests used a mock service. None of the 12 ordinary requests started the skill.
+All eight direct requests loaded the publication guide. Opus read the saved page and detected all three image swaps.
+Sonnet skipped the read and reported success on all three swaps. The direct request also asked to preserve the pictures.
+These results cannot isolate the effect of the guide. The two sets cost USD 1.90 at list prices.
+[Issue 473](https://github.com/Vasar007/vasar-plugins-marketplace/issues/473) covers the read after a save.
+
+| Order | Test | Evidence to collect |
+| --- | --- | --- |
+| 1 | [[Research-Testing-Interactive-Guides]] | Trace the cause of each action. Test two timelines and a decision form separately. |
+| 2 | [[Research-Revision-Safe-Report-Updates]] | Read the saved revision. Compare the content and the order of the images. |
+| 3 | [[Research-Dotnet-Skills]] | With the right value in memory, test for a wrong value in the database. |
+| 4 | [[Research-Defensive-Engineering]] | Use mock comments. Score detection and location on a deleted line separately. |
+| 5 | [[Research-Spec-Kit-Planning]] and [[Research-GSD-Planning]] | Run two read-only audits for missing work and shared writes. Include plans without defects. |
+
+Test phase prerequisites and agreed deferrals separately. The study of agent coordination adds no new workflow.
+Before a release adds a new catalog group, the file tests must cover its packages.
+
+Keep the weekly guide unchanged until a real task shows a gap.
+The search study compared 78 pairs of synthetic results. It gave no score for answer quality.
+Keep the current search and evaluate answers separately in a blind comparison.

@@ -1,6 +1,6 @@
 # Research
 
-This section holds one page for each outside source that the maintainers analyzed for ideas. Each page says what was useful, what was not, and what was done with it.
+Each page examines a research question and links to its sources. It explains which ideas helped and what the maintainers did with them.
 
 The pages are in groups. Each group has the start date of its research run as its name. In the wiki repository, the pages of a group are in the folder `research/<date>/`. The address of a page does not change with its folder.
 
@@ -8,7 +8,58 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| All sources of the runs | Report of the November 2026 run with its task session. It also covers the runs of December 1 and December 9, 2026, and the two sessions of December 10, 2026 | [[Research-Run-Report]] |
+| All runs | Findings, changes and open tests from November through December 12, 2026. | [[Research-Run-Report]] |
+
+## 2026-12-12
+
+| Source | Result | Page |
+| --- | --- | --- |
+| Anthropic data and design tools | Distinguish missing data from zero. Test an offline guide with an empty browser cache. | [[Research-Anthropic-Data-and-Design]] |
+| Anthropic Playground and Project Artifact | Test whether the preview shows which step changes after a choice. | [[Research-Anthropic-Playground]] |
+| Anthropic visual examples | Inspect field values and spacing after a user fills in the form. | [[Research-Anthropic-Visual-Skills]] |
+| Impeccable | A layout score can miss a lost answer. Test the full task on a narrow screen. | [[Research-Impeccable]] |
+| Pixelcraft | Try the review on a working page and name each interaction that the reviewer cannot test. | [[Research-Pixelcraft]] |
+| Visual Explainer | Give each timeline its own controls. Test the final frame and the effect of a pause. | [[Research-Visual-Explainer]] |
+| Trail of Bits and Sentry | Test a comment on a deleted line against the old file. Use mock comments only. | [[Research-Defensive-Engineering]] |
+| .NET and Microsoft skills | A tracked object can hide a lost update. Read the stored value independently. | [[Research-Dotnet-Skills]] |
+| Obsidian Skills | A table can use existing note fields. Keep the current links and Git workflow. | [[Research-Obsidian-Formats]] |
+| Agent OS | Compare which project rule each planner selects before adding a second index. | [[Research-Agent-OS-Standards]] |
+| BMAD Method | Test whether the plan keeps an agreed deferral separate from a missing requirement. | [[Research-BMAD-Handoffs]] |
+| cc-sdd | A selected phase can need a result that the checkout lacks. Test the prerequisite separately. | [[Research-CC-SDD-Task-Dependencies]] |
+| Context Engineering Intro | The sample names three missing references. Use them to test the plan audit. | [[Research-Context-Engineering-Feature-Prompts]] |
+| GSD Core | Two jobs can write to the same index through different files. Test the audit with two safe cases too. | [[Research-GSD-Planning]] |
+| OpenSpec | Use a scope change to test whether the plan drops work that no longer applies. | [[Research-OpenSpec-Change-Plans]] |
+| PRP | Use a missing prerequisite to test the handoff for a selected phase. | [[Research-PRP-Plan-Handoff]] |
+| GitHub Spec Kit | Ask the audit to find both missing work and a change without a requirement. | [[Research-Spec-Kit-Planning]] |
+| Beads | An empty list of ready tasks can hide blocked work. Keep the current tracker. | [[Research-Beads]] |
+| Claude-Mem | Distinguish a revised decision from a second save of the same text. | [[Research-Claude-Mem]] |
+| Gas Town | Separate preparation from launch. A second launch of an open batch fails. | [[Research-Gas-Town]] |
+| Instruction audit by Lauren | Hide version labels from the judge. A short test can miss a rare error. | [[Research-Instruction-Audit]] |
+| Oh My ClaudeCode | A quiet worker can still own a file. Look for evidence before assigning a replacement. | [[Research-Oh-My-ClaudeCode]] |
+| Planning with Files | If two plans match, test whether recovery finds the right one. | [[Research-Planning-With-Files]] |
+| Ralph | A text marker can signal completion while a story remains open. | [[Research-Ralph]] |
+| Claude engineering on code review | A lower rate of reverts can hide a higher count. Keep both review stages. | [[Research-Review-At-Scale]] |
+| Ruflo | A request to transfer a task can still await acceptance. Keep the current handoff. | [[Research-Ruflo]] |
+| Task Master | Compare the full task list with completed work before reporting success. | [[Research-Task-Master]] |
+| Agent packages by Seth Hobson | [PR #470](https://github.com/Vasar007/vasar-plugins-marketplace/pull/470) added a first review example for each client. | [[Research-Agent-Packages]] |
+| SuperClaude | The command files differ by installation route. Keep the current approval rules. | [[Research-Commands-Personas-And-Modes]] |
+| ECC | Test each package in a new catalog group before its first release. | [[Research-ECC]] |
+| Anthropic skill packages | A mock move hid a broken path from a file test. Find package roots through the catalog. | [[Research-Official-Skill-Packages]] |
+| Agent Skills and the Vercel installer | A folder copy can omit the rule for the output directory. PR #470 explains why the full plugin matters. | [[Research-Skill-Folders-And-Plugin-Roots]] |
+| Review tools by Alireza Rezvani and Jeffallan | One formatter can lose findings. The other workflow needs a ticket system. | [[Research-Workflow-and-Review-Skills]] |
+| Atlassian status reports | Test a conflicting edit and a save that swaps the order of two images. | [[Research-Revision-Safe-Report-Updates]] |
+| Anthropic webapp-testing | Test the existing HTML author first. Watch both captions after each action and pause. | [[Research-Testing-Interactive-Guides]] |
+| Agent Sounds | A shared pool can give both clients the same voice. Test separate local packs. | [[Research-Agent-Sounds]] |
+| English SCV pack | The manifest lists four requests and one completion. Recognition remains untested. | [[Research-SCV-English]] |
+| Korean SCV pack | Four paths serve more than one category. Count distinct clips before a listening test. | [[Research-SCV-Korean]] |
+| Claude Sound Hooks | In [[Plugin-desktop-sounds]], the mute control leaves unrelated handlers in place. | [[Research-Sound-Hooks]] |
+| Terran mix | Four files have no event mapping. A folder scan can select the wrong clip. | [[Research-Terran-Mix]] |
+| Basic Memory | Import the older rule last to test whether the answer follows the effective date. | [[Research-Basic-Memory]] |
+| Graphiti | Test a retirement label on both current and historical questions. | [[Research-Graphiti]] |
+| Hindsight | Compare answers with and without a sentence that names the replacement rule. | [[Research-Hindsight]] |
+| Letta Code | Measure the first prompt and later reads separately. | [[Research-Letta]] |
+| Mem0 | If the path, title and description match, test a shorter result. | [[Research-Mem0]] |
+| QMD | Test a current note without a status field alongside a retired note. | [[Research-QMD]] |
 
 ## 2026-12-10
 
@@ -41,7 +92,7 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| The repository `romulorgc/occam`, a hook and a skill for model routing | After a fall short at `high`, the ladder moves a step to the next model at `medium`, and `xhigh` needs the word of the user or of a skill. A `PreCompact` hook keeps check results and unproved facts in the summary of a compaction. The self-test rule closed after a base probe. | [[Research-Occam-Model-Routing]] |
+| The repository `romulorgc/occam`, a hook and a skill for model routing | If a step fails at `high`, the next model starts at `medium`. Only the user or a skill can request `xhigh`. A `PreCompact` hook keeps check results and unproved facts in the summary of a compaction. The self-test rule closed after a base probe. | [[Research-Occam-Model-Routing]] |
 | The article "Автор «Чистого кода» выпустил бесплатный скилл для ИИ-агентов" and the repository `unclebob/ub-mode` | `engineering-discipline` gets three test rules. See a new test of a bug fix fail. See a new test fail against one changed line. Pin the behavior before a refactor. | [[Research-Clean-Code-Skill]] |
 | The articles "Test F.I.R.S.T." and "TDD guided by ZOMBIES" | The reviewer brief of `review-loop` tells a read-back test from a test that calls the code. | [[Research-Unit-Test-Notes]] |
 | The video "The Joy of coding is Gone \| Prime Reacts" and its view of state machines | A code flow map in one fixed form, on request. The first probe closed with no change, and the second probe found a gap. Release v7.21.0. | [[Research-State-Machine-View-Video]] |
