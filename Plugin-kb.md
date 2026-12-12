@@ -1,8 +1,28 @@
 # Plugin: kb
 
-`kb` wires Claude Code to a personal knowledge base (KB). The KB is a private git repository of Markdown notes. The plugin holds no notes and no hook logic itself. The hook scripts and the procedures stay in the `_claude/` folder of your KB clone. This repository does not hold the KB or these scripts. Without such a clone, the plugin does nothing. Its source is in [`knowledge/kb`](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/knowledge/kb). The [README of the plugin](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/knowledge/kb/README.md) is the full reference.
+The [kb plugin](https://github.com/Vasar007/vasar-plugins-marketplace/tree/main/knowledge/kb) connects Claude Code and Codex to a personal knowledge base (KB).
+The KB is a private Git repository of Markdown notes. Its rules and checks stay in its own `_claude/` folder.
+The plugin contains no notes. See the [plugin README](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/knowledge/kb/README.md) for the full setup.
 
-Install it:
+## Codex
+
+Follow [Install in Codex](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/docs/installing.md#install-in-codex). Use Python 3.10 or later.
+On Windows, use Git for Windows and the `python` command. On Linux, use Bash and `python3`.
+Set `KB_DIR` to the absolute path of a trusted clone. Alternatively, put that path in `~/.codex/kb-root`.
+The environment takes precedence. Review the commands in `/hooks` before use and after each change.
+
+- At session start, the bridge gives the session and its workers the KB root and rules.
+- Before a patch, it asks the KB to inspect each path. After a patch, it checks the remaining Markdown files.
+- Before shell commands, it checks for Git writes in the main KB clone. It grants no permissions.
+- At session end, it releases the claims of the session. Keep your usual sync job.
+
+On Windows, [version 0.7.1](https://github.com/Vasar007/vasar-plugins-marketplace/pull/475) starts its direct guard processes without a console window.
+A program that starts another process controls that next window.
+Shell scripts and MCP writes can change files without a patch event. Keep file permissions in place.
+
+## Claude Code
+
+After you add the marketplace, run this command in Claude Code.
 
 ```text
 /plugin install kb@vasar-plugins-marketplace
@@ -10,12 +30,13 @@ Install it:
 
 ## What it does
 
-The plugin adds hooks. Each hook calls a launcher script, and the launcher runs the script of the same name from your KB clone:
+In Claude Code the plugin calls scripts from your KB clone for these events.
 
 - `SessionStart`: syncs the KB, then prints the KB root and the index lines.
 - `SubagentStart`: gives each subagent the KB root and the core rule.
 - `PreToolUse` on `Edit`, `Write`, and `NotebookEdit`: guards note writes.
-- `PreToolUse` on `Bash`: approves the KB text checks and read-only git in the KB. It never blocks a call.
+- Before Bash and PowerShell calls, the KB can block Git writes in its main clone. Bash also supports the approved read commands.
+- After Edit and Write, the KB runs the text checks on the edited note.
 - `Stop`: if a file changed, syncs the KB after a turn.
 - `SessionEnd`: removes the folder claims of the session.
 
@@ -27,11 +48,13 @@ It also adds these skills:
 
 ## Requirements
 
+Claude Code needs these items.
+
 - Bash. On Windows, use Git Bash.
 - A local clone of the KB repository. It must hold the file `_claude/RULES.md`.
 - The environment variable `KB_DIR` with the full path of that clone. `/kb:setup` writes it into the `env` block of `~/.claude/settings.json`.
 
-If `KB_DIR` is not set, is not a full path, or names a folder with no `_claude/RULES.md`, the hooks find no clone. Then the `SessionStart` hook prints one line, and every other hook exits with code 0. So the session still works.
+If the path is missing or invalid, the Claude Code launcher cannot find the clone. The start hook prints a message. The other hooks exit without an error.
 
 ## Setup
 

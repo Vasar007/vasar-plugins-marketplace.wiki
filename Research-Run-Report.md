@@ -608,6 +608,31 @@ Eight runs met all task rules. One added an extra test. Three temporarily change
 Seven runs used the skill. Only three read the update example before the edit. The trial does not establish the effect of the example.
 Keep the current example. The 12 runs cost USD 2.65 at list prices.
 
+### Paired tests
+
+The tests below used Sonnet with the same tools on both sides of each pair. The results describe local candidates.
+
+| Task | Original | Candidate |
+| --- | --- | --- |
+| Select the HTML skill | Three of four requests | Four of four requests. Only the form changed. |
+| Return the correct path | One of three pages | Three of three pages |
+| Detect an image swap after publication | Zero of three saves | Three of three saves |
+| Report a different revision | Reported success | Reported that the service returned r20 instead of r18 |
+
+Both HTML versions passed the sampled page actions in 42 browser contexts in all. Neither used the HTML skill for the local documentation draft.
+The app template, Markdown table and hosted page also had no false starts. The small sample cannot establish reliability.
+The path tests cost USD 1.07 and the selection tests cost USD 1.08. Both totals include incomplete trials.
+
+The paired publication tests cost USD 0.91. Both local drafts stayed local.
+The first replay rejected 31 valid tool replies with Windows line endings. The corrected replay kept the nine failures for missing calls.
+The new mock server also exposed six tools to unrelated tests. Moving its files into the four cases kept those tools local.
+All five discovery probes passed without a model call. No live document changed.
+
+Two review tests put a comment on the correct deleted lines. One run also hit a permission limit.
+Both calls went to a mock server. Only one result was complete. The two starts cost USD 0.94.
+
+### Test order
+
 | Order | Test | Evidence to collect |
 | --- | --- | --- |
 | 1 | [[Research-Testing-Interactive-Guides]] | Trace the cause of each action. Test two timelines and a decision form separately. |
