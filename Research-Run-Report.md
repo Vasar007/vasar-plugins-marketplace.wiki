@@ -603,6 +603,11 @@ Sonnet skipped the read and reported success on all three swaps. The direct requ
 These results cannot isolate the effect of the guide. The two sets cost USD 1.90 at list prices.
 [Issue 473](https://github.com/Vasar007/vasar-plugins-marketplace/issues/473) covers the read after a save.
 
+All 12 generated EF Core tests read the stored name through a fresh context. They caught the lost write and passed after the repair.
+Eight runs met all task rules. One added an extra test. Three temporarily changed the sample product and then restored it.
+Seven runs used the skill. Only three read the update example before the edit. The trial does not establish the effect of the example.
+Keep the current example. The 12 runs cost USD 2.65 at list prices.
+
 | Order | Test | Evidence to collect |
 | --- | --- | --- |
 | 1 | [[Research-Testing-Interactive-Guides]] | Trace the cause of each action. Test two timelines and a decision form separately. |
