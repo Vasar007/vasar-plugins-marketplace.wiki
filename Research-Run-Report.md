@@ -683,6 +683,27 @@ In four requests for local HTML, the new version started the skill before the fi
 In a separate test with project files, both versions passed all five requests. The test allowed reads only.
 These results measure selection. They do not measure page behavior.
 
+### Illustrated guides in the HTML skill
+
+[PR 485](https://github.com/Vasar007/vasar-plugins-marketplace/pull/485) keeps the guide instructions in a separate reference.
+One early update used the HTML skill but skipped the reference. The page lost the times of both examples.
+For a new guide or an update, the next version tells the author to read the reference first.
+
+Each version produced three guides, one plan and one map.
+The new version read the reference for all three guides and skipped it for the plan and the map.
+The original guides passed 33 of 38 shared checks. The new guides passed all 38.
+The request for a plan and the request for a map kept their behavior scores.
+
+The browser tested all six guides in 60 contexts. Each of the 36 copy attempts sent the full command to a test clipboard.
+The 36 denials cleared the success message and showed how to copy by hand.
+All 12 new PDFs kept the two source names and times. Four of the 12 original PDFs held all four strings.
+With background printing off, arrow contrast rose from 1.54:1 to 21:1.
+
+The broad request led both authors to add an inspection step. The source specified a ticket and left the steps of inspection open.
+One new guide repeated its examples in print. The automatic scores missed both problems.
+The final ten starts cost USD 1.58 at list prices. The three earlier starts cost USD 0.41.
+These small samples leave open how well a reader follows the guides.
+
 ### Review comments on deleted lines
 
 All 12 first comments used the correct deleted lines on a mock server. Two runs added a second comment.

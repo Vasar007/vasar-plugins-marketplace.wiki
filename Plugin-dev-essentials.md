@@ -57,6 +57,13 @@ For a local HTML file, use `create-html-artifact`. This includes updates to an o
 For a Markdown guide about a project, start `create-documentation` before you look for the sources.
 See [release 8.1.4](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.1.4) for both changes.
 
+For an illustrated guide, start with the [guide instructions](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/dev-essentials/skills/create-html-artifact/references/visual-guide.md).
+This applies to a new page and to an update. Keep each decision next to its warning.
+Put each dated example with its source name, time and value where readers can see it with all sections closed.
+Try the copy button with and without permission. Compare the command on the page with the text the button copies.
+Check diagram labels and arrows in print preview with background printing off.
+See [release 8.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.2.0) for this update.
+
 The [guide workflow](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/dev-essentials/skills/create-documentation/references/guides-and-publishing.md) keeps a draft local until you ask to publish.
 For an existing page, the skill reads the current revision and inspects any preview before the edit.
 After the save, it requests the exact revision in the receipt. It compares the result with your request and the original page.
