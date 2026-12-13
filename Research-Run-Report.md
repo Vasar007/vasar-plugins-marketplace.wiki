@@ -751,6 +751,36 @@ A separate trial added one retired note. A prototype that accepted only three he
 The existing parser read all ten fields. Both engines then showed the label on the same first result.
 The experiments did not measure the accuracy of answers. Keep the current search and test answer quality separately.
 
+### How the Codex grader counts a skill read
+
+[PR 486](https://github.com/Vasar007/vasar-plugins-marketplace/pull/486) checks the source of a hit in command output.
+A note can quote a skill. A second command can continue a read of the same file.
+The grader distinguishes these cases. For a read before other shell checks, it needs the file path and the complete source.
+
+Of 20 cases with Bash and PowerShell output, six had a wrong verdict before the change. All 20 matched the expected result after it.
+Two partial reads stayed inconclusive. The [runner guide](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/docs/codex-eval.md#interpret-a-skill-read) explains the limits.
+
+Eight Codex runs covered two profiles. Both profiles gave the expected answers.
+Four cases passed the automatic check after replay. Three used unsupported MCP calls to list resources and templates.
+One command printed the skill and returned an error. Its output did not count as a successful read.
+The replies alone do not prove which files the model read.
+
+### Skill size and behavior
+
+[Release 8.2.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.2.1) shortens 20 skills, two commands, two agents and two references.
+The audit covered 216 files in six plugins. The changes removed 21,588 characters from the instructions.
+Each task loads only the files it needs. The six listing estimates still total 4,861 tokens in Claude Code 2.1.346.
+
+The 52 interview runs gave 25 pairs after one denied search took a pair out of the comparison.
+All 25 kept their scores. A manual check found a limit of the first round test.
+The grader accepts an ID in a list of defaults. It does not show that the author asked a question.
+
+In the 27 written tasks, the original text passed 138 of 139 checks and the final text passed 139.
+The reviewers saw each pair in random order without the versions.
+The final requests used 6,908 fewer input tokens in total. Both sets included 203,904 cached tokens.
+The exercise tested written decisions. It did not run the actions in a service or measure recovery after an interruption.
+The 52 interview starts and 61 text starts cost USD 10.31 at list prices, including seven repeats after wording changes.
+
 ### Test order
 
 | Order | Test | Evidence to collect |

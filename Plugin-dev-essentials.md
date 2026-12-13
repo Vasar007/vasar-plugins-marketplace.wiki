@@ -45,6 +45,8 @@ This list is a map, not a full list. Ask Claude, or read the folders [`skills`](
 - Skill `research-sources`: reads outside material for one goal of a project, such as an article, a video, or a repository. It gives each point a verdict against the project (`already there`, `no change`, or `candidate`), and it writes one page for each source. It can also search for sources. For a change goal, it reads the license of each source before it allows a copy of text. Readers run in parallel as subagents. Start it with "judge each point of this article against our repository" or "find units like ours". Its option `--goal` takes `change`, `decision`, or `facts`.
 - Skill `decision-interview`: interviews you on the open decisions of a plan, an idea, or a research run. It asks the whole frontier of open questions in one message, and it records each answer in a file before the next round. If you run it in the full mode or you are away, it takes the recommended answers and lists them for your review. Start it with "interview me on the open questions" or "grill me on this plan".
 
+The [interview method](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/README.md#interview-method) credits both public sources. The skill keeps the questions and record rules in its own files. See [the comparison](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Run-Report#skill-size-and-behavior).
+
 Both skills take the option `--mode` of the work modes, and `research-sources` hands its candidates to `decision-interview`. See [[Research-Skill-Or-Workflow-Note]] for the measure behind them.
 
 ### Write and document
