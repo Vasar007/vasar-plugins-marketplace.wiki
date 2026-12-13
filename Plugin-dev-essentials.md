@@ -29,7 +29,7 @@ This list is a map, not a full list. Ask Claude, or read the folders [`skills`](
 ### Review
 
 - Skill `review-loop`: an iterative multi-agent review of a branch, a pull request, a diff, a spec, or a file. Each cycle reviews, triages, fixes the proven findings, and reviews the fixes again.
-- Command `help-review-pr`: reviews a GitHub pull request and writes an HTML report. It edits no code. It can post the findings as comments.
+- Command `help-review-pr`: reviews a GitHub pull request and writes an HTML report. It edits no code. It can post the findings as comments. The reviewer checks deleted lines at the merge base and added lines at the reviewed head. If the location is unclear, the finding stays in the local report.
 - Command `audit-plan` and command `audit-team`: audit a design plan, or review a design from several views.
 - Skill `bug-hunt`: a read-only hunt for new bugs in a repository, with its agents `bug-hunter`, `bug-verifier`, and `bug-report-auditor`.
 

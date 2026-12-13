@@ -680,6 +680,19 @@ Two runs read the later base branch instead. The same text had moved down two li
 [Issue 479](https://github.com/Vasar007/vasar-plugins-marketplace/issues/479) covers the source check.
 The 12 runs cost USD 6.21 in all, including the first two. Six hit a permission limit. No real review changed.
 
+The first comparison used four pairs with fixed GitHub replies.
+Both candidates read deleted lines at the merge base before opening a review. The original read the later base branch twice.
+Only the candidate pinned the new line to the reviewed commit and set the side to RIGHT. Both local reports stayed local.
+All eight scored runs and one failed login cost USD 2.04 in total. No real review changed.
+The candidate requested fresh IDs but skipped a repeated fetch in two runs. The release trial tests the revised rule separately.
+
+[Release 8.1.3](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.1.3) adds a second check before the reviewer opens a pending review.
+In five more pairs, the new command checked the source in time for all five reviews. The original missed the check five times.
+Three tests covered a response without a base ID. Two covered deleted lines.
+One grader missed the phrase "no-match guarantee". The original scores were 1.00 and 0.93.
+With the corrected grader, both versions scored 1.00 on the same saved replies. The ten runs cost USD 2.74.
+The score alone missed the difference in the order of the Git checks.
+
 ### Plan audits
 
 The tests for [[Research-Spec-Kit-Planning]] and [[Research-GSD-Planning]] used the existing audit command.
@@ -691,6 +704,20 @@ The automatic checks passed 119 of 124 decisions. A manual review found five gra
 It also found extra warnings. All four reviews of the jobs inferred a ban on sharing that the plan did not state.
 Keep the audit command unchanged for these two cases. The 12 runs cost USD 1.40.
 One run per model and wording cannot establish reliability.
+
+The five read-only follow-ups cost USD 0.47. In two cases the parser signature overruled a stale task mark.
+In three more cases the stage text kept a proposal separate from a decision to delay a feature.
+One answer still offered to continue with a missing prerequisite. The test stopped before an edit.
+Keep the existing commands. A complete pipeline run remains untested for these scenarios.
+
+### Search results in the current knowledge base
+
+The search study compared 78 pairs of synthetic results. It also tried 16 queries on a separate local copy of 20 notes.
+Removing seven duplicate descriptions saved 718 bytes on each search path, about 1.3% of the output.
+Ranks stayed the same. The sample had no retired notes and no match for the exact replacement rule.
+A separate trial added one retired note. A prototype that accepted only three header keys missed the status.
+The existing parser read all ten fields. Both engines then showed the label on the same first result.
+The experiments did not measure the accuracy of answers. Keep the current search and test answer quality separately.
 
 ### Test order
 
@@ -706,5 +733,3 @@ Test phase prerequisites and agreed deferrals separately. The study of agent coo
 Before a release adds a new catalog group, the file tests must cover its packages.
 
 Keep the weekly guide unchanged until a real task shows a gap.
-The search study compared 78 pairs of synthetic results. It gave no score for answer quality.
-Keep the current search and evaluate answers separately in a blind comparison.
