@@ -581,6 +581,11 @@ The first tests used local examples. The results below distinguish checks of the
 | --- | --- | --- |
 | [Issue 468](https://github.com/Vasar007/vasar-plugins-marketplace/issues/468) | [PR 472](https://github.com/Vasar007/vasar-plugins-marketplace/pull/472) added [[Plugin-desktop-sounds]] for Windows. | Tests used temporary profiles and a substitute player. Live delivery and audio quality remain open. |
 | [Issue 469](https://github.com/Vasar007/vasar-plugins-marketplace/issues/469) | [PR 470](https://github.com/Vasar007/vasar-plugins-marketplace/pull/470) clarified the first review and the requirements for each client. | The links and commands refer to the installed files. A live review request remains untested. |
+| [Issue 474](https://github.com/Vasar007/vasar-plugins-marketplace/issues/474) | [PR 475](https://github.com/Vasar007/vasar-plugins-marketplace/pull/475) hid the Windows child processes of the Codex guards. | The original terminal flash has no proven source. |
+
+[PR 480](https://github.com/Vasar007/vasar-plugins-marketplace/pull/480) separated the logs of the two test players.
+The shared file lost a record in four of nine local trials. Separate files kept both records in all 100 trials.
+The original CI failure had no exception details. The fix did not change sound playback.
 
 ### First results and remaining tests
 
@@ -628,9 +633,6 @@ The first replay rejected 31 valid tool replies with Windows line endings. The c
 The new mock server also exposed six tools to unrelated tests. Moving its files into the four cases kept those tools local.
 All five discovery probes passed without a model call. No live document changed.
 
-Two review tests put a comment on the correct deleted lines. One run also hit a permission limit.
-Both calls went to a mock server. Only one result was complete. The two starts cost USD 0.94.
-
 ### Guide updates after isolation
 
 [PR 477](https://github.com/Vasar007/vasar-plugins-marketplace/pull/477) changed the publication steps in dev-essentials 7.0.1.
@@ -646,6 +648,49 @@ The draft instructions stayed the same. Those scores do not establish the cause 
 One CLI pair had an unavailable shell call. Both versions passed the four other pairs.
 The rubric missed errors in every CLI guide. The sample code and its documentation disagree about persistence.
 See [issue 476](https://github.com/Vasar007/vasar-plugins-marketplace/issues/476).
+
+### Repeat tests of HTML delivery
+
+Across two trials with six page requests per version, the original started the HTML skill three times.
+The candidate started it six times. The original returned the correct path twice and the candidate five times.
+Both missed the path for the repeated guide. Tools matched within each pair. The two trials used different line endings.
+Five of the six pages in the repeat passed the sampled browser tests. One guide hid its sources in print.
+The eight new runs, including a form selection test, cost USD 0.90.
+
+Four more runs tested a guide reference with the same skill listing on both sides.
+Both pages with the reference kept both times and copied the right command. One cut off the source names in narrow print.
+One page without the reference copied a field name. The other omitted both times.
+All four had poor contrast in dark print. These runs cost USD 0.53. Two pairs cannot establish a lasting gain.
+
+With a shorter reminder, all three requests returned the correct path. The original reminder gave two correct paths.
+Both versions wrote all three files. Both forms kept the answers and notes. All four guides had low contrast in dark print.
+These six runs cost USD 0.79. A single pair per request gives no reliable rate.
+
+[Issue 481](https://github.com/Vasar007/vasar-plugins-marketplace/issues/481) covers the guide itself.
+The next four trials kept the shorter reminder. One pair changed a count. The other added an alert rule.
+All four pages followed the new data. Only the two pages with the revised guide reference kept the full dated entries visible with the examples closed.
+One left a blank count open to misreading. The other missed the action of printing a list. All four failed the dark print contrast test.
+The four runs cost USD 0.55. No change to a live page took place.
+
+### Review comments on deleted lines
+
+All 12 first comments used the correct deleted lines on a mock server. Two runs added a second comment.
+Ten runs read the file at the merge base before the comment. Only nine read it before they opened a pending review.
+Two runs read the later base branch instead. The same text had moved down two lines there.
+[Issue 479](https://github.com/Vasar007/vasar-plugins-marketplace/issues/479) covers the source check.
+The 12 runs cost USD 6.21 in all, including the first two. Six hit a permission limit. No real review changed.
+
+### Plan audits
+
+The tests for [[Research-Spec-Kit-Planning]] and [[Research-GSD-Planning]] used the existing audit command.
+Sonnet and Opus found the missing header change and the unsupported delimiter change in all four tests of the faulty export plan.
+In the four clean cases, both models accepted a shared change for two routes.
+All four reviews of parallel jobs found the shared write. None reported a race in a safe pair.
+
+The automatic checks passed 119 of 124 decisions. A manual review found five grading errors. They caused all five failures.
+It also found extra warnings. All four reviews of the jobs inferred a ban on sharing that the plan did not state.
+Keep the audit command unchanged for these two cases. The 12 runs cost USD 1.40.
+One run per model and wording cannot establish reliability.
 
 ### Test order
 
