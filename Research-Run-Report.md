@@ -672,6 +672,17 @@ All four pages followed the new data. Only the two pages with the revised guide 
 One left a blank count open to misreading. The other missed the action of printing a list. All four failed the dark print contrast test.
 The four runs cost USD 0.55. No change to a live page took place.
 
+### Selection of HTML and Markdown skills
+
+[PR 484](https://github.com/Vasar007/vasar-plugins-marketplace/pull/484) changed how the agent chooses between two skills.
+An early version improved HTML selection but missed the documentation skill on a request for a Markdown guide.
+The final version tells the agent to start the documentation skill before it searches for source files.
+
+In the final trial, the original passed 12 of 16 requests. The new version passed all 16.
+In four requests for local HTML, the new version started the skill before the first write.
+In a separate test with project files, both versions passed all five requests. The test allowed reads only.
+These results measure selection. They do not measure page behavior.
+
 ### Review comments on deleted lines
 
 All 12 first comments used the correct deleted lines on a mock server. Two runs added a second comment.

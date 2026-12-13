@@ -53,6 +53,10 @@ Both skills take the option `--mode` of the work modes, and `research-sources` h
 - Skill `trim-artifacts`: trims notes, plans, and handoff files.
 - Command `save-context`: saves session context to a file for a later session.
 
+For a local HTML file, use `create-html-artifact`. This includes updates to an offline guide, form or timeline.
+For a Markdown guide about a project, start `create-documentation` before you look for the sources.
+See [release 8.1.4](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.1.4) for both changes.
+
 The [guide workflow](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/dev-essentials/skills/create-documentation/references/guides-and-publishing.md) keeps a draft local until you ask to publish.
 For an existing page, the skill reads the current revision and inspects any preview before the edit.
 After the save, it requests the exact revision in the receipt. It compares the result with your request and the original page.
