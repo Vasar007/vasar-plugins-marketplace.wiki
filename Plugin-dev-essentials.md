@@ -53,6 +53,15 @@ Both skills take the option `--mode` of the work modes, and `research-sources` h
 - Skill `trim-artifacts`: trims notes, plans, and handoff files.
 - Command `save-context`: saves session context to a file for a later session.
 
+The [guide workflow](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/essentials/dev-essentials/skills/create-documentation/references/guides-and-publishing.md) keeps a draft local until you ask to publish.
+For an existing page, the skill reads the current revision and inspects any preview before the edit.
+After the save, it requests the exact revision in the receipt. It compares the result with your request and the original page.
+This includes the position of each picture. A picture count alone cannot show a swap.
+
+If the service returns a different revision, the skill tells you what remains unknown.
+If the content differs, it identifies the problem. In both cases it stops without a second edit or a rollback.
+See [PR 477](https://github.com/Vasar007/vasar-plugins-marketplace/pull/477) for the tests.
+
 ### Conventions and tooling
 
 - Skills `engineering-discipline`, `dotnet-build-test`, `subagent-orchestration`, and `work-modes`: rules that the workflows load.

@@ -610,7 +610,7 @@ Keep the current example. The 12 runs cost USD 2.65 at list prices.
 
 ### Paired tests
 
-The tests below used Sonnet with the same tools on both sides of each pair. The results describe local candidates.
+The first pairs used Sonnet with the same tools on both sides. These results predate the final isolation tests.
 
 | Task | Original | Candidate |
 | --- | --- | --- |
@@ -630,6 +630,22 @@ All five discovery probes passed without a model call. No live document changed.
 
 Two review tests put a comment on the correct deleted lines. One run also hit a permission limit.
 Both calls went to a mock server. Only one result was complete. The two starts cost USD 0.94.
+
+### Guide updates after isolation
+
+[PR 477](https://github.com/Vasar007/vasar-plugins-marketplace/pull/477) changed the publication steps in dev-essentials 7.0.1.
+In 20 more Sonnet runs, the candidate requested the saved revision in all nine updates. The original requested none.
+The candidate caught a swap and four unexpected revisions. The original reported success in all five cases.
+Both gave correct answers on the four clean saves. Each local draft stayed local.
+
+The new runs cost USD 1.49. A replay corrected three false failures on two replies about missing evidence.
+The eight guide controls and 16 repeats cost USD 3.14 in all.
+The local draft passed five of five times on the candidate and three of five times on the original.
+The draft instructions stayed the same. Those scores do not establish the cause of the difference.
+
+One CLI pair had an unavailable shell call. Both versions passed the four other pairs.
+The rubric missed errors in every CLI guide. The sample code and its documentation disagree about persistence.
+See [issue 476](https://github.com/Vasar007/vasar-plugins-marketplace/issues/476).
 
 ### Test order
 
