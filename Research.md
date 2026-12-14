@@ -15,6 +15,7 @@ The pages are in groups. Each group has the start date of its research run as it
 | Source | Result | Page |
 | --- | --- | --- |
 | MCP servers and CLI tools | A GitHub task costs 15 to 28 percent more through MCP tools than through `gh`. The skills will name `gh` first. | [[Research-MCP-Servers-And-CLI-Tools]] |
+| Algorithm proofs in pstack | An overflow can break a proof after a caller changes. One skill covers the original claim and the review of a later revision. | [[Research-Pstack-Algorithm-Proofs]] |
 
 ## 2026-12-12
 

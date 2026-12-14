@@ -44,7 +44,7 @@ The third post gives an audit prompt with eight parts: architecture, static anal
 | PT14 | Property-based tests and fuzzing. | no change | The marketplace has no case for such a tool. |
 | PT15 | Model-based, differential, and contract tests. | no change | A choice of each project. |
 | PT16 | Mutation tests. | already there | `ED` asks to see a new test fail against one changed line. |
-| PT17 | Formal methods: TLA+, Lean, Z3. | no change | The marketplace has no case for them. |
+| PT17 | Formal methods such as TLA+, Lean and Z3 | no change | This run had no test case. The [December 14 study](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Pstack-Algorithm-Proofs) adds a counterexample and tests the method. |
 | PT18 | Runtime assertions and invariants. | no change | A code design of each project. |
 | PT19 | Deterministic simulation, record and replay. | no change | No project needs it. |
 | PT20 | Tracing, feature flags, canary releases. | no change | A release is outside the plugins. |

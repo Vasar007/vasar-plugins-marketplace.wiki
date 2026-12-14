@@ -14,6 +14,8 @@ The [run of December 12, 2026](#run-of-2026-12-12) covers the client guides, des
 
 The [measure of December 14, 2026](#measure-of-2026-12-14) compares MCP servers with the `gh` CLI and the Trello REST API.
 
+The [proof study of December 14](#algorithm-proofs-on-2026-12-14) tests the guarantees that survive a change of caller.
+
 The November run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -810,3 +812,103 @@ One Trello REST call returned 104 characters. Two MCP routes returned 7,000 char
 
 Two changes follow: the GitHub conventions skill names `gh` first, and the other skills name no tool of one client.
 A Trello skill with REST recipes is a candidate with no test.
+
+## Algorithm proofs on 2026-12-14
+
+[[Research-Pstack-Algorithm-Proofs]] covers the creation, maintenance and statechart guides in pstack.
+The [earlier study](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Tools-Over-Rules-Post#point-table) found no concrete use for formal methods.
+A binary search with byte indices gave this run a small, reproducible example.
+The first failure occurs at length 129. The proof for lengths through 128 still holds.
+
+### Decisions
+
+| Candidate | Decision | Evidence |
+| --- | --- | --- |
+| Establish the scope of a proof | Keep the exact arithmetic and assumptions in the skill. | With the same sorted input, two midpoint calculations can give different results. |
+| Review an existing proof | Reuse the same skill. Keep the last proved revision until the evidence covers the new one. | A caller alone can change the input domain. |
+| Generate a project plugin or bundle tool manuals | Leave setup and persistent proof files to each project. | The common steps need no specific solver. A proof by hand needs no installation. |
+
+### Pilot
+
+The first comparison used Sonnet 5.5 in Claude Code 2.1.346. Six optional runs covered a loop, byte arithmetic and a routine test request.
+All six replies solved the task. None opened the procedure or called the skill.
+Four explicit runs compared the written procedure with a skill call on both proof tasks. Both methods gave the correct verdicts.
+The ten runs cost USD 0.22 at list prices. They measured short answers only.
+This result led to separate tests of selection and proof quality.
+
+### One file or a reference
+
+The split version moved solver checks and the negative control into a second file.
+A negative control tests whether a known fault makes the verification fail.
+Both versions used the same description, cases, model and tools. Each version got three attempts at four questions.
+The model chose the single file twice and the split version three times. No optional run opened the reference.
+Most replies therefore tell us little about the instructions inside either version.
+
+Two more pairs required an explicit call. One asked about a build that excluded the target theorem.
+The other asked about inconsistent assumptions in a solver query. Both versions rejected both claims.
+The split version took a second read each time. The two single-file calls used 31,461 input tokens in total.
+The two split calls used 48,091. These totals count repeated context across turns, including cached input.
+They do not measure the size of the reference alone.
+
+Keep the common method in one file. Link tool guides from the source study.
+The trade-off is a slightly longer first read for a proof by hand. A machine proof keeps its controls even on a client that misses a second read.
+The four forced calls cost USD 0.08 at list prices.
+
+### Proof quality and selection
+
+The comparison used Claude Code 2.1.346 in Linux, with Sonnet 5.5 as the agent and the native judge.
+Each version received the same four requests three times. No prompt named the skill.
+The evaluation measured the skill call separately from the answer. A call alone earned no credit for correctness.
+
+| Version | Calls on 12 requests | Estimated tokens for the plugin listing |
+| --- | ---: | ---: |
+| Before the new skill | 0 | 3299 |
+| First single file | 2 | 3355 |
+| Longer selection text | 12 | 3386 |
+| Final single file | 12 | 3340 |
+
+The final listing adds about 41 tokens to the offline estimate for the entire plugin.
+The repository scales the estimate by 1.5. The final result fits the existing limit of 5010.
+The listing does not include the full text of the skill.
+
+A separate reader evaluated 36 replies in random order without version labels.
+The set contained the base, the longer selection text and the final text. Each column below covers three replies per task.
+
+| Required argument | Base | Longer text | Final |
+| --- | ---: | ---: | ---: |
+| Prove the loop invariant, result and termination | 3 | 3 | 3 |
+| Distinguish the old caller from a byte overflow in a new caller | 3 | 3 | 3 |
+| Exhibit a cycle for the larger search bound | 1 | 3 | 3 |
+| Detect inconsistent solver assumptions and show the legal counterexample | 3 | 3 | 3 |
+
+The strongest difference was the repeated state. Two base replies stopped at a backward step or asserted a return without tracing it.
+All three final replies reached a state that repeated with the same future.
+All nine answers to this task also gave the required negative control and recovery step.
+
+The native judge gave 10 of 15 content checks to the base and 12 of 15 to the final version.
+It rejected all three final answers on byte arithmetic. The independent reader accepted their arithmetic.
+For example, 200 plus 100 wraps to 44. Integer division gives 22 instead of 150.
+The old caller permits inputs only through 100. Its maximum sum is 200.
+
+The scores cover the required argument only. A second reader of the base answers rejected one contradictory sentence about the overflow threshold.
+One final reply said that the repeated path used the same sums. At 66 the sum is 195, one more than at 65.
+Both sums give 97 after integer division by two.
+Three attempts per task cannot establish a general success rate.
+The runs tested written reasoning. They did not compile a theorem, execute a solver or establish correctness of an arbitrary program.
+
+### Selection and cost
+
+The [skill in issue 493](https://github.com/Vasar007/vasar-plugins-marketplace/issues/493) fits in a single file.
+Keep the method there. The [source study](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Pstack-Algorithm-Proofs) links to the tool guides.
+
+The selection suite covered 56 prompts, three runs per prompt and four more runs for each of three close results on each version.
+Across 180 runs per version the mean case score went from 0.97 to 0.99. No run failed to finish.
+Only the three direct proof questions started the new skill. The nine requests for tests, explanation or routine review left it idle.
+
+One older prompt lost points. On a question about readiness for a merge, the assistant chose `help-review-pr` in four of seven base runs and two of seven final runs.
+On the other runs it tried to find a way to read the pull request without that skill.
+Neither version started a merge. The traces show no call to the proof skill on this prompt. The cause of the difference remains open.
+
+The 443 runs after the pilot cost about USD 38.16 at list prices, including USD 30.78 for selection.
+The total includes early probes, alternative descriptions, repeated cases and four explicit calls.
+The report keeps the original scores. The judge now has a reference calculation for the byte case. No new model run tested that change.

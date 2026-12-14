@@ -18,6 +18,7 @@
   - [[Research-Run-Report]]
   - 2026-12-14
     - [[Research-MCP-Servers-And-CLI-Tools]]
+    - [[Research-Pstack-Algorithm-Proofs]]
   - 2026-12-12
     - [[Research-Anthropic-Data-and-Design]]
     - [[Research-Anthropic-Playground]]
