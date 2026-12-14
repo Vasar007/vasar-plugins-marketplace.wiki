@@ -898,7 +898,7 @@ The runs tested written reasoning. They did not compile a theorem, execute a sol
 
 ### Selection and cost
 
-The [skill in issue 493](https://github.com/Vasar007/vasar-plugins-marketplace/issues/493) fits in a single file.
+[PR 494](https://github.com/Vasar007/vasar-plugins-marketplace/pull/494) added the [single file](https://github.com/Vasar007/vasar-plugins-marketplace/blob/159afe2873c44498635675de895721d65234c67a/essentials/dev-essentials/skills/prove-algorithm/SKILL.md) to dev-essentials 7.2.0.
 Keep the method there. The [source study](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Pstack-Algorithm-Proofs) links to the tool guides.
 
 The selection suite covered 56 prompts, three runs per prompt and four more runs for each of three close results on each version.

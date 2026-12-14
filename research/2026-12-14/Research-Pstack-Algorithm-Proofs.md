@@ -98,7 +98,9 @@ The [run report](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Rese
 
 ## Result
 
-[Issue 493](https://github.com/Vasar007/vasar-plugins-marketplace/issues/493) combines both tasks in `dev-essentials:prove-algorithm`.
+[PR 494](https://github.com/Vasar007/vasar-plugins-marketplace/pull/494) combined both tasks in [dev-essentials:prove-algorithm](https://github.com/Vasar007/vasar-plugins-marketplace/blob/159afe2873c44498635675de895721d65234c67a/essentials/dev-essentials/skills/prove-algorithm/SKILL.md).
+In dev-essentials 7.2.0, try `/dev-essentials:prove-algorithm` with the two versions of the midpoint above.
+Ask whether the proof still holds for a caller that permits 129 items.
 A blind reader found the full cycle in one of three base replies and all three final replies.
 The two layouts gave the same verdicts on two explicit tool questions. A separate reference required one more read each time.
 Keep the common method in one file. Use the linked guides for details of a particular tool.
