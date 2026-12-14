@@ -16,6 +16,8 @@
 - **Research**
   - [[Research]]
   - [[Research-Run-Report]]
+  - 2026-12-14
+    - [[Research-MCP-Servers-And-CLI-Tools]]
   - 2026-12-12
     - [[Research-Anthropic-Data-and-Design]]
     - [[Research-Anthropic-Playground]]

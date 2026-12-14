@@ -8,7 +8,13 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| All runs | Findings, changes and open tests from November through December 12, 2026. | [[Research-Run-Report]] |
+| All runs | Findings, changes and open tests from November through December 14, 2026. | [[Research-Run-Report]] |
+
+## 2026-12-14
+
+| Source | Result | Page |
+| --- | --- | --- |
+| MCP servers and CLI tools | A GitHub task costs 15 to 28 percent more through MCP tools than through `gh`. The skills will name `gh` first. | [[Research-MCP-Servers-And-CLI-Tools]] |
 
 ## 2026-12-12
 

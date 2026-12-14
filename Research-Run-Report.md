@@ -12,6 +12,8 @@ A fourth session on December 10, 2026 read 16 public units for three new skills.
 
 The [run of December 12, 2026](#run-of-2026-12-12) covers the client guides, desktop alerts and tests of the HTML author.
 
+The [measure of December 14, 2026](#measure-of-2026-12-14) compares MCP servers with the `gh` CLI and the Trello REST API.
+
 The November run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -795,3 +797,16 @@ Test phase prerequisites and agreed deferrals separately. The study of agent coo
 Before a release adds a new catalog group, the file tests must cover its packages.
 
 Keep the weekly guide unchanged until a real task shows a gap.
+
+## Measure of 2026-12-14
+
+[[Research-MCP-Servers-And-CLI-Tools]] holds the method, the tables and the limits.
+
+The measure ran 39 headless task sessions in Claude Code 2.1.346 and Codex CLI 0.177.4. Each route gave the correct answer.
+With tool search, the GitHub MCP server adds 1,264 tokens to each Claude Code request. Without it, the server adds 20,924.
+A GitHub task costs 15 to 28 percent more through MCP tools than through `gh` in Claude Code.
+In Codex, `gh` and the GitHub MCP server cost the same inside the noise. The hosted connection costs about 35 percent more.
+One Trello REST call returned 104 characters. Two MCP routes returned 7,000 characters or more for the same counts.
+
+Two changes follow: the GitHub conventions skill names `gh` first, and the other skills name no tool of one client.
+A Trello skill with REST recipes is a candidate with no test.
