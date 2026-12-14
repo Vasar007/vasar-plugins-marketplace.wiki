@@ -42,7 +42,7 @@ This list is a map, not a full list. Ask Claude, or read the folders [`skills`](
 - Skill `process-pr-comments`: handles the review comments of your pull request. It fixes what the comment settles and drafts replies for the rest.
 - Skill `merge-pr`: merges one pull request after green checks and a clean merge state. It merges only on your request.
 - Skills `compose-pr` and `compose-task`: write a pull request description, or a task description or issue.
-- Skills `git-sync`, `git-worktree-management`, and `github-mcp-conventions`: rules and steps for rebase, merge, worktrees, and GitHub MCP calls.
+- Skills `git-sync`, `git-worktree-management`, and `github-conventions`: rules and steps for rebase, merge, worktrees, and GitHub calls through `gh` or a GitHub MCP server.
 
 ### Research and decide
 
