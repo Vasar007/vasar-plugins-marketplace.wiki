@@ -10,7 +10,7 @@ Install it:
 
 ## Requirements
 
-- The GitHub MCP server for the units that read or post pull requests. The `github` plugin of the official marketplace adds it.
+- The `gh` CLI with a sign-in for the units that read or post pull requests. A GitHub MCP server is an optional second route.
 - A POSIX shell and Python 3 for the units that run scripts, for example `bug-hunt`, `review-loop`, and `merge-worktree-projects`. On Windows, use Git Bash.
 - Git for the units that work with branches and worktrees.
 

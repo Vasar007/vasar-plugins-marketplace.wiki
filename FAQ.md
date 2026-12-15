@@ -32,7 +32,7 @@ A skill pushes only after your yes, a push flag such as `--commit-push`, or the 
 
 ## The workflows need GitHub. How do I add it?
 
-The units that read or post pull requests call the GitHub MCP server. Install the `github` plugin of the official marketplace: `/plugin install github@claude-plugins-official`.
+The units that read or post pull requests use the `gh` CLI first. Install `gh`, and sign in with `gh auth login`. A GitHub MCP server is an optional second route. In Claude Code, `/plugin install github@claude-plugins-official` adds one.
 
 ## Where do the workflows write their notes?
 
