@@ -16,7 +16,7 @@ The plugin root is `plugins/superclaude/`. The Python root is `src/superclaude/`
 ## Point table
 
 | Point | Verdict | Place or reason |
-| --- | --- |
+| --- | --- | --- |
 | Use `commands/sc.md:10–18` as a directory of short command names. | no change | The examples use `/sc:`. The plugin name is `superclaude`. Do not promise that both routes register that alias. |
 | Install command files to a user directory. See Python `cli/install_commands.py:23–58,91–120`. | no change | The installer prefers its own commands and copies Markdown files into `commands/sc/`. The repository already distributes a package to each client. |
 | Skip existing files unless the user asks for replacement. Python `tests/unit/test_cli_install.py:44–79` covers both choices. | no change | An extra copy can keep old instructions after a package update. Use the existing update path in `docs/installing.md:20–28`. |

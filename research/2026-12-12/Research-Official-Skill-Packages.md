@@ -19,7 +19,7 @@ On December 12, 2026, I compared two Git snapshots with marketplace commit `7d90
 ## Point table
 
 | Point | Verdict | Place or reason |
-| --- | --- |
+| --- | --- | --- |
 | Use one root with explicit lists of skills. The skills catalog sets `strict: false` and `source: "./"` at lines 12 to 22. | no change | This catalog has no root plugin manifest. Adding one with that flag and component entries creates a conflict under the [catalog rules](https://code.claude.com/docs/en/plugins/marketplace-reference#strict-mode). Keep separate roots. |
 | Install a narrow plugin by name. The official catalog at 1596 to 1602 points to `./plugins/frontend-design`. | already there | `docs/installing.md:7–21` lists separate packages. `tests/test_codex_marketplace.py:18–26` compares both catalogs. |
 | A package entry can list several skills. The example group lists twelve at `marketplace.json:24–42`. | no change | A front end trial needs only one. The two `frontend-design/SKILL.md` files match byte for byte. The Git blobs have the same SHA-256 prefix, `d91970639e9f5c`. |

@@ -19,7 +19,7 @@ I read three Git snapshots on December 12, 2026. The comparison uses marketplace
 ## Point table
 
 | Point | Verdict | Place or reason |
-| --- | --- |
+| --- | --- | --- |
 | Require `name` and `description`. Match the folder and limit the name to 64 characters. See `docs/specification.mdx:19–32,58–65`. | already there | The 48 marketplace entries match their folders by name. `essentials/dev-essentials/skills/create-html-artifact/SKILL.md:2–3` is one example. |
 | Limit the description to 1,024 characters. See `skills-ref/src/skills_ref/validator.py:10–12,70–85`. | already there | The longest single description line value in this scan was 414 characters. See also `tests/test_claude_ai_sync.py:135–143` for a separate client constraint. |
 | Reject every extra key. See `validator.py:14–23,103–114,131–145` and `skills-ref/tests/test_validator.py`. | no change | All 48 entries contain keys outside this tool’s list. I counted 43 with `when_to_use`, nine with `argument-hint`, two with `disable-model-invocation` and one with `user-invocable`. The sets overlap. This is a prediction about that tool only. |
