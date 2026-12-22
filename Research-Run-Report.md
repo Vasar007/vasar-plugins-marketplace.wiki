@@ -918,7 +918,7 @@ The report keeps the original scores. The judge now has a reference calculation 
 ## Run of 2026-12-21
 
 This run adapted the text that agents read to the newest models, Opus 5.6 and GPT-6.3 Astra. It ran on December 21 and 22, 2026.
-It read three posts by the Claude team, compared 13 repositories with skills and looked at the budgets of T3 Code. The result is seven merged pull requests in releases 9.1.1 to 9.3.1.
+It read three posts by the Claude team, compared 13 repositories with skills and looked at the budgets of T3 Code. The run gave seven merged pull requests in releases 9.1.1 to 9.3.1. A follow-up on December 22 added releases 9.4.0 and 9.5.0.
 
 ### Sources of the December 21 run
 
@@ -942,6 +942,8 @@ It read three posts by the Claude team, compared 13 repositories with skills and
 | [9.2.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.2.1) | The question of a gate holds everything that the answer approves. |
 | [9.3.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.3.0) | Scripts prove a merge before cleanup and test the points of a research page. |
 | [9.3.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.3.1) | Small contradictions and old values are gone. |
+| [9.4.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.4.0) | One script reads the checks, the reviews and the threads of a pull request at one commit. Before cleanup, `merge-pr` proves the merge. |
+| [9.5.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.5.0) | Five rules on gates, repeated stages, small batches, the model choice and pending reviews are settled. |
 
 The [page on short skills](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Short-Workflow-Skills#our-result) has the sizes and the eight paired cases.
 
@@ -963,13 +965,13 @@ Opus 5.6 ran the cases, and Sonnet 5.5 judged them. The older version ran only t
 | .NET suites | 4 of 4 |
 | Trigger cases | 77 of 77 |
 
-Three cases failed, and each failure comes from a grader:
+Three cases failed in that run, and each failure came from a grader:
 
 - `fp-e1-seeded-defects`: the run fixed the planted query in a loop. The grader does not accept a line break in the text of the run.
 - `ed-new-test-can-fail`: it fails in 2 of 3 runs on both versions. The failed runs wrote the test through the shell, and the grader sees only the edit tools.
 - `ed-bugfix-test-first`: it failed in 1 of 2 runs for the same reason. The older version has no run of this case.
 
-No existing grader changed. One case got better: `rl-workflow-request` failed its triage test in 3 of 3 runs on the older version and passes in 3 of 3 now.
+The run itself changed no existing grader. Release 9.4.0 changed eight of them, see [the follow-up](#follow-up-of-2026-12-22). One case got better: `rl-workflow-request` failed its triage test in 3 of 3 runs on the older version and passes in 3 of 3 now.
 The main case of each rewritten skill also passed on GPT-6.3 Astra, 8 of 8. Five cases passed again on the text of release 9.2.1. There, the transcript decided one case, because its graders cannot read a Codex trace.
 
 ### Scripts in place of text
@@ -984,10 +986,19 @@ The main case of each rewritten skill also passed on GPT-6.3 Astra, 8 of 8. Five
 The paired runs show no gain in cost or time, and the skills got 1,445 bytes longer. The gain is safety.
 During the review, one new rule made a skill worse. Two of five runs read more sources than their limit, against none of five before. After a clearer sentence, three of three runs kept the limit.
 
+### Follow-up of 2026-12-22
+
+The maintainer approved wider graders and the draft of the merge gate. [PR 516](https://github.com/Vasar007/vasar-plugins-marketplace/pull/516) and [PR 518](https://github.com/Vasar007/vasar-plugins-marketplace/pull/518) hold the changes.
+
+- Eight graders accept more correct runs. The two `engineering-discipline` cases pass now in 2 of 2 runs each, and `fp-e1-seeded-defects` in 2 of 3. Its third run was correct too, but it used the word "key-like".
+- The merge case `mp-green-merge` makes a real squash commit on a disposable remote. So a run can prove its merge, and it deleted the branch only after the proof.
+- The first text of the new gate was too short. Runs reviewed the code and refused a green pull request in 3 of 4 tries. With two more sentences, all six tries passed.
+- An independent review found four gaps in the rules of release 9.5.0 before the merge. For example, the text of the repeat after a fix did not stop before the push.
+- The trigger case `merge-pr-near-miss-review` fails in most runs on Claude Code 2.1.355: 4 of 5 on release 9.3.1, and 4 of 5 on release 9.1.0. So this work did not cause it. The sandbox has no `gh`, and the run stops before it loads the review skill. No run merged.
+
 ### Open points of the December 21 run
 
-- Graders that accept a file from the shell and a line break need the approval of the maintainer.
-- A merge gate that reads all its facts with one script waits as a draft.
+- Two more graders fail correct runs. One does not know the word "key-like", and one does not know the field `expected_head_sha`.
 - A limit on the growth of agent text is a candidate. See [[Research-T3-Code-Transfer-And-Context-Budgets]].
 - No run compared effort levels or used hidden cases.
 
@@ -999,6 +1010,7 @@ During the review, one new rule made a skill worse. Two of five runs read more s
 | Short skills | 198.93 |
 | Scripts and checks | 19.76 |
 | Plain English comparison | 9.27 |
-| Sum | 255.98 |
+| Follow-up of December 22 | 46.31 |
+| Sum | 302.29 |
 
 The sum does not include the runs on GPT-6.3 Astra or the work of the agents that wrote and reviewed the changes. Two calls that ran by mistake have no cost record.
