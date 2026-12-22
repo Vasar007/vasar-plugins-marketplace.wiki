@@ -87,6 +87,12 @@ See [PR 477](https://github.com/Vasar007/vasar-plugins-marketplace/pull/477) for
 - Command `merge-worktree-projects`: merges the Claude Code project folders of git worktrees back into the main folder. It is a dry run by default.
 - Agents `code-locator`, `fact-gatherer`, `pr-composer`, and `test-runner`: helpers that the workflows dispatch.
 
+## Short skill texts
+
+Since [release 9.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.2.0), the workflow skills say what a workflow does and leave the way to the model. The stages, gates, options and report forms did not change. See [[Research-Short-Workflow-Skills]] for the numbers.
+
+Since [release 9.3.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.3.0), `git-worktree-management` proves that the merge holds the work before it removes a worktree automatically. If the proof fails or git lists ignored files, the worktree stays.
+
 ## Typical requests
 
 - "Run the feature pipeline on issue 123."

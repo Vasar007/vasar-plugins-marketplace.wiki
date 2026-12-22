@@ -16,6 +16,8 @@ The [measure of December 14, 2026](#measure-of-2026-12-14) compares MCP servers 
 
 The [proof study of December 14](#algorithm-proofs-on-2026-12-14) tests the guarantees that survive a change of caller.
 
+The [run of December 21, 2026](#run-of-2026-12-21) shortens the skills for the newest models and moves fixed rules into scripts.
+
 The November run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -912,3 +914,91 @@ Neither version started a merge. The traces show no call to the proof skill on t
 The 443 runs after the pilot cost about USD 38.16 at list prices, including USD 30.78 for selection.
 The total includes early probes, alternative descriptions, repeated cases and four explicit calls.
 The report keeps the original scores. The judge now has a reference calculation for the byte case. No new model run tested that change.
+
+## Run of 2026-12-21
+
+This run adapted the text that agents read to the newest models, Opus 5.6 and GPT-6.3 Astra. It ran on December 21 and 22, 2026.
+It read three posts by the Claude team, compared 13 repositories with skills and looked at the budgets of T3 Code. The result is seven merged pull requests in releases 9.1.1 to 9.3.1.
+
+### Sources of the December 21 run
+
+| Source | Page | Result |
+| --- | --- | --- |
+| The post "Getting the most out of Opus 5.6" with the model guides | [[Research-Opus-5-6-Guide]] | Short skills, one full test run, visible gates |
+| The post "Rethinking Claude Code best practices" | [[Research-Claude-Code-Best-Practices]] | Four checks in scripts and CI |
+| The post "Automating eval design and hillclimbing with Claude" and Eval Builder | [[Research-Eval-Design-And-Hillclimbing]] | Two candidates, no change |
+| 13 repositories with skills | [[Research-Short-Workflow-Skills]] | The form of the short skills |
+| Own measurement of plain English rules | [[Research-Plain-English-Rules-Comparison]] | A recommendation, no change |
+| T3 Code | [[Research-T3-Code-Transfer-And-Context-Budgets]] | A size report in CI, one candidate |
+
+### Changes of the December 21 run
+
+| Release | Change |
+| --- | --- |
+| [9.1.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.1.1) | Conflicting texts on deletions, pushes and approvals are gone. |
+| [9.1.2](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.1.2) | If a tracked folder holds another git repository, the removal of the worktree stops. Before, it deleted the local commits of that repository. |
+| [9.1.3](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.1.3) | The setup of the `kb` plugin offers one rule for the combined text check. |
+| [9.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.2.0) | Six workflow skills have short versions. The other units have smaller cuts. |
+| [9.2.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.2.1) | The question of a gate holds everything that the answer approves. |
+| [9.3.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.3.0) | Scripts prove a merge before cleanup and test the points of a research page. |
+| [9.3.1](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.3.1) | Small contradictions and old values are gone. |
+
+The [page on short skills](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Short-Workflow-Skills#our-result) has the sizes and the eight paired cases.
+
+### Suites on the short versions
+
+Opus 5.6 ran the cases, and Sonnet 5.5 judged them. The older version ran only the paired cases, so this table shows no gain.
+
+| Suite | Passed |
+| --- | --- |
+| `process-pr-comments` | 15 of 15 |
+| `review-loop` | 12 of 12 |
+| `research-implement-review-report` | 15 of 15 |
+| `feature-pipeline` | 13 of 14 |
+| `implement-task` and `implement-batch` | 7 of 7 |
+| `subagent-orchestration` | 13 of 13 |
+| `engineering-discipline` | 4 of 6 |
+| `optimize-skill`, `git-worktree-management`, `merge-pr`, `work-modes` | 11 of 11 |
+| `create-documentation` | 6 of 6 |
+| .NET suites | 4 of 4 |
+| Trigger cases | 77 of 77 |
+
+Three cases failed, and each failure comes from a grader:
+
+- `fp-e1-seeded-defects`: the run fixed the planted query in a loop. The grader does not accept a line break in the text of the run.
+- `ed-new-test-can-fail`: it fails in 2 of 3 runs on both versions. The failed runs wrote the test through the shell, and the grader sees only the edit tools.
+- `ed-bugfix-test-first`: it failed in 1 of 2 runs for the same reason. The older version has no run of this case.
+
+No existing grader changed. One case got better: `rl-workflow-request` failed its triage test in 3 of 3 runs on the older version and passes in 3 of 3 now.
+The main case of each rewritten skill also passed on GPT-6.3 Astra, 8 of 8. Five cases passed again on the text of release 9.2.1. There, the transcript decided one case, because its graders cannot read a Codex trace.
+
+### Scripts in place of text
+
+[PR 514](https://github.com/Vasar007/vasar-plugins-marketplace/pull/514) moved four checks out of the text:
+
+- Before an automatic cleanup, a script replays the merge and compares the branch and the worktree with the merged head.
+- A script compares a research page with an independent list of points. It reports a missing or repeated verdict.
+- CI shows the size of the skill texts in the summary of the job.
+- A test run with no passed test fails.
+
+The paired runs show no gain in cost or time, and the skills got 1,445 bytes longer. The gain is safety.
+During the review, one new rule made a skill worse. Two of five runs read more sources than their limit, against none of five before. After a clearer sentence, three of three runs kept the limit.
+
+### Open points of the December 21 run
+
+- Graders that accept a file from the shell and a line break need the approval of the maintainer.
+- A merge gate that reads all its facts with one script waits as a draft.
+- A limit on the growth of agent text is a candidate. See [[Research-T3-Code-Transfer-And-Context-Budgets]].
+- No run compared effort levels or used hidden cases.
+
+### Eval spend of the December 21 run
+
+| Part | USD, list prices |
+| --- | ---: |
+| Base run of 86 cases on Opus 5.6, all with a score of 1.00 | 28.02 |
+| Short skills | 198.93 |
+| Scripts and checks | 19.76 |
+| Plain English comparison | 9.27 |
+| Sum | 255.98 |
+
+The sum does not include the runs on GPT-6.3 Astra or the work of the agents that wrote and reviewed the changes. Two calls that ran by mistake have no cost record.

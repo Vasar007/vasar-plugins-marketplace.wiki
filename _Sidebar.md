@@ -16,6 +16,13 @@
 - **Research**
   - [[Research]]
   - [[Research-Run-Report]]
+  - 2026-12-21
+    - [[Research-Opus-5-6-Guide]]
+    - [[Research-Claude-Code-Best-Practices]]
+    - [[Research-Eval-Design-And-Hillclimbing]]
+    - [[Research-Short-Workflow-Skills]]
+    - [[Research-Plain-English-Rules-Comparison]]
+    - [[Research-T3-Code-Transfer-And-Context-Budgets]]
   - 2026-12-14
     - [[Research-MCP-Servers-And-CLI-Tools]]
     - [[Research-Pstack-Algorithm-Proofs]]

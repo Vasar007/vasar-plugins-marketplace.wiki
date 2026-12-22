@@ -19,7 +19,7 @@ python3 -m unittest discover -s tests -v
 
 The whole suite passes only on Linux. On Windows, run it in WSL2 with the scripts in `tools/wsl/`. The testing guide lists the tools that some tests need, such as Node.js, Bash, and the .NET SDK.
 
-CI runs the suite on each pull request and on each push to `main`. A second job runs the tests of the plugin scripts and the maintainer tools on Windows.
+CI runs the suite on each pull request and on each push to `main`. A second job runs the tests of the plugin scripts and the maintainer tools on Windows. A test run with no passed test fails. The summary of the job shows how the pull request changes the size of the skill texts.
 
 Each test must be able to fail for a bug or a bad change. The section "Useful tests" of the testing guide explains this rule.
 
