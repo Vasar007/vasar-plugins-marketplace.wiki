@@ -8,7 +8,17 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| All runs | Findings, changes and open tests from November through December 22, 2026. | [[Research-Run-Report]] |
+| All runs | Findings, changes and open tests from November through December 23, 2026. | [[Research-Run-Report]] |
+
+## 2026-12-23
+
+| Source | Result | Page |
+| --- | --- | --- |
+| The catch-up skill of tstack | Before you resume old work, find out what is still needed. After a squash merge, Git alone gives the wrong answer. | [[Research-Catch-Up-Skill-Video]] |
+| Coding beyond the code | A document or an example can teach a mistake. A rule for that is a candidate. | [[Research-Coding-Beyond-Code-Video]] |
+| Artifacts of the Claude Code team | A page that stays in use needs an owner, a visible date and an end. | [[Research-Team-Artifacts-Article]] |
+| Software factory talk | The attention of the person is the limit. The plan is the cheapest point to change the direction. | [[Research-Software-Factory-Talk]] |
+| Digest of three Google guides | All 20 steps match the guides. The plugins need no change. | [[Research-Agent-Architecture-Digest]] |
 
 ## 2026-12-21
 
@@ -16,7 +26,7 @@ The pages are in groups. Each group has the start date of its research run as it
 | --- | --- | --- |
 | Opus 5.6 guide by Anthropic | The model needs a goal and a test more than a list of steps. The workflow skills got short versions. | [[Research-Opus-5-6-Guide]] |
 | Claude Code best practices | If a mistake cannot be undone, a program has to hold the rule. Four checks moved into scripts and CI. | [[Research-Claude-Code-Best-Practices]] |
-| Eval design and Eval Builder | At a full score, compare cost and not quality. Our own comparison lacked hidden cases. | [[Research-Eval-Design-And-Hillclimbing]] |
+| Eval design and Eval Builder | At a full score, compare cost and not quality. Our own comparison lacked hidden cases. A section for the eval docs is a candidate. | [[Research-Eval-Design-And-Hillclimbing]] |
 | Short skills in 13 repositories | Eight paired cases kept their score with short skills, and one run cost 10 to 31 percent less. | [[Research-Short-Workflow-Skills]] |
 | Plain English rules, own measurement | Two judges found replies clearer without strict rules. The prose was not stiffer with them. | [[Research-Plain-English-Rules-Comparison]] |
 | Budgets in T3 Code | If a pull request adds agent text, a check fails. Our size report only informs. | [[Research-T3-Code-Transfer-And-Context-Budgets]] |

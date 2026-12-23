@@ -996,6 +996,18 @@ The maintainer approved wider graders and the draft of the merge gate. [PR 516](
 - An independent review found four gaps in the rules of release 9.5.0 before the merge. For example, the text of the repeat after a fix did not stop before the push.
 - The trigger case `merge-pr-near-miss-review` fails in most runs on Claude Code 2.1.355: 4 of 5 on release 9.3.1, and 4 of 5 on release 9.1.0. So this work did not cause it. The sandbox has no `gh`, and the run stops before it loads the review skill. No run merged.
 
+### Second read of 2026-12-23
+
+Three readers read the article on best practices, the Opus 5.6 guide and the article on eval design again in full. They also read five new sources, listed on [[Research]]. Each point has a verdict on its page. No skill changed, and no eval ran.
+
+Five candidates wait for a test:
+
+- `docs/evals.md` gets a section on hidden cases, noise and the end of a tuning. See [[Research-Eval-Design-And-Hillclimbing]].
+- The compare script asks for more runs when two of three runs differ.
+- `compose-pr` aims for about 70 percent of its character limit. See [[Research-Opus-5-6-Guide]].
+- The report of `research-sources` names each claim on which two sources disagree.
+- Rule 9 of `engineering-discipline` also names the document or the example that taught a mistake. See [[Research-Coding-Beyond-Code-Video]].
+
 ### Open points of the December 21 run
 
 - Two more graders fail correct runs. One does not know the word "key-like", and one does not know the field `expected_head_sha`.

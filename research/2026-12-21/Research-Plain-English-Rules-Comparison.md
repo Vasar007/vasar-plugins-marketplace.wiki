@@ -38,7 +38,7 @@ The numbers count the pairs that each version won. The first number belongs to t
 
 ## Decision
 
-The recommendation is a scope and not a removal. Keep strict rules for documents that a script tests. For chat and other text, use one sentence. No global rule was changed by this run.
+The recommendation is a scope and not a removal. Keep strict rules for documents that a script tests. For chat and other text, use one sentence. After this comparison, the maintainer replaced the personal rule for all writing with a short request for natural prose. The strict rules stay only for notes that a script tests.
 
 ## Limits
 

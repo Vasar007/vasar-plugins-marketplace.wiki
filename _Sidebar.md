@@ -16,6 +16,12 @@
 - **Research**
   - [[Research]]
   - [[Research-Run-Report]]
+  - 2026-12-23
+    - [[Research-Catch-Up-Skill-Video]]
+    - [[Research-Coding-Beyond-Code-Video]]
+    - [[Research-Team-Artifacts-Article]]
+    - [[Research-Software-Factory-Talk]]
+    - [[Research-Agent-Architecture-Digest]]
   - 2026-12-21
     - [[Research-Opus-5-6-Guide]]
     - [[Research-Claude-Code-Best-Practices]]
