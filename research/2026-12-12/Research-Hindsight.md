@@ -6,7 +6,7 @@
 - [Point table](#point-table) shows what the clients read and write.
 - [Candidates](#candidates) gives a test for a late import of old information.
 - [Not confirmed](#not-confirmed) separates source evidence from measured results.
-- [Corrections of December 24, 2026](#corrections-of-december-24-2026) add one missed rule of the source.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026) add two missed rules of the source.
 
 ## Source
 

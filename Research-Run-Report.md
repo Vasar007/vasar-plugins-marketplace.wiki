@@ -951,7 +951,7 @@ The [page on short skills](https://github.com/Vasar007/vasar-plugins-marketplace
 
 ### Suites on the short versions
 
-Opus 5.6 ran the cases, and Sonnet 5.5 judged them. The older version ran only the paired cases, so this table shows no gain.
+Opus 5.6 ran the cases, and Sonnet 5.5 judged them. The older version ran only eleven of these cases, so this table shows no gain.
 
 | Suite | Passed |
 | --- | --- |
@@ -1073,8 +1073,8 @@ The maintainer asked if the old studies still hold. Fresh readers read each earl
 
 | Wiki pages | Count |
 | --- | ---: |
-| No fault found | 44 |
-| Corrected: a statement, a verdict or a missed point | 20 |
+| No fault found | 43 |
+| Corrected: a statement, a verdict or a missed point | 21 |
 | Outdated: something reads as open and is done or closed | 28 |
 
 No decision on a candidate was wrong in this check. Each corrected or outdated page has a section with the corrections, and the old text stays visible. The most useful corrections:

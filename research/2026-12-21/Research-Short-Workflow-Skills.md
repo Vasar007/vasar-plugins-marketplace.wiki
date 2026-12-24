@@ -50,7 +50,7 @@ Four habits repeat in them. They name the end state as an artifact. They give a 
 
 - [gh-address-comments](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments/SKILL.md) (1,278 bytes) asks which comments to fix. That answer does not say whether a comment is true or whether a push is allowed.
 - [review-and-ship](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/cursor-team-kit/skills/review-and-ship/SKILL.md) (1,398 bytes) goes from the commit to the push with no approval between them.
-- [interrogate](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/harness/pstack/claude-code/skills/interrogate/SKILL.md) (2,314 bytes) keeps only findings that a command can show. That filter drops valid findings on a spec or a document.
+- [interrogate](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/harness/pstack/claude-code/skills/interrogate/SKILL.md) (2,314 bytes, corrected on 2026-12-24, see below) keeps only findings that a command can show. That filter drops valid findings on a spec or a document.
 
 So we kept each approval, the proof of a finding, the limits on models and the forms of the reports.
 
@@ -78,7 +78,7 @@ We found no controlled comparison of short and long skills on Opus 5.6 or GPT-6.
 
 All text that agents can read in the marketplace went from 1,813,380 to 1,349,380 characters, which is 25.6 percent less.
 
-Eight cases ran on both versions with Opus 5.6 and the judge Sonnet 5.5. Each one scored 1.00 on both sides. "Loaded" is the plugin text that the main session and its subagents read in one run.
+Eight cases ran on both versions with Opus 5.6 and the judge Sonnet 5.5. Each one scored 1.00 on both sides. (corrected on 2026-12-24, see below) "Loaded" is the plugin text that the main session and its subagents read in one run.
 
 | Case | Runs before, after | Cost before, USD | Cost after, USD | Loaded before | Loaded after |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -97,5 +97,11 @@ A review by a second model compared the short versions with a list of 133 choice
 
 ## Limits
 
-One to three runs for each side show a direction only. The older version ran only these cases and not the full suites. On the short version, three cases fail with the present graders. The [run report](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Run-Report#suites-on-the-short-versions) names them.
+One to three runs for each side show a direction only. The older version ran only these cases and not the full suites. On the short version, three cases fail with the present graders. (corrected on 2026-12-24, see below) The [run report](https://github.com/Vasar007/vasar-plugins-marketplace/wiki/Research-Run-Report#suites-on-the-short-versions) names them.
 The study read selected skills and test reports of each repository, not every file. It ran no downloaded code.
+
+## Corrections of December 24, 2026
+
+- The number of paired cases: eleven cases ran on both versions, not eight. The eight cases of the cost table scored 1.00 on both sides. Of the other three, `rl-workflow-request` failed before and passed after. `ed-new-test-can-fail` failed in 2 of 3 runs on both sides. `ppc-rule-candidates` failed once after the change, because of its mock. With the repaired mock it passed on both sides. The evidence is in [pull request 509](https://github.com/Vasar007/vasar-plugins-marketplace/pull/509).
+- The size of `interrogate`: the linked file has 2,502 bytes. The number 2,314 belongs to the [other copy of the skill](https://github.com/cursor/plugins/blob/6e5454d3122958dd6a90e7299668a37cf2440ec3/pstack/skills/interrogate/SKILL.md). The statement of the line holds for both files.
+- The three failing cases: this state ended on the same day with release 9.4.0, which changed the graders. After it, both `engineering-discipline` cases passed, and `fp-e1-seeded-defects` passed in 2 of 3 runs. No later run of that case is on record.
