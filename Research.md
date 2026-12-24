@@ -8,7 +8,19 @@ The pages are in groups. Each group has the start date of its research run as it
 
 | Source | Result | Page |
 | --- | --- | --- |
-| All runs | Findings, changes and open tests from November through December 23, 2026. | [[Research-Run-Report]] |
+| All runs | Findings, changes and open tests from November through December 24, 2026. | [[Research-Run-Report]] |
+
+## 2026-12-24
+
+| Source | Result | Page |
+| --- | --- | --- |
+| Three posts on HTML pages and playgrounds | A page that follows an old template now fits a phone. The other points were known. | [[Research-HTML-And-Playground-Posts]] |
+| Post on the tree view of prompts | It very probably means a graph of agent threads. The node that waits for the person says how much work it sets free. | [[Research-Prompt-Tree-Post]] |
+| The Pocock skills in real use | Most of the 21,000 lines are generated. The retrospective proposes a lint rule for most review comments, and our skill already does that. | [[Research-Pocock-Skills-In-Use]] |
+| Two posts on dynamic workflows | A second search for bugs finds more, and the passes after the third give almost nothing. One plain sentence in the request starts it. | [[Research-Dynamic-Workflows-Posts]] |
+| The advisor and Jev | Anthropic turns the advisor off in January 2027. Jev is a paid API and no part of a plugin. | [[Research-Advisor-And-Jev-Posts]] |
+| The test framework e2e | Exact and agent steps in one test. The plugins need no change. | [[Research-Agentic-E2E-Framework]] |
+| The Claude architect course and ten free course sites | Several groups of points are out of date. Five courses fit a developer of plugins. | [[Research-Claude-Architect-Course-And-Free-Courses]] |
 
 ## 2026-12-23
 

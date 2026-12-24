@@ -16,6 +16,14 @@
 - **Research**
   - [[Research]]
   - [[Research-Run-Report]]
+  - 2026-12-24
+    - [[Research-HTML-And-Playground-Posts]]
+    - [[Research-Prompt-Tree-Post]]
+    - [[Research-Pocock-Skills-In-Use]]
+    - [[Research-Dynamic-Workflows-Posts]]
+    - [[Research-Advisor-And-Jev-Posts]]
+    - [[Research-Agentic-E2E-Framework]]
+    - [[Research-Claude-Architect-Course-And-Free-Courses]]
   - 2026-12-23
     - [[Research-Catch-Up-Skill-Video]]
     - [[Research-Coding-Beyond-Code-Video]]

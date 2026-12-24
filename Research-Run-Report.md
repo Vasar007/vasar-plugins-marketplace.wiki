@@ -18,6 +18,8 @@ The [proof study of December 14](#algorithm-proofs-on-2026-12-14) tests the guar
 
 The [run of December 21, 2026](#run-of-2026-12-21) shortens the skills for the newest models and moves fixed rules into scripts.
 
+The [run of December 24, 2026](#run-of-2026-12-24) reads twelve sources and makes pages from old templates fit a phone.
+
 The November run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
 ## TL;DR
@@ -1026,3 +1028,41 @@ Five candidates wait for a test:
 | Sum | 302.29 |
 
 The sum does not include the runs on GPT-6.3 Astra or the work of the agents that wrote and reviewed the changes. Two calls that ran by mistake have no cost record.
+
+## Run of 2026-12-24
+
+Five readers read twelve sources on pages, model choice, workflows, tests and courses. [[Research]] lists the seven pages. A separate review read the change, and a second model provider read the analyses.
+
+### Changes of the December 24 run
+
+| Change | Proof | Where |
+| --- | --- | --- |
+| `create-html-artifact` repairs the layout of an old template, and its starter CSS fits a phone | Three new cases. In the last comparison, 18 of 18 pages fit after the change and 3 of 18 before it | [Pull request 538](https://github.com/Vasar007/vasar-plugins-marketplace/pull/538), release 9.6.3 |
+
+### Closed candidates of the December 24 run
+
+- A new line in `process-pr-comments` that asks for a check of a repeated review point. We did not add it, because the present skill proposed the check in 3 of 3 runs. See [[Research-Pocock-Skills-In-Use]].
+- An option of `bug-hunt` for more search rounds. We did not add it. In 3 of 3 runs, the present skill searched again after one plain sentence in the request. See [[Research-Dynamic-Workflows-Posts]].
+
+### What the December 24 run taught
+
+- Measure the result, not only its text. Three Sonnet pages of the last comparison passed every text check and were still 464 to 510 pixels wide on a screen of 390 pixels.
+- Test a second form of the request. The plain request for a page showed almost no gap on Opus: one of 9 pages was 4 pixels too wide. The request with an old review page as the template failed in each run. The one with an old report failed in 5 of 10 runs on Opus and in each run on Sonnet.
+
+### Open points of the December 24 run
+
+- The page widths come from Chrome on a PC. Nobody opened the pages on a real phone.
+- One route check of `cha-flow-large` failed in 1 of 3 runs after the change and in no run before it. It does not count in the score, and the change does not touch that route.
+
+### Eval spend of the December 24 run
+
+| Part | Runs | USD, list prices |
+| --- | ---: | ---: |
+| Base probes of the phone layout | 9 | 2.08 |
+| Comparisons during the work | 44 | 8.35 |
+| Last comparison, the whole suite on Opus and the three new cases on Sonnet | 84 | 27.65 |
+| Base probe of `process-pr-comments` | 3 | 2.63 |
+| Base probes of `bug-hunt` | 6 | 7.30 |
+| Sum | 146 | 48.00 |
+
+The sum is rounded once, after the addition. It does not include the work of the agents that read, reviewed and searched for bugs.
