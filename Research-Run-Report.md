@@ -1069,9 +1069,9 @@ The sum is rounded once, after the addition. It does not include the work of the
 
 ## Second look of 2026-12-24
 
-The maintainer asked if the old studies still hold. Fresh readers read each earlier source again and made their own list of points before they opened the old study. Then they compared both and tested the old reasons against the files of today. The seven videos of November were not watched again. Two other reviewers tested random samples.
+The maintainer asked if the old studies still hold. Fresh readers read the public sources again and made their own list of points before they opened the old study. Then they compared both and tested the old reasons against the files of today. The seven videos of November were not watched again. Two other reviewers tested random samples.
 
-Large repositories got a sample, so a missed point is still possible there. Five samples showed an error or a missed point: SuperClaude, ECC, compound-engineering, GSD Core and Hindsight. More readers went back to these five and read the main commands, workflows, agents, prompts and notes on reviews, tests and memory. No verdict changed. What stays unread differs from source to source. For example, 189 of 329 skills of ECC are on languages and products outside this marketplace. The how-to pages of GSD Core repeat its commands for users. The changelogs of 34 other clients of Hindsight are unread too. Most of these choices rest on names and titles, so a rule in such a file is possible.
+Large repositories got a sample, so a missed point is still possible there. Five samples showed an error or a missed point: SuperClaude, ECC, compound-engineering, GSD Core and Hindsight. More readers went back to these five and read the main commands, workflows, agents, prompts and notes on reviews, tests and memory. No verdict changed. What stays unread differs from source to source. For example, readers left 189 of 329 skills of ECC out after a look at names and short descriptions. Many are on languages and products outside this marketplace. Others are on Python, Docker, architecture or page design. The how-to pages of GSD Core repeat its commands for users. The changelogs of 34 other clients of Hindsight are unread too. Most of these choices rest on names and titles, so a rule in such a file is possible.
 
 | Wiki pages | Count |
 | --- | ---: |
