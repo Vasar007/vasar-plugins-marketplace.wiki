@@ -170,6 +170,7 @@ The block keeps the frame text word for word, so it uses the names of the source
 
 ## Corrections of December 24, 2026
 
+- EC37: a refresh never edits a skill, but with consent it can add a pointer to the lessons to the instructions file.
 - EC38: a retro reads the current session by default. If the user names past sessions, it reads those too.
 - EC44: the rule holds for a capture. In a refresh, a subagent writes the replacement lesson.
 - EC12: the source also allows a recorded skip of the review, for example for a mechanical diff. The gate opens after a review or after an authorized skip. See [ce-work](https://github.com/EveryInc/compound-engineering-plugin/blob/ae7c28d916447db080e7ad173e8a5778ac4eb39a/skills/ce-work/SKILL.md#L56). The verdict stays.

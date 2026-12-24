@@ -1071,6 +1071,8 @@ The sum is rounded once, after the addition. It does not include the work of the
 
 The maintainer asked if the old studies still hold. Fresh readers read each earlier source again and made their own list of points before they opened the old study. Then they compared both and tested the old reasons against the files of today. The seven videos of November were not watched again. Two other reviewers tested random samples.
 
+Large repositories got a sample, so a missed point is still possible there. Five samples showed an error or a missed point: SuperClaude, ECC, compound-engineering, GSD Core and Hindsight. More readers went back to these five and read their workflow, review and memory files. No verdict changed. Parts on other subjects, program code and most user guides stay unread.
+
 | Wiki pages | Count |
 | --- | ---: |
 | No fault found | 43 |
