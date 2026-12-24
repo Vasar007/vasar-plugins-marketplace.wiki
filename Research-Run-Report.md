@@ -1071,13 +1071,13 @@ The sum is rounded once, after the addition. It does not include the work of the
 
 The maintainer asked if the old studies still hold. Fresh readers read each earlier source again and made their own list of points before they opened the old study. Then they compared both and tested the old reasons against the files of today. The seven videos of November were not watched again. Two other reviewers tested random samples.
 
-Large repositories got a sample, so a missed point is still possible there. Five samples showed an error or a missed point: SuperClaude, ECC, compound-engineering, GSD Core and Hindsight. More readers went back to these five and read their workflow, review and memory files. No verdict changed. Parts on other subjects, program code and most user guides stay unread.
+Large repositories got a sample, so a missed point is still possible there. Five samples showed an error or a missed point: SuperClaude, ECC, compound-engineering, GSD Core and Hindsight. More readers went back to these five and read the main commands, workflows, agents, prompts and notes on reviews, tests and memory. No verdict changed. In ECC, 189 of 329 skills stay unread, because they are on languages and products outside this marketplace. In all five, program code, translations, release records and most user guides stay unread. Most of these choices rest on names and titles, so a rule in such a file is possible.
 
 | Wiki pages | Count |
 | --- | ---: |
 | No fault found | 43 |
 | Corrected: a statement, a verdict or a missed point | 21 |
-| Outdated: something reads as open and is done or closed | 28 |
+| Outdated: something reads as open and is done or closed (26), or a new fact changes a reason (2) | 28 |
 
 No decision on a candidate was wrong in this check. Each corrected or outdated page has a section with the corrections, and the old text stays visible. The most useful corrections:
 
