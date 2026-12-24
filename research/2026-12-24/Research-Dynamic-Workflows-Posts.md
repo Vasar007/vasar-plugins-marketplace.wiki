@@ -11,7 +11,7 @@ The first article is the primary source. It names three failures of a long run i
 
 ## What was useful
 
-One pattern is worth a habit: search until a round finds nothing new. The skill `bug-hunt` searches each area one time by default. We tested a second equal round on the rating code of a C# project. The first hunter found 19 bugs. The second one got that list and reported 4 more, 3 of them of medium severity. We proved one of the 4 in the code.
+One pattern gave a useful habit in a smaller form: search a second time. The article advises more rounds until nothing new comes up. The skill `bug-hunt` searches each area one time by default. We tested a second equal round on the rating code of a C# project. The first hunter found 19 bugs. The second one got that list and reported 4 more, 3 of them of medium severity. We proved one of the 4 in the code.
 
 Two blind tests then compared two leads on other libraries of that project. A judge read the code for each finding.
 
@@ -22,7 +22,7 @@ Two blind tests then compared two leads on other libraries of that project. A ju
 | Login, HTTP clients and job start | One pass | 1 | 7 |
 | Login, HTTP clients and job start | Two passes | 2 | 11 |
 
-The six passes gave 23, 3, 2, 1, 1 and 0 new real bugs. After the third pass, each hunter gave one bug or none. So two passes are a fair choice for an area with money, secrets or outside services. A part of the gain is chance, because the first passes of the two leads differ too. Two pairs of runs show a direction and no rate.
+The six passes gave 23, 3, 2, 1, 1 and 0 new real bugs. After the third pass, each hunter gave one bug or none. So two passes are a fair choice for an area with money, secrets or outside services. The first passes of the two leads differ too, and we do not know why. The second pass alone added 3 and 2 bugs. Two pairs of runs show a direction and no rate.
 
 The skill needs no change for this. We first added this sentence to a request: "Search the area again until a pass finds nothing new". The present skill passed 3 of 3 runs. Each run sent a second hunter and stopped after a pass with no new bug. An option for the count of rounds does not exist. The skill then stops and asks, also in 3 of 3 runs.
 
