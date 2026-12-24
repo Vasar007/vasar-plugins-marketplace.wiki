@@ -36,7 +36,12 @@ A full installation adds many ways to start similar reviews. No measured gain ju
 ## Candidate and state
 
 [The current skill](https://github.com/Vasar007/vasar-plugins-marketplace/blob/7d901666ac70ecc26060c3124479aa1d9cded266/essentials/dev-essentials/skills/create-html-artifact/SKILL.md#L66-L76) leaves the visual test to the reader.
-Test a short review of a safe local page with sample data before delivery.
+Test a short review of a safe local page with sample data before delivery (state on 2026-12-24: tested, no change).
 If the agent cannot use a browser, it must name the parts that it did not test.
 Compare the same page and tools with and without the step.
 If the result stays the same, drop the step.
+
+## Corrections of December 24, 2026
+
+- The form test: the page shows it as open. It ran on December 12 and 13, 2026. All four forms of the matched runs kept the note, its size and the count of answers, so the skill got no step for forms.
+- For illustrated guides, [pull request #485](https://github.com/Vasar007/vasar-plugins-marketplace/pull/485) gave [release 8.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.2.0) tests of the saved page. See [[Research-Run-Report]], section Illustrated guides in the HTML skill.

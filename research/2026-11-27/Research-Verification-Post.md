@@ -49,7 +49,7 @@ The guard case gives the same diff with a run result. It makes sure that the rul
 
 Pull request #380 merged on 2026-11-27 with a green CI run, and the run of the merge commit on `main` passed. The change shipped in release [v7.2.2](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.2.2) as dev-essentials 6.1.1.
 
-The change of [#396](https://github.com/Vasar007/vasar-plugins-marketplace/pull/396) adds the section "Proof of a change" to `subagent-orchestration`, right before "Trust but verify". It holds for the final report of each change of behavior, also with no subagent. If no smoke run, integration test, or end-to-end test covers the change, the report says so. It names the missing proof as a gap to add. A run does not stop for it.
+The change of [#396](https://github.com/Vasar007/vasar-plugins-marketplace/pull/396) adds the section "Proof of a change" to `subagent-orchestration`, right before "Trust but verify". It holds for the final report of each change of behavior, also with no subagent. If no smoke run, integration test, or end-to-end test covers the change, the report says so. It names the missing proof as a gap to add. A run does not stop for it. (state on 2026-12-24: changed one day later, see below)
 
 The proof is two new cases, with 3 runs on each side and two agent models:
 
@@ -62,7 +62,7 @@ The second case showed no gap at the base, so the rule has no text for a test th
 
 Pull request #396 merged on 2026-11-27. It shipped in release [v7.9.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.9.0) as dev-essentials 6.8.0.
 
-What is still open for the maintainer: does the rule also ask for one cheap run of the real program by hand? Does the agent that writes the text of the pull request get the missing proof as input?
+What is still open for the maintainer: does the rule also ask for one cheap run of the real program by hand? Does the agent that writes the text of the pull request get the missing proof as input? (state on 2026-12-24: both answered, see below)
 
 ## Not confirmed
 
@@ -70,3 +70,8 @@ What is still open for the maintainer: does the rule also ask for one cheap run 
 - The analysis has no proof that any repository of the maintainer uses a property-test library.
 - The analysis has no record of how often `/write-tests` runs on a whole project, or in its refactor mode.
 - The post names a feature map but gives no file format for it.
+
+## Corrections of December 24, 2026
+
+- The two open questions: the maintainer answered both on November 28, 2026. The agent runs the real program itself once before the final report, with a stand-in for a missing device. It never asks the user for a manual run. For a part that it did not run, the report says that a manual run is necessary.
+- This rule is in issue [#401](https://github.com/Vasar007/vasar-plugins-marketplace/issues/401) and pull request [#406](https://github.com/Vasar007/vasar-plugins-marketplace/pull/406), release [v7.14.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.14.0). It changed the section "Proof of a change". The agent that writes the text of the pull request must get the missing proof. A probe found no gap in 6 runs, so this needed no change.

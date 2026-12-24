@@ -6,6 +6,7 @@ The Korean pack lists three choices for each of two alerts. Four paths serve mor
 
 - [Source and license](#what-the-source-is) and [point table](#point-table) explain the limits of the listing.
 - [Candidates](#candidates) and [evidence gaps](#what-did-not-work) separate voice selection from distribution.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026) close the listening test.
 
 ## What the source is
 
@@ -32,7 +33,7 @@ All 27 paths occur in the repository tree.
 | --- | --- | --- |
 | One file list per action. | in the design | The desktop design calls for an event manifest. |
 | Choose a clip from several categories. | no change | One completion also acknowledges a prompt. Three request paths also appear in the repeated prompt group. |
-| Adopt the pack as a default. | no change | The Korean labels identify a possible voice. A language choice and a listening test remain open. |
+| Adopt the pack as a default. | no change | The Korean labels identify a possible voice. A language choice and a listening test remain open. (state on 2026-12-24: closed with no test) |
 | Share the recordings under the manifest license. | no change | Rights to the recordings remain open. |
 
 | Event key | References | Manifest line |
@@ -57,3 +58,7 @@ A longer file list alone gives no proof of better recognition.
 No audio ran or transferred. Nobody tested the declared hashes against the recordings.
 The review excludes other packs, playback software and any claim about audio quality.
 The source describes a game voice. That description alone cannot authenticate a clip.
+
+## Corrections of December 24, 2026
+
+- The language choice and the listening test: the page says that they remain open. The maintainer closed the work on sounds on December 21, 2026. No listening test ran, and none is planned.

@@ -10,6 +10,7 @@ The source is the repository [`muratcankoylan/Agent-Skills-for-Context-Engineeri
 - [Rules that a tool can hold](#rules-that-a-tool-can-hold): the marketplace already holds the main ones in tests.
 - [State of each candidate](#state-of-each-candidate): no candidate, so no change shipped.
 - [Not confirmed](#not-confirmed): most numbers of the skills.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the reason of CE12.
 
 ## What the source is
 
@@ -49,7 +50,7 @@ Each point is already in a unit, needs a part that a plugin does not own, or has
 | CE9 | A summary with fixed sections loses less. | already there | The `PreCompact` hook adds two measured items. |
 | CE10 | Test a compaction with probe questions. | already there | The case `ch-check-results` asks for each planted fact. |
 | CE11 | Merge new facts into a saved summary. | already there | `save-context` merges into the existing file. |
-| CE12 | Early turns hold constraints. | already there | The default summary keeps the requests of the user. |
+| CE12 | Early turns hold constraints. | already there | The default summary keeps the requests of the user. (corrected on 2026-12-24, see below) |
 | CE13 | A summary can invent a number or a path. | already there | The hook marks each fact with no proof. |
 | CE14 | Mask old tool output. | no change | Claude Code owns the transcript. |
 | CE15 | Keep the prompt prefix stable for the cache. | no change | The hooks add text at the start or at a compaction, not in each turn. |
@@ -103,3 +104,7 @@ No candidate, so no change shipped and no eval ran.
 - That the Anthropic method of the Factory measure is the `/compact` prompt of Claude Code.
 - That the default compaction summary of Claude Code has a section for files. This comes from a memory of the prompt, not from a doc.
 - Each verdict "no record of the failure". The analysis searched the project notes and found no such record.
+
+## Corrections of December 24, 2026
+
+- CE12: the page relied on the default summary of a compaction. The [Claude Code docs](https://code.claude.com/docs/en/how-claude-code-works) say that detailed instructions from early in the conversation can get lost. The verdict stays already there, because progress files and the instructions files hold such rules.

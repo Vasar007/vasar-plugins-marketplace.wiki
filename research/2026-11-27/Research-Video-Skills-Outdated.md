@@ -8,7 +8,7 @@ The video retells the [best practices for skills](https://platform.claude.com/do
 
 ## What was useful
 
-No point became a candidate. The earlier review shipped these rules. Pull request [#77](https://github.com/Vasar007/vasar-plugins-marketplace/pull/77) added contents lists, direct links to each reference file, and a line for each dependency. The rules for new units in `CLAUDE.md` hold the rest: scripts for fixed steps, a run with and without the unit, and a new eval run for each new model.
+No point became a candidate. The earlier review shipped these rules. Pull request [#77](https://github.com/Vasar007/vasar-plugins-marketplace/pull/77) added contents lists, direct links to each reference file, and a line for each dependency. The rules for new units in `CLAUDE.md` hold the rest: scripts for fixed steps, a run with and without the unit, and a new eval run for each new model. (corrected on December 24, 2026, see below)
 
 ## What was not useful
 
@@ -22,7 +22,7 @@ No point became a candidate. The earlier review shipped these rules. Pull reques
 | SK6 | Test the skill on each model that runs it. | A new eval model or a new main model starts a run of the main cases. See [Evals and testing](Evals-and-Testing). |
 | SK7 | Cut instructions until the skill beats the run without it. | A unit that does not beat the run without it adds no value, by the rules for new units. |
 | SK8 | Write the target model into the front matter. | The skills name no model on purpose, and the official pages have no such rule. |
-| SK9 | `SKILL.md` stays under 500 lines, and each reference links one level deep. | The largest `SKILL.md` has 411 lines, and a scan found no support file that its entry file does not name. |
+| SK9 | `SKILL.md` stays under 500 lines, and each reference links one level deep. | The largest `SKILL.md` has 411 lines, and a scan found no support file that its entry file does not name. (corrected on December 24, 2026, see below) |
 | SK10 | Split the reference files by domain. | The large skills already have one reference file for each area. |
 | SK11 | Scripts run and do not load into the context. | The skills already use scripts in this way. |
 | SK12 | A long process gets a step list with a "return to step N" line. | The build and migration loops name the step to go back to. |
@@ -32,7 +32,7 @@ No point became a candidate. The earlier review shipped these rules. Pull reques
 
 ## What was done
 
-Nothing, because no point became a candidate. Five long reference files still have no contents list. Their skills name the section to read, so a later edit of each file can add its list.
+Nothing, because no point became a candidate. Five long reference files still have no contents list. (corrected on December 24, 2026, see below) Their skills name the section to read, so a later edit of each file can add its list.
 
 ## Not confirmed
 
@@ -40,3 +40,9 @@ Nothing, because no point became a candidate. Five long reference files still ha
 - The video says that the guide got "six more rules". The analysis found no change log on the page that shows it.
 - No trace shows that Claude reads one of the five long files only in part.
 - The analysis did not view the frames of the video, because the captions settle each point.
+
+## Corrections of December 24, 2026
+
+- Rules for new units: the page named `CLAUDE.md`. They are in `AGENTS.md` now.
+- SK9: the largest `SKILL.md` has 400 lines now (`handle-sensitive-data`), not 411.
+- Contents lists: the page counted five long reference files with no list. A scan of release 9.6.2 finds seven files over 100 lines with none, four in `dev-essentials` and three in `openbsd-style-docs`. The maintainer closed this rule in [issue 269](https://github.com/Vasar007/vasar-plugins-marketplace/issues/269), and it stays closed.

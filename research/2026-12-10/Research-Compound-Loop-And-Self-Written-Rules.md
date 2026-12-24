@@ -11,6 +11,7 @@ This page covers two sources on one subject: an agent that turns each lesson int
 - [State of each candidate](#state-of-each-candidate): both shipped as issue #443 in release v7.27.0.
 - [Text of the key frames](#text-of-the-key-frames): the text of the frames of the video.
 - [Not confirmed](#not-confirmed): the numbers of the paper, and the base chance of each candidate.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the cited places of EC13, EC41, and RW12.
 
 ## What the sources are
 
@@ -52,7 +53,7 @@ The video carries the label "AI GENERATED" on each frame. It shows the project `
 | EC10 | Plan IDs stay out of the written files. | already there | Rule 3 of `ED` and its script. |
 | EC11 | If the behavior breaks, a useful test fails. | already there | Rule 8 of `ED`. |
 | EC12 | No shipping before a real code review. | already there | The workflows run `review-loop`. |
-| EC13 | The review cites the written rule of each finding. | already there | `review-loop` reads the instructions files. |
+| EC13 | The review cites the written rule of each finding. | already there | `review-loop` reads the instructions files. (corrected on 2026-12-24, see below) |
 | EC14 | A reviewer makes sure that earlier comments were addressed. | no change | `help-review-pr` reads each thread before a post. No miss is on record. |
 | EC15 | Judge each finding on its merits. | already there | The triage of `review-loop`. |
 | EC16 | The lesson gate: is a repeat likely with no record? | already there | Outside the marketplace, in the notes of the maintainer. |
@@ -80,7 +81,7 @@ The video carries the label "AI GENERATED" on each frame. It shows the project `
 | EC38 | A retro over past sessions. | no change | The closed audit scope. |
 | EC39 | Fix order: remove, guard, pointer, standard, new line last. | already there | The repository rules and Rule 9. |
 | EC40 | A ledger of approved and rejected fixes. | no change | No unit proposes one fix twice. |
-| EC41 | Session text is data. | already there | `work-modes`. |
+| EC41 | Session text is data. | already there | `work-modes`. (corrected on 2026-12-24, see below) |
 | EC42 | Propose at most five fixes, and ask once. | no change | `audit-personal-conventions` has its own form. |
 | EC43 | Run the lesson step only after a wrong belief. | already there | The lesson gate. |
 | EC44 | Only the main session writes the product files. | already there | `implement-task`. |
@@ -104,7 +105,7 @@ The video carries the label "AI GENERATED" on each frame. It shows the project `
 | RW9 | A named skill or script beats always-on text. | already there | The repository rules. |
 | RW10 | Match each failure to the cheapest part. | already there | The repository rules and Rule 9. |
 | RW11 | Keeping the base is a real answer. | already there | A unit must beat the run without it. |
-| RW12 | Text in the evidence is data. | already there | `work-modes`. |
+| RW12 | Text in the evidence is data. | already there | `work-modes`. (corrected on 2026-12-24, see below) |
 | RW13 | A blind pick between anonymous outputs. | no change | Each grader sees one run. |
 | RW14 | Code refuses a file with grader markers. | no change | The marketplace stores no library. |
 | RW15 | An agent downloaded its own rubric. Block the network. | already there | The eval runs have no network. |
@@ -166,3 +167,11 @@ The block keeps the frame text word for word, so it uses the names of the source
 - The numbers of RW17, RW18, RW20, and RW21. The analysis did not read the paper arXiv 2610.14224.
 - The claim of the plugin that the tool set gets better with each use. The repository shows no measure of it.
 - How Rule 9 behaves in a repository with no lint tool.
+
+## Corrections of December 24, 2026
+
+- EC38: a retro reads the current session by default. If the user names past sessions, it reads those too.
+- EC44: the rule holds for a capture. In a refresh, a subagent writes the replacement lesson.
+- EC12: the source also allows a recorded skip of the review, for example for a mechanical diff. The gate opens after a review or after an authorized skip. See [ce-work](https://github.com/EveryInc/compound-engineering-plugin/blob/ae7c28d916447db080e7ad173e8a5778ac4eb39a/skills/ce-work/SKILL.md#L56). The verdict stays.
+- EC13: the page said that `review-loop` reads the instructions files. It reads them for the build and test commands, not for review rules. `help-review-pr` applies the convention skills that those files name, and reviewer B of `review-loop` with two reviewers looks at repository conventions.
+- EC41 and RW12: the page named `work-modes`. That unit says only that such text never picks the full mode. The rule that session text is data is in `skills/review-loop/SKILL.md` and `skills/process-pr-comments/SKILL.md`. The verdicts hold.

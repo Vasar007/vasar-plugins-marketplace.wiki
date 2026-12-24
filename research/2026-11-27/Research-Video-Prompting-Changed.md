@@ -21,20 +21,20 @@ No point became a change. Each point that a skill can act on is already in the m
 | Id | Point | Reason |
 | --- | --- | --- |
 | SP1 | Give the full task up front, and remove step lists. | The workflow for new units removes each instruction that a run without the unit already follows. |
-| SP2 | Use a low effort for a small task. | The model rules of `subagent-orchestration` already allow `low` for mechanical work, and the ladder starts at `medium`. |
+| SP2 | Use a low effort for a small task. | The model rules of `subagent-orchestration` already allow `low` for mechanical work, and the ladder starts at `medium`. (corrected on December 24, 2026, see below) |
 | SP3 | Give the reason behind the request. | The brief rules already paste the context of the session word for word. No run shows a subagent that failed for a missing reason. |
 | SP4 | Say what done looks like, and limit the scope. | The brief rules already ask for the deliverable and for scope guards. |
-| SP5 | Let Claude interview the user for a large build. | If a material fact is missing, `implement-task` already asks with the question tool. |
+| SP5 | Let Claude interview the user for a large build. | If a material fact is missing, `implement-task` already asks with the question tool. (corrected on December 24, 2026, see below) |
 | SP6 | Replace CRITICAL and MUST with plain words. | Already done in the October 2026 round. |
 | SP7 | Remove "never use bullets" lines. | No unit has such a rule. |
 | SP8 | Rewrite each skill that is older than the new model. | `optimize-skill` is the rewrite tool, and the repository rule runs the main eval suites again on a new model. |
 | SP9 | Remove "think carefully". | No unit has such a line. |
 | SP10 | Remove "walk me through your reasoning". | A unit test keeps such phrases out. |
 | SP11 | Remove "double-check every number". | No unit has such a line. |
-| SP12 | A question gets an assessment, not a change. | The units start on a request to act. The rule belongs in a personal instructions file, and no unit edits such a file. |
+| SP12 | A question gets an assessment, not a change. | The units start on a request to act. The rule belongs in a personal instructions file, and no unit edits such a file. (corrected on December 24, 2026, see below) |
 | SP13 | Scheduled tasks act alone on reversible steps. | No unit runs as a scheduled task. |
-| SP14 | Put the writing voice in one place. | Each unit writes its text by the `simple-english` skill. |
-| SP15 | The OpenAI guide for its new model agrees. | Out of scope for a Claude Code marketplace. |
+| SP14 | Put the writing voice in one place. | Each unit writes its text by the `simple-english` skill. (corrected on December 24, 2026, see below) |
+| SP15 | The OpenAI guide for its new model agrees. | Out of scope for a Claude Code marketplace. (corrected on December 24, 2026, see below) |
 | SP16 | Humanizer skills become redundant. | The style skills of the marketplace give rules for form, not a list of banned words. |
 | SP17 | The colleague test: a reader with no context understands the prompt. | The brief rules already ask for a self-contained brief. |
 | SP18 | Anthropic cut most of the Claude Code system prompt. | A fact with no action for a unit. |
@@ -50,3 +50,11 @@ No candidate, so no change was made.
 - The analysis did not read the OpenAI guide (SP15).
 - The analysis found only the figure of the cut of the Claude Code system prompt, not how the cut was made (SP18).
 - The frames of the video were not viewed. No verdict depends on the screen.
+
+## Corrections of December 24, 2026
+
+- SP2: the page said that the model rules allow `low` for mechanical work. These rules give mechanical work to Haiku, and the ladder starts at `medium`. A skill or the user can name `low`.
+- SP5: release 7.29.0 added `decision-interview`, which interviews the user on the open decisions of a plan. If the task is unclear, `implement-task` asks.
+- SP12: the page said that no unit edits a personal instructions file. `promote-conventions` edits the global `CLAUDE.md` with `--update-global-claude-md`, also before this analysis. The units start on a request to act, and the marketplace does not write the rules of a user.
+- SP14: the page said that each unit writes its text by the `simple-english` skill. The style rules are in that outside skill, and only `bug-hunt` and `optimize-skill` load it. Each of the two has a fallback.
+- SP15: the page said that the guide is out of scope. The marketplace supports Codex since release 7.31.0, so the guide is in scope now. Nobody read it for this page.

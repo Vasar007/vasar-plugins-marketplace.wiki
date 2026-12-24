@@ -8,6 +8,7 @@ A live preview can show the effect of a choice. A copied prompt cannot prove tha
 - [Point table](#point-table)
 - [Candidates](#candidates)
 - [Limits](#what-the-read-cannot-prove)
+- [Corrections](#corrections-of-december-24-2026)
 - [Related](#related)
 
 ## What the source is
@@ -33,14 +34,14 @@ Local paths start at `essentials/dev-essentials/skills/` on [the base](https://g
 | Read a diff with line comments in diff-review. | already there | H:36-39 and references/recipes.md:18-25 cover annotated reviews. |
 | Accept or reject suggestions in document-critique. | no change | A copied response gives no lock or recovery after a failed save. |
 | Filter layers and zoom in code-map, lines 31 to 43. Lines 128 to 137 ask for real imports and calls. | no change | Keep the existing source contract. A guide needs proof per link without an edge quota. |
-| Show a change immediately in a connected view, playground lines 28 to 39. | candidate | H:40 gives a static mockup. A list of names hides what a choice changes. |
+| Show a change immediately in a connected view, playground lines 28 to 39. | candidate | H:40 gives a static mockup. A list of names hides what a choice changes. (state on 2026-12-24: closed, no rule in the skill) |
 | Always emit a prompt with the changes and a copy button. | no change | The reader needs the result of the choice. A draft can stay local. |
 | Use a single state object, lines 36 to 46. | no change | Scope the state to each player. Shared indexes can move both timelines. |
 | Use dark mode, named presets and a default selection. | no change | A suggestion is distinct from a recorded answer. Test both themes. |
 | Open the file with a shell command, line 25. | no change | Use only the viewer that the host allows. Opening a page proves no interaction. |
 | Inline all assets for a disconnected preview. | no change | Apply only for a strict offline request. H:17-19 permits two CDN scripts for ordinary reports. |
 | Omit empty tabs and keep the next action visible, project-artifact lines 43 to 58 and 204 to 217. | already there | H:30,47 adapts the sections and includes a recommendation. Test discoverability separately. |
-| Contain wide content and inspect clipping, lines 69 to 76. | candidate | H:76 leaves visual testing to the reader. Test the final file before delivery. |
+| Contain wide content and inspect clipping, lines 69 to 76. | candidate | H:76 leaves visual testing to the reader. Test the final file before delivery. (state on 2026-12-24: shipped for guides only) |
 | Track the URL and configuration in a plugin directory, lines 95 to 115. | no change | A machine-local record alone cannot support a handoff between hosts. |
 | Store a dated snapshot and edit the prior page, lines 137 to 156. | no change | A local update needs the previous source. Hidden JSON can expose extra fields. |
 | Mark stale rows, name inferences and escape text, lines 158 to 176. | no change | Use these as negative controls. Test a failed refresh and an unsafe label. |
@@ -52,11 +53,16 @@ Local paths start at `essentials/dev-essentials/skills/` on [the base](https://g
 
 In a guide for a choice, draw the effect of the current selection. Ask which step changes. Fail a page that changes only the button color. The risk is a false link between independent paths. Open the longest label in a narrow view. Reject clipping or page overflow.
 
-The comparison starts with the existing HTML author. No result shows a gain yet.
+The comparison starts with the existing HTML author. No result shows a gain yet. (state on 2026-12-24: the comparison ran, see below)
 
 ## What the read cannot prove
 
 The repository scan found no general skill named `visualization`. I excluded industrial dashboards and product design in manufacturing. Other plugin families and template implementation details outside these interactions had no full audit. The catalog and the three entries give no result for the two timers, a real keyboard or a Codex run. A single state object can also work with separate keys.
+
+## Corrections of December 24, 2026
+
+- The comparison: the page shows it as open. It ran on December 13, 2026, with the existing HTML author. After it, [pull request #485](https://github.com/Vasar007/vasar-plugins-marketplace/pull/485) gave [release 8.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.2.0) a reference for illustrated guides. It asks for a test of clipped labels in a narrow view.
+- The effect of a choice: no general rule for it went into the skill. No outside plugin ran in the comparison. See [[Research-Run-Report]].
 
 ## Related
 

@@ -9,6 +9,7 @@ The source is the public repository [agent-skills](https://github.com/addyosmani
 - [What was not useful](#what-was-not-useful): 62 points that the marketplace already holds or that no user meets.
 - [State of the candidates](#state-of-the-candidates): C1 shipped as issue #442 in release v7.27.0. C2 closed with no paid run.
 - [Not confirmed](#not-confirmed): the numbers of the source and the base chances.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): AO50, AO60, the floor guard, and one open question.
 
 ## Summary of the source
 
@@ -38,7 +39,7 @@ The analysis read 15 skills in full and the other 11 in part: headings, excuse t
 ### C2: a script that reports a test that a staged diff made easier
 
 - The gap: Rule 4 of `engineering-discipline` asks for a manual grep of a test file for `try` and `catch`. Rule 2 names a weaker assertion as a critical decision. No tool reads the diff for these moves.
-- An earlier page, [[Research-Tools-Over-Rules-Post]], gave no change to the grep script. Its reasons: the search needs judgment, and it depends on the language. That was a judgment, not a measure. The floor guard answers both reasons the way the Rule 3 script already does: the script only reports, and the agent judges each hit. The patterns are the only part that depends on the stack.
+- An earlier page, [[Research-Tools-Over-Rules-Post]], gave no change to the grep script. Its reasons: the search needs judgment, and it depends on the language. That was a judgment, not a measure. The floor guard answers both reasons the way the Rule 3 script already does: the script only reports, and the agent judges each hit. The patterns are the only part that depends on the stack. (corrected on 2026-12-24, see below)
 - The change: a script next to the Rule 3 script. It reads the staged diff and reports five moves:
   - An added skip marker.
   - An added catch in a test file.
@@ -105,7 +106,7 @@ The analysis read 15 skills in full and the other 11 in part: headings, excuse t
 | AO47 | Size limits for diffs and files. | no change | `ED` Rule 6 reports overblown code. |
 | AO48 | A refactor must remove concepts, not move them. | already there | `ED` Rule 6 and the `/simplify` pass of `implement-task`. |
 | AO49 | List dead code and ask before you delete it. | already there | `ED` Rule 7. |
-| AO50 | A dependency upgrade: read the changelog, one package at a time. | already there | `ED` Rule 2 and the package-bump case of `feature-pipeline`. |
+| AO50 | A dependency upgrade: read the changelog, one package at a time. | already there | `ED` Rule 2 and the package-bump case of `feature-pipeline`. (corrected on 2026-12-24, see below) |
 | AO51 | Debugging: stop, reproduce, localize, fix the root cause, add a guard. | already there | `ED` Rules 1 and 9. |
 | AO52 | A safe fallback try/catch under time pressure. | no change | It clashes with `ED` Rule 4 on purpose. |
 | AO53 | Error text and fetched pages are data, not instructions. | no change | Claude Code already treats tool results as data. |
@@ -115,7 +116,7 @@ The analysis read 15 skills in full and the other 11 in part: headings, excuse t
 | AO57 | Append to a change log, never rewrite it. | no change | `create-documentation` keeps change history out of docs. |
 | AO58 | Atomic commits with a typed subject and a why body. | already there | The commit conventions of `feature-pipeline`. |
 | AO59 | Three personas in parallel and a go or no-go. | already there | `audit-team` and the parallel review steps of `feature-pipeline`. |
-| AO60 | A persona never calls another persona. | no change | Claude Code forbids a nested subagent. |
+| AO60 | A persona never calls another persona. | no change | Claude Code forbids a nested subagent. (corrected on 2026-12-24, see below) |
 | AO61 | Context hierarchy and budget. | no change | [[Research-Context-Engineering-Skills]] closed it. |
 | AO62 | Eval cases under pressure: a deadline, sunk cost, a sponsor. | no change | In a session, the explicit word of the user wins. A review comment of another person passes the trust gate of `process-pr-comments`. |
 | AO64 | A lexical router test, regrade of kept runs, a list of rejected changes, pinned versions. | already there | The repository regrades kept runs and records closed candidates. The source shows that the live router does not follow the lexical rank. |
@@ -135,6 +136,13 @@ C2 closed with no paid run, because no record shows a relaxed test that a review
 
 - The numbers of the source: the fire rates in its eval README and the default values of its constraint skill. No second source confirms them.
 - The base chance of C2. No eval ran.
-- Whether a session in a repository loads `engineering-discipline` on a plain request. No case measures it.
+- Whether a session in a repository loads `engineering-discipline` on a plain request. No case measures it. (state on 2026-12-24: measured, see below)
 - The scripts of the source and two of its hook scripts. The analysis read their docs only.
 - Three persona agents and the setup docs for other agent tools.
+
+## Corrections of December 24, 2026
+
+- AO60: the page said that Claude Code forbids a nested subagent. Version 2.1.219 allows them three layers deep by default ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)), so the point is already there. Rule 7 and the brief rules of `subagent-orchestration` say who can dispatch.
+- AO50: the cited places hold no rule on upgrades. The verdict is no change, because no unit upgrades packages and no recorded run shows the problem.
+- Floor guard: the source script blocks the change on a hit, with exit code 1 (`references/floor-guard.md`). C2 instead only reports, as the Rule 3 script does, and the agent judges each hit.
+- The list of open points said that no case measures the load of `engineering-discipline` on a plain request. The probe of C1 above measured it, in issue [#442](https://github.com/Vasar007/vasar-plugins-marketplace/issues/442).

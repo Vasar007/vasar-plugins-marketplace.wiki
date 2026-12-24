@@ -9,6 +9,7 @@ This page covers one source with two parts. The first part is an article by Bula
 - [Candidates](#candidates): three candidates changed `engineering-discipline`. Two shipped as three rules. The third closed after a base probe.
 - [What shipped](#what-shipped): pull request #420 and its numbers.
 - [Not confirmed](#not-confirmed): the languages of the companion tool `dryer`, and the source of the rules of the author.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): two answers.
 
 ## What the sources are
 
@@ -97,6 +98,11 @@ Spend: 26.11 USD for 93 scored runs. One more run stopped at its scaffold with a
 
 ## Not confirmed
 
-- The languages of `unclebob/dryer`. The analysis read only the repository metadata, which names Python.
-- The source and the license of the rules of @poteto. The analysis found no repository with that name.
+- The languages of `unclebob/dryer`. The analysis read only the repository metadata, which names Python. (state on 2026-12-24: answered, see below)
+- The source and the license of the rules of @poteto. The analysis found no repository with that name. (state on 2026-12-24: answered, see below)
 - That the author of the article read the skill text. The article lists UML Viewer as a tool of the skill, but `SKILL.md` does not name it.
+
+## Corrections of December 24, 2026
+
+- `dryer`: the page leaves its languages open. Its [README](https://github.com/unclebob/dryer) names Clojure, Java, Go, TypeScript, Rust, Python and Swift, so it reads no C#.
+- The rules of @poteto: the page leaves their source open. They are the folder `pstack` of [cursor/plugins](https://github.com/cursor/plugins), by Lauren Tan, with the MIT license.

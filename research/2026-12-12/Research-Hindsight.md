@@ -6,6 +6,7 @@
 - [Point table](#point-table) shows what the clients read and write.
 - [Candidates](#candidates) gives a test for a late import of old information.
 - [Not confirmed](#not-confirmed) separates source evidence from measured results.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026) add one missed rule of the source.
 
 ## Source
 
@@ -39,3 +40,9 @@ Compare the same search with and without a short excerpt that explicitly names t
 ## Not confirmed
 
 The [test of the time marker](https://github.com/hindsightai/hindsight/blob/fe2a6ddba4b05af7a0acced50cc207bcc97ec001/hindsight-api-slim/tests/test_consolidation_recency_prompt_5938.py#L21-L47) covers the evidence given to a model. It does not show that a correction always wins. The [cloud route](https://github.com/hindsightai/hindsight/blob/fe2a6ddba4b05af7a0acced50cc207bcc97ec001/hindsight-integrations/coding-agents/src/core/config.ts#L1081-L1091) turns off without a key. Even with a local server, inspect the [model provider](https://github.com/hindsightai/hindsight/blob/fe2a6ddba4b05af7a0acced50cc207bcc97ec001/hindsight-api-slim/hindsight_api/config.py#L1343). The review covered selected code and tests. No installation, model run or blind comparison took place.
+
+## Corrections of December 24, 2026
+
+- Missed rule: the page has no row for it. The [merge rules](https://github.com/hindsightai/hindsight/blob/fe2a6ddba4b05af7a0acced50cc207bcc97ec001/hindsight-api-slim/hindsight_api/engine/consolidation/prompts.py#L138) also end each fact that was true only because of an ended fact.
+- Second missed rule: when a value changes, change it in each place that repeats it, first in the summary at the top. The [reflect prompts](https://github.com/hindsightai/hindsight/blob/fe2a6ddba4b05af7a0acced50cc207bcc97ec001/hindsight-api-slim/hindsight_api/engine/reflect/prompts.py#L1692-L1706) hold it.
+- Verdict for both rules: no change of the plugins. No unit of the marketplace stores facts.

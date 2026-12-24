@@ -6,6 +6,7 @@ Keep the shared files and the current approval rules. The two delivery routes di
 - [Point table](#point-table)
 - [Candidates](#candidates)
 - [What is not confirmed](#what-is-not-confirmed)
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026)
 
 ## What the source is
 
@@ -28,7 +29,7 @@ The plugin root is `plugins/superclaude/`. The Python root is `src/superclaude/`
 | Explore options before choosing a plan. See `skills/brainstorm/SKILL.md:10–20`. | already there | `skills/decision-interview/SKILL.md:26–37` resolves facts first and groups open choices. |
 | Separate claims from evidence. See `skills/deep-research/SKILL.md:10–25`. | already there | `skills/research-sources/SKILL.md:42–59` and its `references/reader-brief.md` require evidence and a verdict. |
 | Require a score of 0.90 before work. See `skills/confidence-check/SKILL.md:28–35,88–97`. | no change | The five weights are 0.25, 0.25, 0.20, 0.15 and 0.15. Missing any one leaves at most 0.85. It is an all-five rule. |
-| Score the evidence before an edit. See `skills/confidence-check/confidence.ts:68–119,176–200`. | no change | Two methods return caller flags. True flags alone do not prove a search or a match with the architecture. Python `pm_agent/confidence.py:60–100` is a separate implementation. |
+| Score the evidence before an edit. See `skills/confidence-check/confidence.ts:68–119,176–200`. | no change | Two methods return caller flags. True flags alone do not prove a search or a match with the architecture. Python `pm_agent/confidence.py:60–100` is a separate implementation. (corrected on 2026-12-24, see below) |
 | Test high and low scores. See Python `tests/unit/test_confidence.py:19–40`. | no change | A correct sum gives no evidence that the forecast predicts defects. No controlled outcome data appeared in those tests. |
 | Restore the task and compare the result with the plan. See `skills/pm/SKILL.md:10–39`. | already there | `skills/feature-pipeline/references/checkpoint-protocol.md:50–60,91` keeps the task. A new spec resets the later stage. |
 | Report services at startup. See `hooks/hooks.json:3–12` and `scripts/session-init.sh:5–29`. | no change | The script reads Git status and prints service names. It does not test the services or restore the files named by the PM skill. |
@@ -51,6 +52,10 @@ The comparison gives no reason for an installation.
 ## What is not confirmed
 
 I compared command copies by bytes. The sets of 20 agent files and seven mode files match across the two main trees. I did not establish the effect of every command difference. I read selected role and mode bodies and the tests above. I did not execute the installer, hooks, clients or server commands. The advertised savings, accuracy and automatic activation remain unproven. The entry at `skills/confidence-check/SKILL.md:2` names itself `Confidence Check`. That label differs from its folder and fails the reference naming rule. I did not test how either client handles it.
+
+## Corrections of December 24, 2026
+
+- Confidence score: the table says that two methods return caller flags. Four of the five methods only return a flag that the caller sets. See [the source](https://github.com/SuperClaude-Org/SuperClaude_Framework/blob/ad307ed7640ea8a70a973a97343a766afe711154/plugins/superclaude/skills/confidence-check/confidence.ts). The fifth takes a flag first, else it looks for a README, CLAUDE.md or docs path, so "no change" stands.
 
 ## Related
 

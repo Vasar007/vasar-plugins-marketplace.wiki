@@ -1,6 +1,6 @@
 # Research: the superpowers skill framework and development method
 
-The source is the repository [`obra/superpowers`](https://github.com/obra/superpowers) by Jesse Vincent. It is one Claude Code plugin with 14 skills and one session start hook. The analysis read the tag `v7.0.2`, commit `22f0b46` of November 3, 2026. That tag was the head of `main` on the day of the read. The analysis ran on December 10, 2026 and judged each point of the source against the units of `dev-essentials`. No point became a candidate.
+The source is the repository [`obra/superpowers`](https://github.com/obra/superpowers) by Jesse Vincent. It is one Claude Code plugin with 14 skills and one session start hook. The analysis read the tag `v7.0.2`, commit `22f0b46` of November 3, 2026. That tag was the head of `main` on the day of the read. The analysis ran on December 10, 2026 and judged each point of the source against the units of `dev-essentials`. No point became a candidate. (corrected on 2026-12-24, see below)
 
 ## TL;DR
 
@@ -12,6 +12,7 @@ The source is the repository [`obra/superpowers`](https://github.com/obra/superp
 - [License](#license): MIT.
 - [State of each candidate](#state-of-each-candidate): no candidate, so no change shipped.
 - [Not confirmed](#not-confirmed): the wording tests and the PR numbers of the source.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the data of SU58 and the number of skills.
 
 ## What the source is
 
@@ -96,7 +97,7 @@ Paths of the source start with `S/`, which means `skills/`. Paths of the marketp
 | SU55 | Offer merge, pull request, or keep. A discard needs a typed word. | already there | The marketplace finishes with a pull request and a merge gate. |
 | SU56 | Write a skill by test-driven development. | already there | The new-unit workflow asks for cases and a run without the unit first. |
 | SU57 | A no-guidance control and several runs for each wording. | already there | The base probes of the eval workflow. |
-| SU58 | Match the form of a rule to the kind of failure. | no change | The source gives no data. No record shows a ban that made a shape worse. |
+| SU58 | Match the form of a rule to the kind of failure. | no change | The source gives no data. No record shows a ban that made a shape worse. (corrected on 2026-12-24, see below) |
 | SU59 | A description gives only the conditions of use, never the workflow. | no change | The recipe of the marketplace asks the opposite: the description says what the unit does. Trigger cases measure each unit. |
 | SU60 | A rule that a regex can test goes into a tool. | already there | `ED` Rule 9. |
 | SU61 | Static tests: size, no scenarios in skill folders, referenced files, local paths. | no change | See [Rules that a tool can hold](#rules-that-a-tool-can-hold). |
@@ -152,9 +153,14 @@ No point became a candidate, so no change shipped and no eval ran. The text of `
 
 ## Not confirmed
 
-- The wording tests behind the rule "match the form to the failure". The repository holds no data, and the analysis did not read the separate eval repository.
+- The wording tests behind the rule "match the form to the failure". The repository holds no data, and the analysis did not read the separate eval repository. (corrected on 2026-12-24, see below)
 - The "94% PR rejection rate" of the contributor guide of the source.
 - The claim that a description with a workflow summary makes the agent skip the body. The source gives one example and no count.
 - The order of two units on a request with a typed slash command. No stored run shows both in one turn.
 - Where the native worktree tool of Claude Code puts a worktree.
 - The analysis did not read in full `diagnosing-superpowers`, `dispatching-parallel-agents`, the references of `writing-skills`, and the extra files of `systematic-debugging`.
+
+## Corrections of December 24, 2026
+
+- SU58: the page said that the source gives no data. The tag `v7.0.2` holds `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md`, with 5 runs for each wording. A ban made one output shape worse than no rule and worked for another rule. The sample is small, so the verdict stays no change.
+- Skill count: the page said 14 skills. The source has 15.

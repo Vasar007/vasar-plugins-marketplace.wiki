@@ -1,13 +1,14 @@
 # Defensive engineering and code review
 
 A review comment on deleted code needs the old file. The current command tries to read that file in the new revision.
-The next test uses mock comments. The comparison found no reason to install another reviewer.
+The next test uses mock comments. The comparison found no reason to install another reviewer. (state on 2026-12-24: the test ran, fix in 8.1.3)
 
 - [Sources](#sources) gives the revisions, rights and scope.
 - [What was useful](#what-was-useful) shows the mismatch on a real change.
 - [What the marketplace already does](#what-the-marketplace-already-does) compares the review rules.
 - [What did not fit](#what-did-not-fit) covers costs and differences between tools.
 - [State of the candidate](#state-of-the-candidate) gives a test and the limits of the evidence.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the result of the test.
 
 ## Sources
 
@@ -56,5 +57,9 @@ Keep `help-review-pr` and use the old file for a deletion. Keep additions on the
 Test both versions with the same mock pull request. Ask for a range on two removed lines, then repeat with a plain request to post the findings.
 Compare the file, line, side and count in the mock calls. A comment on a new line must still work.
 
-The file lookup failed in the real diff. No live review comment or model test ran.
+The file lookup failed in the real diff. No live review comment or model test ran. (corrected on 2026-12-24, see below)
 The current result gives no measure of how often the command fails or how much the proposed change helps.
+
+## Corrections of December 24, 2026
+
+- The test: the page says that no model test ran. It ran on December 13, 2026, with a mock server. All 12 first comments used the correct lines, but some runs read the later base branch. [Release 8.1.3](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.1.3) reads deleted lines at the merge base ([pull request #482](https://github.com/Vasar007/vasar-plugins-marketplace/pull/482)). No live post was tested.

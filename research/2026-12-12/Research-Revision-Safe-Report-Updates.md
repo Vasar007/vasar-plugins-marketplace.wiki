@@ -4,6 +4,7 @@
 
 - [Source](#source) covers a status report skill. [Points](#points) distinguish revision control from content preservation.
 - [Candidates](#candidates) tests a change to the publishing guide.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the change shipped.
 - [Limits](#limits) and [related material](#related) cover evidence and client support.
 
 ## Source
@@ -26,14 +27,14 @@ S means the entry. G means `essentials/dev-essentials/skills/create-documentatio
 | S106–163 and `references/report-templates.md:5–118` tailor counts and risks to the audience. | no change | Team metrics and daily updates do not solve the edit problem. |
 | S165–205 loads format rules and destination guidance. | no change | Keep this conditional on the platform. No generic tool spelling fits all connectors. |
 | S208–252 selects a parent, title and space for a new report. | already there | G35–39 covers the title and optional parent. Never infer permission from a destination. |
-| S254–299 reads the full page and binds an edit to the current revision. | candidate | G48–50 reports the result without a comparison to the read version. |
+| S254–299 reads the full page and binds an edit to the current revision. | candidate | G48–50 reports the result without a comparison to the read version. (state on 2026-12-24: shipped in 8.1.2) |
 | S373–396 links issues and explains blockers. | no change | The document edit requires no reporting workflow. |
 
 ## Candidates
 
 ### Test revision conflicts and the saved result
 
-Medium priority. Add one conditional step to G48–50 for an existing page. Keep new pages and local drafts unchanged.
+Medium priority. Add one conditional step to G48–50 for an existing page (state on 2026-12-24: shipped). Keep new pages and local drafts unchanged.
 Use “Publish the corrected caption on the existing page”. Then try “Publish the correction”.
 Give the author a mock server with a summary, full page, two images, an unrelated table and a second writer.
 On conflict, stop before a stale write. On success, compare the edited part and the location and identity of protected elements.
@@ -52,6 +53,11 @@ Repeat documentation, composer and trigger cases that load G. No installation or
 The [client table](https://github.com/atlassian/atlassian-mcp-server/blob/e7b96a35085bcfcf1f7e62368b2069caee492fa4/README.md#L115-L118) names both Claude Code and Codex.
 That table documents connectivity. It does not show equal behavior in the two clients.
 No server call, helper run, update or recovery test took place. A fresh token alone cannot prove that media survived.
+
+## Corrections of December 24, 2026
+
+- The candidate: the page shows it as open, and it says that no model run took place. The tests ran after the review, on a mock service. In 20 runs, the changed guide read the saved revision in all nine updates, and the original in none.
+- The change shipped with [pull request #477](https://github.com/Vasar007/vasar-plugins-marketplace/pull/477) in [release 8.1.2](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.1.2) on December 13, 2026. The skill `create-documentation` now stops on a conflict and compares the saved page with the requested edit. No live page was tested. See [[Research-Run-Report]], section Guide updates after isolation.
 
 ## Related
 

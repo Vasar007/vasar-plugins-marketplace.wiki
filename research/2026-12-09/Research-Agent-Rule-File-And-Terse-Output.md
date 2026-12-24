@@ -16,6 +16,7 @@ No point became a candidate for the marketplace.
 - [Licenses](#licenses): no license file in the rule repository, and Apache-2.0 for caveman.
 - [State of each candidate](#state-of-each-candidate): no candidate, so no change shipped.
 - [Not confirmed](#not-confirmed): the outside A/B runs and each base guess.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the input cost of caveman.
 
 ## What the sources are
 
@@ -35,7 +36,7 @@ The measure of caveman is the most useful part, because it is honest about its o
 | Terse | `Answer concisely.` |
 | Skill | `Answer concisely.` plus the skill |
 
-The source reports the median output reduction against the terse arm: 3 percent for `caveman` and 35 percent for `ultracave`. A recount of the committed outputs by characters gives the same picture. The terse arm alone is 38 percent shorter than the baseline. The skill adds 6 percent, and `ultracave` adds 39 percent. The rules also cost about 1,160 input tokens in each call.
+The source reports the median output reduction against the terse arm: 3 percent for `caveman` and 35 percent for `ultracave`. A recount of the committed outputs by characters gives the same picture. The terse arm alone is 38 percent shorter than the baseline. The skill adds 6 percent, and `ultracave` adds 39 percent. The rules also cost about 1,160 input tokens in each call. (corrected on 2026-12-24, see below)
 
 The source also cites outside A/B runs. In them, the output of an agent is a small part of its bill. Input and cache reads are most of it. So a reply style cuts the bill very little. The marketplace already keeps the main context small. If the later steps need only a short result, a subagent gets the task. The agents return short, fixed report forms.
 
@@ -114,3 +115,7 @@ No candidate for the marketplace, so no change shipped and no eval ran. The idea
 - Any effect of the rule file. The repository has no data.
 - The token counts of the caveman snapshot. The recount used characters, because the analysis ran no code of the source.
 - Each guess about a run with no rule, for example KC6 and KC18. No eval ran.
+
+## Corrections of December 24, 2026
+
+- Input cost: the page gave about 1,160 input tokens in each call as a fact. The README of caveman gives the figure with no method. Its file `docs/HONEST-NUMBERS.md`, at the same commit `c5fea1e`, says that the input cost of the skill is "Not measured yet".

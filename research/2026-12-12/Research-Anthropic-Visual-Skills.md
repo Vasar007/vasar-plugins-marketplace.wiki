@@ -8,6 +8,7 @@ The design skill asks for a visual review. The builder makes it optional. Neithe
 - [Point table](#point-table)
 - [Candidates](#candidates)
 - [Limits](#what-the-read-cannot-prove)
+- [Corrections](#corrections-of-december-24-2026)
 - [Related](#related)
 
 ## What the source is
@@ -33,7 +34,7 @@ Local paths start at `essentials/dev-essentials/skills/` on [the base](https://g
 | Use numbered labels only for a sequence. | no change | A real order can still hide two unrelated paths. |
 | Use motion for feedback and respect reduced motion. | no change | Test this in playback. It needs no separate styling unit. |
 | Sketch a palette and layout and compare to another brief, lines 47 to 53. | no change | H:21 requires continuity for a series. |
-| Look at the result and inspect spacing on small screens, lines 55 to 59. | candidate | H:66-76 delegates the final visual test to the reader. |
+| Look at the result and inspect spacing on small screens, lines 55 to 59. | candidate | H:66-76 delegates the final visual test to the reader. (state on 2026-12-24: tested, shipped for guides only) |
 | Give actions stable names and errors a remedy, lines 63 to 69. | no change | Useful baseline copy. No observed naming failure. |
 | Canvas starts with a written design concept and a subtle reference. | no change | A safety condition needs a visible label. |
 | Export a refined PNG or PDF with the concept note. | no change | A static poster cannot preserve editable fields or independent controls. |
@@ -42,18 +43,23 @@ Local paths start at `essentials/dev-essentials/skills/` on [the base](https://g
 | Bundle styles and code into one document. | already there | H:17-20 already gives the file rule with two script exceptions. |
 | Show the file first and test later, builder step 5. | no change | The user encounters the defect first. |
 | Start servers with a Python helper for a dynamic site. | no change | A local file needs no server. The helper uses a shell at lines 68 to 71. |
-| Inspect rendered controls before acting and take screenshots, webapp-testing lines 21 to 32 and 60 to 77. | candidate | Inspect the layout before and after the same action. |
+| Inspect rendered controls before acting and take screenshots, webapp-testing lines 21 to 32 and 60 to 77. | candidate | Inspect the layout before and after the same action. (state on 2026-12-24: tested, no gap in forms) |
 | Wait for a network state to infer readiness. | no change | A completed request says nothing about a delayed form update. |
 
 ## Candidates
 
 Test a filled page after a real action where a renderer is available. Cover a long note, the active control and the space between groups. Report any missing render. Use a tool to compare field bounds and values. Let a reader judge grouping. An empty screenshot can pass while a tap shrinks the field.
 
-The form test belongs to the comparison of the existing HTML author. No result shows a gain yet.
+The form test belongs to the comparison of the existing HTML author. No result shows a gain yet. (state on 2026-12-24: the test ran, no change for forms)
 
 ## What the read cannot prove
 
 I found no entry named `visualization` or `dataviz` in the skill tree. The design text and the official frontend plugin match byte for byte. Test one. Claude Code has the example pack. A Codex skill folder needs its own support files. No trial proves parity. The setup script can install pnpm globally at lines 33 to 37. The bundle script removes old outputs at lines 34 to 36. I did not run them, audit the compressed component code or test a browser.
+
+## Corrections of December 24, 2026
+
+- The form test: the page shows it as open. It ran on December 12 and 13, 2026. All four forms of the matched runs kept the note, its size and the count of answers, so the skill got no step for forms.
+- For illustrated guides, [pull request #485](https://github.com/Vasar007/vasar-plugins-marketplace/pull/485) gave [release 8.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.2.0) tests of the saved page. See [[Research-Run-Report]], section Illustrated guides in the HTML skill.
 
 ## Related
 

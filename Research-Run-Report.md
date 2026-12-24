@@ -18,7 +18,7 @@ The [proof study of December 14](#algorithm-proofs-on-2026-12-14) tests the guar
 
 The [run of December 21, 2026](#run-of-2026-12-21) shortens the skills for the newest models and moves fixed rules into scripts.
 
-The [run of December 24, 2026](#run-of-2026-12-24) reads twelve sources and makes pages from old templates fit a phone.
+The [run of December 24, 2026](#run-of-2026-12-24) reads twelve sources and makes pages from old templates fit a phone. The [second look](#second-look-of-2026-12-24) of the same day tests all earlier studies.
 
 The November run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
 
@@ -178,10 +178,10 @@ The evals of the task session cost 190.46 USD for 404 runs. By task: #381 19.47,
 ## Open points for the maintainer
 
 - Four sources of the list of the maintainer are not analyzed yet. A later research run reads them.
-- The second read of the video repository left three candidates: TS52, TS56, and TS57. They wait for a word of the maintainer. The page [[Research-Video-Stop-AI-Slop]] has the details.
+- The second read of the video repository left three candidates: TS52, TS56, and TS57. All three shipped on November 28, 2026. The page [[Research-Video-Stop-AI-Slop]] has the details.
 - V7: does the rule also ask for one cheap run of the real program by hand? Does the agent that writes the PR text get the missing proof as input? At the head, only 3 of 6 replies named the missing test as a thing to add, all with Opus.
 - TS8 and TS20: does a caller of `compose-pr` pass the image links? Does an attribution line count in the length limit of `compose-pr`?
-- `cmp-pr-from-diff` went over its limit of 1000 characters in 6 of 18 head runs of #389, against 1 of 11 runs with the older text. Four probe branches tied the gap to no part of the change (p = 0.15).
+- `cmp-pr-from-diff` went over its limit of 1000 characters in 6 of 18 head runs of #389, against 1 of 11 runs with the older text. Four probe branches tied the gap to no part of the change (p = 0.15). On December 23, 2026, the present skill passed 6 of 6 runs, so the point is closed.
 - P3: does a red build or test before the push get a fix round in the full mode? Today it still ends the run. Does `feature-pipeline` get the fix round too? Today it keeps its stop. No case tests a red CI job that a run can fix.
 - P14: no head run used the exact heading of the list, and no run wrote a rule into a file.
 
@@ -1002,7 +1002,7 @@ The maintainer approved wider graders and the draft of the merge gate. [PR 516](
 
 Three readers read the article on best practices, the Opus 5.6 guide and the article on eval design again in full. They also read five new sources, listed on [[Research]]. Each point has a verdict on its page. No skill changed, and no eval ran.
 
-Five candidates wait for a test:
+Five candidates waited for a test. The first two shipped in pull request 524. The other three closed on December 23, 2026, because the present skills passed:
 
 - `docs/evals.md` gets a section on hidden cases, noise and the end of a tuning. See [[Research-Eval-Design-And-Hillclimbing]].
 - The compare script asks for more runs when two of three runs differ.
@@ -1066,3 +1066,43 @@ Five readers read twelve sources on pages, model choice, workflows, tests and co
 | Sum | 146 | 48.00 |
 
 The sum is rounded once, after the addition. It does not include the work of the agents that read, reviewed and searched for bugs.
+
+## Second look of 2026-12-24
+
+The maintainer asked if the old studies still hold. Fresh readers read each earlier source again and made their own list of points before they opened the old study. Then they compared both and tested the old reasons against the files of today. The seven videos of November were not watched again. Two other reviewers tested random samples.
+
+| Wiki pages | Count |
+| --- | ---: |
+| No fault found | 44 |
+| Corrected: a statement, a verdict or a missed point | 20 |
+| Outdated: something reads as open and is done or closed | 28 |
+
+No decision on a candidate was wrong in this check. Each corrected or outdated page has a section with the corrections, and the old text stays visible. The most useful corrections:
+
+- `gh` uploads local images since version 2.99.0. The page [[Research-Video-Stop-AI-Slop]] said that no such way exists.
+- By default, Codex shows the model only the name of a skill. The page [[Research-Skill-Folders-And-Plugin-Roots]] missed it.
+- Claude Code allows nested subagents. The page [[Research-Change-Lifecycle-Skills]] said that it forbids them.
+
+### Changes of the second look
+
+| Change | Proof | Where |
+| --- | --- | --- |
+| `compose-pr` uses local screenshots, and `github-conventions` says how `gh` uploads them | Two new cases: 0 of 3 before and 3 of 3 after, each | [Pull request 546](https://github.com/Vasar007/vasar-plugins-marketplace/pull/546), release 9.6.4 |
+| The badge text of generated pages is easy to read | A unit test of the contrast. Before the change, 5 of 30 review pages had a weak badge | The same pull request |
+| The eval guide says that a Codex run cannot test the text that starts a skill. The Codex runner works with version 0.180.0 | Two new unit tests. The old runner refused 31 of 34 real runs | [Pull request 545](https://github.com/Vasar007/vasar-plugins-marketplace/pull/545) |
+
+### Closed candidates of the second look
+
+- A line that tells a Codex reviewer to start without the history of the author. The present text does it: 12 of 12 runs.
+- A line for readers on fetch tools that return a summary. 36 of 37 earlier readers loaded the raw page without it.
+- A line in the compaction hook on unfinished workflows. The logs show no such loss since the larger context window. It waits for a new case.
+
+### What the second look taught
+
+- A probe needs a control. The regular expression probe passed with the old limit. A second run with a tiny limit passed too, so the probe no longer tests the limit.
+- Count the base first. The weak badges looked like a problem in 33 of 113 pages, but 27 of them copied a planted old page.
+- An old study is mostly right about its source and wrong about the state of its own candidates. So the state belongs in one list and not in each page.
+
+### Eval spend of the second look
+
+180 runs for 45.86 USD at list prices, all for pull request 546. The probes of the regular expression engine made no model call. The runs in Codex used the subscription.

@@ -5,11 +5,12 @@ The source is the video ["How I Review AI Code"](https://youtu.be/b2QkhmQ0sT0) b
 ## TL;DR
 
 - [What the video is](#what-the-video-is): a talk with slides. Agents write more code than one person can read, so review must become a workflow. The video names no public repository.
-- [Point table](#point-table): 32 points. 3 lead to candidates, 18 are already covered, and 11 get no change.
+- [Point table](#point-table): 32 points. 3 lead to candidates, 18 are already covered, and 11 get no change. (corrected on 2026-12-24, see below)
 - [Candidates](#candidates): three ideas. A read depth for each changed file in `help-review-pr`. The callers of changed shared code in `review-loop`. The kept behavior in `compose-pr`.
 - [What shipped](#what-shipped): the read depth and the kept behavior. The callers rule closed, because the base already found the unchanged caller in 6 of 6 runs.
 - [Text of the key frames](#text-of-the-key-frames): the text of five slides and of the pull request template of the demo, copied from six frames.
 - [Not confirmed](#not-confirmed): the `/goal` command of the demo, and the demo repository.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the point counts and the switch rule of `compose-pr`.
 
 ## What the video is
 
@@ -99,7 +100,7 @@ The count is the number of runs that passed the grader, out of the runs on each 
 What changed in the skills:
 
 - `help-review-pr` gives each changed file a reading depth, and the review artifact shows it with the reason.
-- `compose-pr` names the behavior that stays on purpose. It does not ask for the switch. The base named the switch in each draft, so the rule only forbids an invented switch, and the guard case holds that.
+- `compose-pr` names the behavior that stays on purpose. It does not ask for the switch. The base named the switch in each draft, so the rule only forbids an invented switch, and the guard case holds that. (corrected on 2026-12-24, see below)
 
 Hold runs on Opus, 3 runs on each side: `hrp-post-one`, the composers suite, and the six workflow cases that load `compose-pr` showed no drop. One head run of `rirr-merge-gate` failed the route grader `route-checks-read-after-pr`. That run stopped right at the head gate of the case, before it read the CI results.
 
@@ -208,3 +209,8 @@ The words "attack the whole product." are blue. The four items sit in a grid of 
 - The claim that the Codex reviewer uses a model trained only for review (captions at 14:25).
 - That a judge grader reads a draft the same way each time. Two Opus drafts of the first kept-behavior case named the kept behavior and still failed. The numbers above use the fairer case, where the judge verdicts matched a reading of each draft.
 - How often the maintainer uses `/help-review-pr`, which decides the real use of the read depth.
+
+## Corrections of December 24, 2026
+
+- Point counts: the page said that 3 points lead to candidates, 18 are covered, and 11 get no change. The point table holds 6, 17, and 9.
+- `compose-pr`: the page said that it does not ask for the switch. It does: if the diff adds a switch that turns the change off, the text names the switch and its default. The rule is in `skills/compose-pr/SKILL.md`, line 142 of release [v7.16.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v7.16.0).

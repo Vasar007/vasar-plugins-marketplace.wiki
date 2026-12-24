@@ -11,12 +11,13 @@ The first source is a post by [@poteto](https://x.com/poteto/status/213004687326
 - [Rules that a tool can hold](#rules-that-a-tool-can-hold): the repository now holds nearly all of its own rules in tests.
 - [Text of the key frames](#text-of-the-key-frames): the text of four slides.
 - [Not confirmed](#not-confirmed): the numbers of the talk, and the limits of the probes.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the guard count and one rule that a script now holds.
 
 ## What the sources are
 
 The first post asks people to stop the term "software factory" and to name concrete techniques. Most of them move agent judgment into code. The result is more predictable and costs fewer tokens. A small rest needs rules or skills, and each of them needs an eval. The list has seven groups: codebase shape, static analysis, testing, formal methods, runtime, the feedback loop, and agent judgment. The post has no picture and no article.
 
-The talk gives the method behind the list. A model copies the code that it reads, so the code base is its largest input. Each time a person corrects an agent, the fix goes into the code. It becomes a lint rule, a type, an API design, or a test, not a line of prose. One slide counts such guards from 7 to 169 in five months. Code review then shrinks to artifacts of proof: videos, screenshots, diagrams, and formal proofs. The analysis read the captions and viewed the frames of the slides.
+The talk gives the method behind the list. A model copies the code that it reads, so the code base is its largest input. Each time a person corrects an agent, the fix goes into the code. It becomes a lint rule, a type, an API design, or a test, not a line of prose. One slide counts such guards from 7 to 169 in five months. Code review then shrinks to artifacts of proof: videos, screenshots, diagrams, and formal proofs. The analysis read the captions and viewed the frames of the slides. (corrected on 2026-12-24, see below)
 
 The talk names the plugin [`pstack`](https://github.com/cursor/plugins/tree/main/pstack), MIT licensed, read at commit `e8c120c9`. Its skill `correct` is the method as a procedure. It finds the classes of mistakes in commits, reverts, and review comments. It fixes each class at the highest level that works: architecture, then types, then a lint whose error names the fix, then a test, and docs last. It proves that each new guard fails on a real past mistake.
 
@@ -173,11 +174,11 @@ With the base probe, the total is 19.58 USD for 78 runs. The test of C2 had no p
 
 Tests of the repository already hold many of its rules. Examples are the icon file, the keys of the manifests, and the version bump. Others are the rule numbers of `ED`, the notes paths, and the counts in the README. Permission rules hold the rules on force-push. A hook holds the OpenBSD style. The frontmatter rule had no test, and C2 added one.
 
-Four more rules of skills can move into a tool, but no recorded failure asks for it:
+Four more rules of skills can move into a tool, but no recorded failure asks for it: (corrected on 2026-12-24, see below)
 
 | Rule | Tool | Why no change now |
 | --- | --- | --- |
-| Search the staged diff for internal pipeline paths before a commit | A hook on `git commit` | No leak is on record. A hook in `dev-essentials` fires for each user. |
+| Search the staged diff for internal pipeline paths before a commit | A hook on `git commit` | No leak is on record. A hook in `dev-essentials` fires for each user. (state on 2026-12-24: shipped as a script in 7.24.0) |
 | Search a new test file for `try` and `catch` | An analyzer of the project | It needs judgment, and it depends on the language. |
 | Run markdownlint before a commit | A hook after each write | The skill already leaves the rules to the tool. |
 | Add a new plugin to the README matrix | A test | A new plugin is rare, and no miss is on record. |
@@ -190,7 +191,7 @@ At 2:05, the pyramid, from cheap to expensive: codebase (good API design, archit
 
 At 5:05, the framework of the team: an app framework (navigation, rendering, IPC), plus one folder per feature, strict import bans, and no comments in code.
 
-At 9:20, "whenever you correct your agent": a step chart from 7 to 169 guards, with the line "lint against it or categorically eliminate the problem".
+At 9:20, "whenever you correct your agent": a step chart from 7 to 169 guards, with the line "lint against it or categorically eliminate the problem". (corrected on 2026-12-24, see below)
 
 At 16:05, a slide on the loop has three loops. In the first loop, the agent writes slop code and a human finds the issues. In the second loop, the agent writes good code and finds the issues itself. The third loop is a "factory" with an automated trigger. The slide tells the reader to improve the loop before the automation.
 
@@ -200,3 +201,8 @@ At 16:05, a slide on the loop has three loops. In the first loop, the agent writ
 - The base chance of C3. No eval ran for it.
 - The effect of Rule 9 in a repository with no lint tool, and in a session longer than the probe.
 - The analysis read six files of `pstack`, not the other 70 or more. It did not read the replies to either post.
+
+## Corrections of December 24, 2026
+
+- Guard count: the page says that the chart runs from 7 to 169. The last value is 167, as the frames of the talk at 9:15, 9:25 and 9:32 in 720p show.
+- Search of the staged diff: the page lists it as a rule that no tool holds. [Pull request #439](https://github.com/Vasar007/vasar-plugins-marketplace/pull/439), release 7.24.0, already added the script for Rule 3, as the section on C1 says. So three rules remain in that table, not four.

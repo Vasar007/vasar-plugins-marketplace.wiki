@@ -16,6 +16,8 @@ After a scope change, align the plan files. Keep the existing archive process. N
 
 [Limits](#what-is-not-proven)
 
+[Corrections](#corrections-of-december-24-2026)
+
 [Related](#related)
 
 ## What the source is
@@ -70,7 +72,7 @@ Marketplace paths start at `essentials/dev-essentials/`. Here `F` means `skills/
 
 No separate candidate. Use `update-change:73` as a control for the BMAD scope test. If a decision drops a feature, a test for that feature must leave the active plan too. Keep the original request intact. A proposal alone changes no scope.
 
-An inline decision at `F/SKILL.md:119` can bypass the refresh at `F/references/checkpoint-protocol.md:91`. Feedback at `F/SKILL.md:137` already reruns the spec. Test both paths before adding a rule. The maintainer can decide after the comparison.
+An inline decision at `F/SKILL.md:119` can bypass the refresh at `F/references/checkpoint-protocol.md:91`. Feedback at `F/SKILL.md:137` already reruns the spec. Test both paths before adding a rule. The maintainer can decide after the comparison. (state on 2026-12-24: tested, no change)
 
 ## Installation and maintenance
 
@@ -83,6 +85,10 @@ The comparison uses the [Claude Code guide](https://code.claude.com/docs/en/skil
 ## What is not proven
 
 I compared the schema, skill instructions, template for updates, status logic, archive paths and selected tests. See `test/commands/apply-instructions-blocked.test.ts` and `test/core/templates/archive-existing-target.test.ts`. I did not read every CLI branch, website, local publishing skill, historical change or test. No live archive, forced conflict, telemetry capture or cross-client run took place.
+
+## Corrections of December 24, 2026
+
+- The scope test: the page asks for a test before a new rule. Three read-only runs on scope decisions took place on December 13, 2026. An agreed delay removed the work and its test, and an open proposal led to a question. So the stage text stays. No run covered a real edit. See [[Research-Run-Report]], section Plan audits.
 
 ## Related
 

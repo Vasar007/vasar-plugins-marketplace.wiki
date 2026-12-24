@@ -4,9 +4,10 @@
 
 - [Source](#source). The original project points to GSD Core. The release tag matches npm.
 - [Point table](#point-table). Of 62 points, 24 match existing behavior and 37 need no change.
-- [Candidates](#candidates). Test one question about a shared resource in `audit-plan`.
+- [Candidates](#candidates). Test one question about a shared resource in `audit-plan` (state on 2026-12-24: tested, no change).
 - [Installation](#installation). Keep the current tools. A direct installation has no proven gain.
 - [Limits](#limits). The comparison covers source text and code. Neither client ran GSD.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026). The audit ran after the review.
 
 ## Source
 
@@ -64,7 +65,7 @@ Other file names use the same release. The [marketplace tree](https://github.com
 | Require an ID in each plan header (C120–148). | no change | `I:47–52` accepts plain lists. A new format breaks that use. |
 | Name files, work, tests and outcomes (C149–182). | already there | `S2:135–171,230–248` |
 | Detect wrong dependency order and cycles (C183–213). | already there | `A:33`, `S2:312` |
-| Find a shared resource across parallel tasks with distinct files (C214–242). | candidate | `A:28,33`. Test a hidden writer and both safe controls. |
+| Find a shared resource across parallel tasks with distinct files (C214–242). | candidate | `A:28,33`. Test a hidden writer and both safe controls. (state on 2026-12-24: it passed, no change) |
 | Trace the link from a new part to its caller (C256–290). | already there | `S2:70,163` |
 | Block on fixed task or file counts (C291–339). | no change | No evidence for these cutoffs here. |
 | Compare token estimates with local history (C295–312). | no change | No matching record of tokens per plan here. |
@@ -109,7 +110,7 @@ Other file names use the same release. The [marketplace tree](https://github.com
 
 ### Find a shared resource in parallel plans
 
-Start with a read-only audit of the same plans on the current version.
+Start with a read-only audit of the same plans on the current version (state on 2026-12-24: it ran).
 `A:28,33` asks about independence and order. It gives no example where two jobs act on one resource through different files.
 Try one question after line 33. Can parallel tasks on different files change state that one of them needs?
 Report the pair, the resource and the order that can fail. Exclude two readers and independent copies.
@@ -160,3 +161,9 @@ I did not inspect every adapter, fixture, translation, integration, optional fea
 The tests in `tests/text-contracts.batch12.test.cjs:502–525` cover changes to the instructions.
 They do not measure how often a model finds this defect.
 I read `gsd-plan-checker` and `planner-coupling.md`. The verdicts describe the written methods. I did not reproduce claims about accuracy, token savings or other projects.
+
+## Corrections of December 24, 2026
+
+- The interview: only `--auto` continues with assumptions at the round limit. Without it, the workflow asks the user. See [spec-phase](https://github.com/open-gsd/gsd-core/blob/5365a9354b15c454167748b730aa17e7079d4d76/gsd-core/workflows/spec-phase.md#L173-L178). The verdict stays.
+- The candidate: the page shows the test as open. It ran on December 13, 2026. The current `audit-plan` command found the shared write in all four reviews of parallel jobs, and none reported a race in a safe pair. So the command stays as it is. See [[Research-Run-Report]], section Plan audits.
+- Limits: the page says that no model tests ran. The test above came after the review. No installation of GSD ran.

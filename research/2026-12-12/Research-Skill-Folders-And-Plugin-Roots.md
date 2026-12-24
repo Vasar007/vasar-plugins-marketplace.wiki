@@ -1,11 +1,12 @@
 # Where a portable skill ends and a plugin starts
 
-Keep the two native catalogs. All 48 skill names match their folders. Twelve entry files reach into their plugin root. A user who copies only the HTML skill loses the file that selects the output folder.
+Keep the two native catalogs. All 48 skill names match their folders. Twelve entry files reach into their plugin root. A user who copies only the HTML skill loses the file that selects the output folder. (corrected on 2026-12-24, see below)
 
 - [What the source is](#what-the-source-is)
 - [Point table](#point-table)
 - [Candidates](#candidates)
 - [What is not confirmed](#what-is-not-confirmed)
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026)
 
 ## What the source is
 
@@ -22,7 +23,7 @@ I read three Git snapshots on December 12, 2026. The comparison uses marketplace
 | --- | --- | --- |
 | Require `name` and `description`. Match the folder and limit the name to 64 characters. See `docs/specification.mdx:19–32,58–65`. | already there | The 48 marketplace entries match their folders by name. `essentials/dev-essentials/skills/create-html-artifact/SKILL.md:2–3` is one example. |
 | Limit the description to 1,024 characters. See `skills-ref/src/skills_ref/validator.py:10–12,70–85`. | already there | The longest single description line value in this scan was 414 characters. See also `tests/test_claude_ai_sync.py:135–143` for a separate client constraint. |
-| Reject every extra key. See `validator.py:14–23,103–114,131–145` and `skills-ref/tests/test_validator.py`. | no change | All 48 entries contain keys outside this tool’s list. I counted 43 with `when_to_use`, nine with `argument-hint`, two with `disable-model-invocation` and one with `user-invocable`. The sets overlap. This is a prediction about that tool only. |
+| Reject every extra key. See `validator.py:14–23,103–114,131–145` and `skills-ref/tests/test_validator.py`. | no change | All 48 entries contain keys outside this tool’s list. I counted 43 with `when_to_use`, nine with `argument-hint`, two with `disable-model-invocation` and one with `user-invocable`. The sets overlap. This is a prediction about that tool only. (corrected on 2026-12-24, see below) |
 | Load the entry first and detail files on demand. See `docs/specification.mdx:216–236`. | already there | `essentials/dev-essentials/skills/create-documentation/SKILL.md:11–14` routes the visual details to a reference. |
 | Declare extra runtime requirements only where needed. See `docs/specification.mdx:29–32`. | already there | `AGENTS.md:38` asks for the runtime assumption in the unit. Put client steps in local references. |
 | Treat `allowed-tools` as experimental. See `docs/specification.mdx:32`. | no change | A front matter field cannot prove effective permissions on both clients. Keep the Codex hook tests at `tests/test_codex_marketplace.py:38–60`. |
@@ -50,7 +51,12 @@ Keep the installer out of shared workflows. It runs through Node, can write user
 
 ## What is not confirmed
 
-I examined the specification, validator, site components, discovery and copy code, lock fields and selected tests. I did not run the CLI, the reference validator or client installation. I did not inspect every agent adapter, provider, automation, dependency or test. Extra keys do not demonstrate a runtime failure. The project needs separate activation tests before any change to trigger text.
+I examined the specification, validator, site components, discovery and copy code, lock fields and selected tests. I did not run the CLI, the reference validator or client installation. I did not inspect every agent adapter, provider, automation, dependency or test. Extra keys do not demonstrate a runtime failure. The project needs separate activation tests before any change to trigger text. (corrected on 2026-12-24, see below)
+
+## Corrections of December 24, 2026
+
+- Extra keys: the page saw no effect of them on Codex. The [Codex parser](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/skills/src/parser.rs) at `rust-v0.180.0` reads `name`, `description` and `metadata.short-description` only, so `when_to_use` never reaches Codex. The [Codex skill guide](https://learn.chatgpt.com/docs/build-skills) says that since version 0.176.0 the first skill list also omits each description by default.
+- Files outside the skill folder: the page counted twelve entry files. At commit `7d90166`, 12 name the plugin root or a file at that level, and 16 more link to a sibling skill. A copy of one folder breaks 28 of 48.
 
 ## Related
 

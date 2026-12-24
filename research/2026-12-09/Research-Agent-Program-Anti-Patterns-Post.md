@@ -10,6 +10,7 @@ The source is the post [`Unhobbling agent harnesses`](https://claude.dev/blog/un
 - [Rules that a tool can hold](#rules-that-a-tool-can-hold): the list of dated patterns can live in the upstream audit.
 - [State of each candidate](#state-of-each-candidate): C1 closed with no change on December 9, 2026. No eval ran.
 - [Facts with no proof](#facts-with-no-proof): the numbers of the benchmark, and three facts on Claude Code.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the state of C1.
 
 ## What the source is
 
@@ -92,7 +93,7 @@ The three audit commands are `/doctor prompt-audit`, `/claude-api prompt-audit`,
 
 | Candidate | State |
 | --- | --- |
-| C1 | Closed with no change on December 9, 2026, with no eval run. The free first step ran as a read-only audit. It checked the groups of dated patterns and the keep list of the upstream audit file. It used 109 files of `dev-essentials`. These are each skill with its reference files, each agent, and each command. The list gave 26 rows. No row is worth a fix. 5 rows name a point that the project already closed with a measure. The other 21 rows are a gate, an order that matters, a format, or a safety stop. So the new audit item has no use for the present units. After a new main model, the point can open again. A run of the audit commands can also find a line that is worth a fix. Then the point opens again. |
+| C1 | Closed with no change on December 9, 2026, with no eval run. The free first step ran as a read-only audit. It checked the groups of dated patterns and the keep list of the upstream audit file. It used 109 files of `dev-essentials`. These are each skill with its reference files, each agent, and each command. The list gave 26 rows. No row is worth a fix. 5 rows name a point that the project already closed with a measure. The other 21 rows are a gate, an order that matters, a format, or a safety stop. So the new audit item has no use for the present units. After a new main model, the point can open again. A run of the audit commands can also find a line that is worth a fix. Then the point opens again. (state on 2026-12-24: it fired, C1 stays closed) |
 
 ## Facts with no proof
 
@@ -101,3 +102,7 @@ The three audit commands are `/doctor prompt-audit`, `/claude-api prompt-audit`,
 - Whether Claude Code tells a subagent its `maxTurns` limit.
 - Whether `xhigh` gives the `bug-hunt` agents a better result than `high`.
 - The claims on the formal proof of Fermat's Last Theorem and on the game maker. The analysis did not read those posts.
+
+## Corrections of December 24, 2026
+
+- C1: the page says that a new main model can open the point again. That happened on December 21, 2026, with Opus 5.6, and a new audit gave 96 findings. Release 9.2.0 ([pull request #509](https://github.com/Vasar007/vasar-plugins-marketplace/pull/509)) made `optimize-skill` cut each line that the model does not need ([file](https://github.com/Vasar007/vasar-plugins-marketplace/blob/c8005421/essentials/dev-essentials/skills/optimize-skill/references/audit-report-format.md#L7-L14)). So C1 stays closed.

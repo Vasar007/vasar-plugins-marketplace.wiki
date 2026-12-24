@@ -9,8 +9,9 @@ The source is the repository [`garrytan/gstack`](https://github.com/garrytan/gst
 - [What was not useful](#what-was-not-useful): a table of 66 points. 40 are already in a unit, 24 get no change, and 2 are candidates.
 - [Guards of the source](#guards-of-the-source): the hooks against destructive commands and against edits outside a folder. The marketplace gets no guard hook.
 - [Rules that a tool can hold](#rules-that-a-tool-can-hold): the source holds most rules in scripts. Two of them fit the marketplace.
-- [State of each candidate](#state-of-each-candidate): C1 shipped in a narrower form as issue #444, in release v7.26.0. C2 closed with no paid run.
+- [State of each candidate](#state-of-each-candidate): C1 shipped in a narrower form as issue #444, in release v7.26.0. C2 closed with no paid run. (state on 2026-12-24: C2 shipped, see below)
 - [Not confirmed](#not-confirmed): the measures of the source, and the behavior of a hook in the bypass mode.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): C2 shipped.
 
 ## What the source is
 
@@ -159,3 +160,8 @@ The permissions page of the marketplace says that a plugin cannot ship permissio
 - The exit code 0 of VSTest for a filter with no match. The source is a log in an issue of the .NET SDK repository. The Microsoft Testing Platform exits with code 8 for no test.
 - The base guess of C2. No probe ran.
 - Large parts of the source: most ship sections, the design, iOS, and browser skills, and the code and tests of the source.
+
+## Corrections of December 24, 2026
+
+- C2: the page said that it closed with no paid run. It shipped on December 22, 2026. The units `dotnet-build-test`, `test-runner`, and `review-loop` now ask for at least one passed test (pull request [#509](https://github.com/Vasar007/vasar-plugins-marketplace/pull/509), release 9.2.0).
+- The maintainer test runner, `tools/run_tests.py`, got the same rule in pull request [#514](https://github.com/Vasar007/vasar-plugins-marketplace/pull/514), release 9.3.0.

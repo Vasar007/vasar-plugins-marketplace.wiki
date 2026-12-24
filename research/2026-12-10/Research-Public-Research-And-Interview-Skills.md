@@ -12,6 +12,7 @@ This page covers a search, not one source. The maintainer wanted two new units f
 - [State of each candidate](#state-of-each-candidate): all three shipped, in pull request #451 and release v7.29.0.
 - [Results](#results): the case scores with the skill and with no skill, on two models.
 - [Not confirmed](#not-confirmed): three license terms, the star counts, and the limits of the measure.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): a script now holds part of one rule.
 
 ## What the search looked for
 
@@ -56,7 +57,7 @@ Most points are already in the procedures, or they do not fit the job.
 - A test of the form of a research page: the order of the sections, one of three verdicts in each row, a section for each candidate, and working summary links. WZ and BT hold such rules in scripts.
 - A search for the words of each rejected option after an interview round. SK holds the rule "no statement against the answer stays" as a test after each write.
 
-Neither rule is one of the three candidates.
+Neither rule is one of the three candidates. (state on 2026-12-24: a script covers part of the first rule)
 
 ## State of each candidate
 
@@ -123,3 +124,7 @@ For the choice between these units and a workflow note, see [[Research-Skill-Or-
 - The star counts, which come only from the GitHub API.
 - The decision goal of `research-sources` has no run on a real task yet. The change goal and the facts goal ran on real work.
 - No case measures a long real research run. The cases use small scaffolds.
+
+## Corrections of December 24, 2026
+
+- The test of the form of a research page: the page shows it as a rule with no script. Since release 9.3.0 ([PR 514](https://github.com/Vasar007/vasar-plugins-marketplace/pull/514)), `research-sources/scripts/check_page.py` tests the point IDs, the verdict words and the local citations. The section order and the summary links have no script.

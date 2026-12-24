@@ -54,7 +54,7 @@ Line numbers are from commit [`6eaa32b5`](https://github.com/Vasar007/vasar-plug
 | --- | --- | --- | --- |
 | OP1 | State the goal and the score, and leave the steps open | Already there | Release 9.2.0, and the rule in `S/optimize-skill/SKILL.md:17` |
 | OP2 | Give a drawing or a screenshot, not a description | Outside | A habit of the user |
-| OP3 | With several sources, ask what does not match | Candidate | See [candidates](#candidates) |
+| OP3 | With several sources, ask what does not match | Candidate | See [candidates](#candidates) (state on 2026-12-24: closed) |
 | OP4 | Say that everything not marked stays as it was | Already there | `S/engineering-discipline/SKILL.md:77`, `S/compose-pr/SKILL.md:142` |
 | OP5 | Explain the controls before the model uses the mouse | No change | No unit drives a screen |
 | OP6 | Name the form of an animation | No change | No unit makes animations |
@@ -69,7 +69,7 @@ Line numbers are from commit [`6eaa32b5`](https://github.com/Vasar007/vasar-plug
 | OP15 | Treat warnings of other agents as claims to test | Already there | `S/review-loop/SKILL.md:128` to `:132`, `S/engineering-discipline/SKILL.md:59` |
 | OP16 | Write key rules into the instructions file | Already there | `S/subagent-orchestration/SKILL.md:37` and `:91` |
 | OP17 | Remove old writing rules | Outside | See [the prompt audit](#the-prompt-audit) |
-| OP18 | Start at `medium` effort | Open | `S/subagent-orchestration/SKILL.md:15` starts Opus at `medium` and a review at `high`. No run compared the levels |
+| OP18 | Start at `medium` effort | Open | `S/subagent-orchestration/SKILL.md:15` starts Opus at `medium` and a review at `high`. No run compared the levels (state on 2026-12-24: compared, both levels stay) |
 | OP19 | Use Fable 5.2 for a large team of agents | No change | The article gives no measurement for it. The choice of the user wins (`S/subagent-orchestration/SKILL.md:22`) |
 | OP20 | Use a low effort for fast exchanges | Outside | A setting of the user |
 | OP21 | Report a safe task that gets blocked | Outside | No unit handles a refusal |
@@ -79,7 +79,7 @@ Line numbers are from commit [`6eaa32b5`](https://github.com/Vasar007/vasar-plug
 | OP25 | Split slow commands into parallel parts | No change | The guide wants a message at run time. A fixed text helps less |
 | OP26 | Use the cache of one hour for long commands | Outside | A setting of the user |
 | OP27 | Ask for full detail in written work | No change | The guide says not to add it by default |
-| OP28 | Aim for about 70 percent of a strict limit | Candidate | See [candidates](#candidates) |
+| OP28 | Aim for about 70 percent of a strict limit | Candidate | See [candidates](#candidates) (state on 2026-12-24: closed) |
 | OP29 | Work a calculation out before the number | No change | No unit asks for a number only |
 | OP30 | Indent a quote or a code block under its bullet | No change | markdownlint finds a split list in a file |
 | OP31 | Prompt for a note after a refusal | Outside | For programs that call the API |
@@ -87,7 +87,7 @@ Line numbers are from commit [`6eaa32b5`](https://github.com/Vasar007/vasar-plug
 
 ## Candidates
 
-Neither of them is in a release. Each one first needs a run of the present skill. If the present skill passes, we drop the candidate.
+Neither of them is in a release. Each one first needs a run of the present skill. If the present skill passes, we drop the candidate. (state on 2026-12-24: both passed, both dropped)
 
 - `compose-pr` gives a maximum length and no target (`S/compose-pr/SKILL.md:145`). On older models, 6 of 18 runs of one case crossed the limit of 1,000 characters. A target of about 70 percent can prevent that.
 - `research-sources` gives each source its own reader. The report does not have to list a claim on which two sources disagree (`S/research-sources/SKILL.md:67`). One more item in that list closes the gap.
@@ -103,3 +103,8 @@ These points help a person who works with Opus 5.6:
 ## Limits
 
 The demos and the percentages of both sources are from Anthropic, and we repeated none of them. We did not watch the videos. The two candidates have no measurement on Opus 5.6. For our own numbers, see [[Research-Short-Workflow-Skills]].
+
+## Corrections of December 24, 2026
+
+- The two candidates (OP3 and OP28): the page says that each one needs a run first. Both closed on December 23, 2026, because the present skills passed. The `compose-pr` case passed 6 of 6 runs, and the `research-sources` case passed 3 of 3.
+- OP18: the page says that no run compared the effort levels. A comparison on December 23, 2026 kept both levels.

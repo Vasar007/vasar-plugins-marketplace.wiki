@@ -28,7 +28,7 @@ No point became a change. The Anthropic guide confirms most of the prompting poi
 | RP5 | Use Haiku for high-volume work and small subagents. | Already in the model rules. |
 | RP6 | If Opus at a high effort falls short, move up to Fable. | Already the top of the ladder. |
 | RP7 | Change the effort before the model. | Already the rule of the ladder. |
-| RP8 | Plan at `medium`, and raise the effort for a long unattended run. | The ladder moves a step to Fable at `high`, which is the start that the guide names. |
+| RP8 | Plan at `medium`, and raise the effort for a long unattended run. | The ladder moves a step to Fable at `high`, which is the start that the guide names. (corrected on December 24, 2026, see below) |
 | RP9 | Switch models at a natural break. | A session keeps its model, and other models run in subagents. |
 | RP10 | Describe the outcome, not the steps. | Not in the guide. The workflow for new units already removes extra instructions. |
 | RP11 | Ask Claude to find and fix everything broken in a project. | An anecdote. `bug-hunt` and `review-loop` already do this job. |
@@ -53,6 +53,11 @@ No candidate, so no change was made.
 - The analysis did not find the speed claim ("up to 30 percent faster") or the plan limits on the release page (RP1).
 - The analysis did not find "describe the outcome, not the steps" in the guide or on the release page (RP10).
 - The analysis did not find "you do not need to tell it to run tests" there either (RP12).
-- The analysis did not find the claim about the model of the built-in Explore agent in the guide (RP18).
+- The analysis did not find the claim about the model of the built-in Explore agent in the guide (RP18). (state on December 24, 2026: settled by the docs)
 - The analysis did not look for the posts of the Anthropic staff that the video quotes (RP2, RP11, RP22).
 - The frames of the video were not viewed. No verdict depends on the screen.
+
+## Corrections of December 24, 2026
+
+- RP8: the page said that the ladder moves a step to Fable at `high`. Since release 7.19.0 it starts Fable at `medium`, and then `high` ([pull request 426](https://github.com/Vasar007/vasar-plugins-marketplace/pull/426)), while the guide says to start at `high`. The choice rests on a measure: after Opus `high`, Fable `medium` cost 0.99 USD and 153 s, against 2.61 USD and 1041 s for Opus `xhigh`.
+- RP18: the [subagent docs](https://code.claude.com/docs/en/sub-agents) settle the model of the Explore agent. If a session on a subscription runs Fable, Explore runs on Opus. On some cloud platforms it stays on Fable.

@@ -8,7 +8,8 @@ The Python package says 2.2.1. Both client packages say 0.3.3.
 
 - [Source](#source) distinguishes the two plugins from the Python library.
 - [Point table](#point-table) lists the methods and limits.
-- [Candidate](#candidate) describes a test for repeated descriptions.
+- [Candidate](#candidate) describes a test for repeated descriptions (state on 2026-12-24: it ran, no change).
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the result of the test.
 - [Not confirmed](#not-confirmed) lists the open questions.
 
 ## Source
@@ -31,7 +32,7 @@ The separate [Python library](https://github.com/mem0ai/mem0/blob/50d6f4435b39a9
 | Narrow the search by project. | A folder filter already handles project scope in a local search. |
 | Search on the first prompt. | The prompt can leave the machine. |
 | Hide previously shown records for tracked requests. | The [tests](https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/integrations/claude-code-plugin/tests/test_memory_core.py#L2475-L2529) distinguish manual searches. A file can change between requests. |
-| [Remove repeated lines](https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/integrations/agent-plugin-core/python/memory_core.py#L2474-L2498) in combined text. | Test a narrower rule in one result. |
+| [Remove repeated lines](https://github.com/mem0ai/mem0/blob/50d6f4435b39a94fcc410fc25b45e237849d3bc5/integrations/agent-plugin-core/python/memory_core.py#L2474-L2498) in combined text. | Test a narrower rule in one result. (state on 2026-12-24: tested, no change) |
 | Cut long entries to fit a character limit. | The missing text can change the answer. |
 | Capture session evidence. | A changed path alone cannot prove a claim. |
 | Look up earlier facts before extraction. | Searching before writing can already find related notes. |
@@ -53,3 +54,7 @@ The trial needs no new skill. A direct installation needs a separate test on eac
 The study covered both skill sets, their hook maps, selected code and tests.
 It did not run the clients, test the hosted service or measure savings.
 It found no evidence from this comparison to decide on installation.
+
+## Corrections of December 24, 2026
+
+- The candidate: the page shows its test as open. A local test on 20 notes and 16 queries ran after the review. Without seven duplicate descriptions, the output was about 1.3 percent shorter, and the ranks stayed the same. So the search keeps its output. No test measured the accuracy of answers. See [[Research-Run-Report]], section Search results in the current knowledge base.

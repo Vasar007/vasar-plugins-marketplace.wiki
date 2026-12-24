@@ -9,6 +9,7 @@ This page covers three small repositories on one subject. Each one is a skill th
 - [What was not useful](#what-was-not-useful): 36 points, PS1 to PS36. 17 are already in `simple-english` or in a unit of the marketplace. 19 get no change.
 - [State of the proposals](#state-of-the-proposals): the maintainer decided to post no upstream issue for now.
 - [Not confirmed](#not-confirmed): the numbers of the sources and the parts that the analysis did not read.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the regex count and lists of three.
 
 ## What the sources are
 
@@ -56,7 +57,7 @@ U1 has the lowest risk, because it is one line in a regex. U2 and U5 can flag co
 | PS3 | SS, ZS | Delete intensifier adverbs such as `genuinely` | No change. They are rare in the text of the marketplace, and a ban on each adverb cuts facts |
 | PS4 | SC, ZS | No `-ing` tail after a comma | Already there in the text of `SE`. The linter gap is U1 |
 | PS5 | SS, SC, ZS | No contrast forms | Already there in the text of `SE`. The linter gap is U2 |
-| PS6 | SS, SC, ZS | No list of three for rhythm | No change. Each source says that it needs judgment |
+| PS6 | SS, SC, ZS | No list of three for rhythm | No change. Each source says that it needs judgment (corrected on 2026-12-24, see below) |
 | PS7 | SC, ZS | `is` and `has`, not `serves as` | No change. No hit in the text of the marketplace |
 | PS8 | SS, SC, ZS | State the fact, not its importance | Already there. `SE` |
 | PS9 | SS, SC, ZS | No throat-clearing openers | Already there. The reply rule of `SE` puts the answer first |
@@ -97,6 +98,11 @@ The maintainer decided to post no upstream issue for now. The page keeps the fiv
 - The ZeroSlop numbers on the spread of sentence lengths for human prose and for AI prose. The analysis did not read the study.
 - The ZeroSlop claim of a study of 89,239 Reddit posts.
 - The slop-chips claims on the rise and fall of each mark over time. The file gives no source.
-- The count of marks in ZeroSlop. Its files say 113, 115, and 294 regexes. The analysis counted 273 regexes in its pattern file.
+- The count of marks in ZeroSlop. Its files say 113, 115, and 294 regexes. The analysis counted 273 regexes in its pattern file. (corrected on 2026-12-24, see below)
 - The analysis did not read eight reference files of ZeroSlop, its corpus folder, or most of its scripts.
 - The probes ran only through the installed linter. No eval ran for a base result.
+
+## Corrections of December 24, 2026
+
+- Regex count of ZeroSlop: the page doubted the figure of 294. At commit `d53bfa5`, `data/patterns.json` holds 273 regexes and the overlay `data/learned.json` holds 21, so 294 is right.
+- PS6: the page said that each source asks for judgment on a list of three. slop-chips and ZeroSlop do, but stop-slop bans each one (`references/structures.md`, table "Rhythm Patterns").

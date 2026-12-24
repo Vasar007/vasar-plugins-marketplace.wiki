@@ -4,6 +4,7 @@
 
 - [Source](#source) reviews a test helper. [Points](#points) separate visual evidence from proof of behavior.
 - [Candidates](#candidates) recommends a local comparison before any install.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the result of the comparison.
 - [Limits](#limits) and [related material](#related) cover what remains unknown.
 
 ## Source
@@ -22,7 +23,7 @@ H means `essentials/dev-essentials/skills/create-html-artifact/SKILL.md` at `7d9
 | S35–62 starts one or more services. | no change | Opening a self-contained guide needs none. |
 | `scripts/with_server.py:23–32,63–88` runs shell commands and tests a port. | no change | Shell access adds risk. A listening port cannot prove the desired screen is ready. |
 | The helper at lines 91–102 stops the processes it holds. | no change | No need to start them. Descendant cleanup remains unproven. |
-| S65–89 inspects rendered controls and uses selectors. | candidate | H68–76 leaves browser testing to the reader. |
+| S65–89 inspects rendered controls and uses selectors. | candidate | H68–76 leaves browser testing to the reader. (state on 2026-12-24: tested, shipped for guides only) |
 | `examples/element_discovery.py:13–38` lists links, buttons and inputs. | no change | An inventory cannot show a broken transition. Avoid logging page content. |
 | `examples/static_html_automation.py:13–31` takes images around form actions. | candidate | The test adds observations after a real interaction. |
 | `examples/console_logging.py:13–32` captures the console before navigation. | candidate | The test needs an error signal before the first action. Keep sensitive data out of logs. |
@@ -32,7 +33,7 @@ H means `essentials/dev-essentials/skills/create-html-artifact/SKILL.md` at `7d9
 
 ### Test the state after input
 
-Start with the current HTML author. Test playback and form behavior separately.
+Start with the current HTML author (state on 2026-12-24: the comparison ran). Test playback and form behavior separately.
 Give each arm the same local page, viewport, model, input and permission set.
 Use “Test the two controls after a pause” and “Make sure that this lesson works offline.”
 One timer alters two diagrams. Another keeps ticking on pause but ends on the right frame.
@@ -50,6 +51,11 @@ If no renderer can display the page, the result stays open.
 The [Claude Code guide](https://code.claude.com/docs/en/skills) and [Codex guide](https://developers.openai.com/codex/skills/) describe skill directories.
 The upstream entry does not prove that either client can launch that browser here.
 The review read code only. It measured no model gain and ran no upstream program. Use a disposable profile for any later authorized trial.
+
+## Corrections of December 24, 2026
+
+- The comparison: the page shows it as open. It ran on December 13, 2026, with the existing HTML author. Nine of 12 pages passed the browser tests. One guide ran past the screen edge. One player kept running after a click on Back. One result was unclear.
+- The outcome: [pull request #485](https://github.com/Vasar007/vasar-plugins-marketplace/pull/485) gave [release 8.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.2.0) tests of the saved page for illustrated guides. Other pages got no such step, and the outside skill was not installed. See [[Research-Run-Report]].
 
 ## Related
 

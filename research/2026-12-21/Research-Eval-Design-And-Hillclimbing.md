@@ -7,10 +7,11 @@ An eval is a set of tasks with a grader that gives a score. Hillclimbing changes
 ## TL;DR
 
 - [Point table](#point-table): 25 points. 13 are already covered, 6 lead to a candidate, and 6 get no change.
-- [Candidates](#candidates): one short section for the eval docs, and a small fix of the compare script.
+- [Candidates](#candidates): one short section for the eval docs, and a small fix of the compare script. (state on 2026-12-24: both shipped)
 - [Noise in our own runs](#noise-in-our-own-runs): most cases give the same result each time. A few cases cause almost all of the noise.
 - [Our own comparison](#how-our-own-comparison-holds-up): it met three points of the article in full.
 - [The commands](#the-commands): no run of `hillclimb` now, and no use of Eval Builder for the skills.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): both candidates shipped.
 
 ## What the source is
 
@@ -27,7 +28,7 @@ The article reports two examples. Both are measures of its author, and we did no
 | --- | --- | --- | --- |
 | 1 | Tasks mirror real use. | already covered | Each unit has cases for its real requests, and each case plants a real fault. |
 | 2 | Stronger models score higher. If not, suspect the task or the grader. | no change | Most cases already pass on the Opus family, so a model order shows little. |
-| 3 | Leave room above the base score. At about 95 percent, aim for cost. | candidate 1 | The practice exists, but the docs do not say it. |
+| 3 | Leave room above the base score. At about 95 percent, aim for cost. | candidate 1 | The practice exists, but the docs do not say it. (state on 2026-12-24: shipped in PR 524) |
 | 4 | If a task fails in each run, suspect the task. Two experts reach the same verdict. | already covered | The docs run a case that fails two times on the old model. |
 | 5 | Left-over state can hand the agent the answer. | already covered | Each run gets its own home, work folder and repository. The eval tool hides the case files from the agent. |
 | 6 | Do not choose cases only because the present model fails them. Say why a case is hard. | already covered | Each case must be able to fail for a named defect of its unit. |
@@ -42,11 +43,11 @@ The article reports two examples. Both are measures of its author, and we did no
 | 15 | Keep timeouts and API errors out of the score. | already covered | The compare script counts such runs apart. |
 | 16 | State the size and the time of a run before it starts. | already covered | The docs compute a cost ceiling for each queue. |
 | 17 | Tune a part that is cheap to change and that drives the score. | no change | Skill texts are such a part. The rule adds no step. |
-| 18 | Split the cases. The tuning never sees the test part. | candidate 1 | No page of the docs says it. |
-| 19 | Never copy a failure into the prompt. | candidate 1 | No page of the docs says it. |
-| 20 | Measure the noise first. It must be smaller than the smallest useful gain. | candidates 1 and 2 | The compare script marks some unclear cases. No page says how to read them. |
-| 21 | Make one change in each round. If only the visible score rises, revert it. | candidate 1 | No page of the docs says it. |
-| 22 | After two or three flat rounds, sort the failures by cause. | candidate 1 | No page of the docs says it. |
+| 18 | Split the cases. The tuning never sees the test part. | candidate 1 | No page of the docs says it. (state on 2026-12-24: shipped in PR 524) |
+| 19 | Never copy a failure into the prompt. | candidate 1 | No page of the docs says it. (state on 2026-12-24: shipped in PR 524) |
+| 20 | Measure the noise first. It must be smaller than the smallest useful gain. | candidates 1 and 2 | The compare script marks some unclear cases. No page says how to read them. (state on 2026-12-24: shipped in PR 524) |
+| 21 | Make one change in each round. If only the visible score rises, revert it. | candidate 1 | No page of the docs says it. (state on 2026-12-24: shipped in PR 524) |
+| 22 | After two or three flat rounds, sort the failures by cause. | candidate 1 | No page of the docs says it. (state on 2026-12-24: shipped in PR 524) |
 | 23 | If the gain is inside the noise, do not merge. | already covered | A new unit that adds no measured value is fixed or dropped. |
 | 24 | Run `hillclimb` on a skill. | no change | See [The commands](#the-commands). |
 | 25 | Use Eval Builder to test review rules on old pull requests. | no change | It tests `/code-review` and classifiers. It does not test a plugin skill. |
@@ -54,7 +55,7 @@ The article reports two examples. Both are measures of its author, and we did no
 ## Candidates
 
 1. A section "Tune a text against its cases" in `docs/evals.md`. It covers the cost of hidden cases and their choice before the first edit. It also covers the reading of three and seven runs, and the rules for a revert and a stop. It replaces two lines of the page.
-2. The script `compare_versions.py` asks for more runs after a change of one run. For 1 pass of 3 against 3 of 3, it asks for none, although chance often gives such a result. A unit test can show this gap.
+2. The script `compare_versions.py` asks for more runs after a change of one run. For 1 pass of 3 against 3 of 3, it asks for none, although chance often gives such a result. A unit test can show this gap. (state on 2026-12-24: shipped in PR 524)
 
 A hidden case does not have to cost more. The last comparison runs the full suite on both sides anyway. So a case of that suite can stay hidden at no extra cost.
 
@@ -101,3 +102,7 @@ One thing can change this decision: a suite of 12 or more cases with a failure i
 - The scores and costs of the two examples of the article.
 - Whether a skill text that passes its own cases fails on other requests. No run of this repository tested it with hidden cases.
 - The cost of a `hillclimb` run. The numbers above come from the costs of our own suites.
+
+## Corrections of December 24, 2026
+
+- Candidates 1 and 2: the page shows them as not done. Both shipped in [PR 524](https://github.com/Vasar007/vasar-plugins-marketplace/pull/524), so the rows about missing text in the docs describe the state before it.

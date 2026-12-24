@@ -11,6 +11,7 @@ The source is the public repository [`mattpocock/skills`](https://github.com/mat
 - [Interview and research units](#interview-and-research-units): a short record of the units that ask the user or run a research.
 - [State of each candidate](#state-of-each-candidate): C1 closed with no change and with no paid run.
 - [Not confirmed](#not-confirmed): the user reports of the docs pages, and the base result of C1.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): MP59 in Codex, and the reason of MP40.
 
 ## What the source is
 
@@ -76,7 +77,7 @@ Paths of the source: `E/` means `skills/engineering/`, `P/` means `skills/produc
 | MP37 | A questionnaire for another person. | no change | No record shows the need. |
 | MP38 | Triage labels for incoming issues and outside PRs. | no change | The marketplace has no triage job. |
 | MP39 | A setup interview, one section at a time. | already there | The project context of `feature-pipeline`. |
-| MP40 | A loop that fails on the bug before any hypothesis. | no change | No debug unit. An outside debug skill covers it. |
+| MP40 | A loop that fails on the bug before any hypothesis. | no change | No debug unit. An outside debug skill covers it. (state on 2026-12-24: the outside skill is gone, see below) |
 | MP41 | Tag each debug log, and grep it at the end. | no change | No unit adds debug logs. |
 | MP42 | A regression test before the fix, at a real seam. | already there | `engineering-discipline` Rule 8. |
 | MP43 | Hide each secret in shown output. | no change | `work-modes` stops on a secret. No record shows a leak. |
@@ -95,7 +96,7 @@ Paths of the source: `E/` means `skills/engineering/`, `P/` means `skills/produc
 | MP56 | After a session, a mechanical mistake gets a guard that a tool runs. | already there | `engineering-discipline` Rule 9. |
 | MP57 | An issue needs an observed failure. Each rejected idea keeps its reason. | already there | The research bar and the list of closed points. |
 | MP58 | Parse the frontmatter of each skill in CI. | already there | A repository test parses each frontmatter. |
-| MP59 | Each subagent starts with a fresh context. | already there | `subagent-orchestration`. |
+| MP59 | Each subagent starts with a fresh context. | already there | `subagent-orchestration`. (state on 2026-12-24: in Codex it needs a setting, and the runs set it, see below) |
 | MP60 | Other units: git hooks, prototypes, wizards, teaching, and writing. | no change | Their subjects are outside the units of the marketplace. |
 
 ## Rules that a tool can hold
@@ -130,3 +131,8 @@ The planned eval case has an uncommitted edit with a planted bug next to one cle
 - The license of the text that `pr` copied from another author.
 - The base result of C1, and that a user met the gap. No eval ran, and no record shows the case.
 - The units that the analysis read only in part: `codebase-design`, `teach`, the writing and documentation skills, `setup-ts-deep-modules`, and the frozen skills.
+
+## Corrections of December 24, 2026
+
+- MP59: the verdict stays "already there". Codex differs from Claude Code. By default, its `spawn_agent` gives the child the full parent history. In a test on December 24, 2026, 12 of 12 runs of the review step in Codex 0.180.0 set `fork_turns` to `none` with the present text. So no line about it is necessary.
+- MP40: the reason named an outside debug skill. Its plugin is no longer in use. The verdict stays no change, because a base run found the cause of the bug in 6 of 6 runs.

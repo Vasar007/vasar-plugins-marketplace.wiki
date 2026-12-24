@@ -33,9 +33,13 @@ If a pull request raises a value above `main`, the check fails. The author cuts 
 | Point | Verdict | Result in the marketplace |
 | --- | --- | --- |
 | Show the size of agent text in the pull request | Changed | Since [release 9.3.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.3.0), CI writes the size of the listing and of each changed skill to the job summary. |
-| A failed check for text that grows | Candidate | Our report is advisory. A limit with a label fits the same data. No such limit exists yet. |
+| A failed check for text that grows | Candidate | Our report is advisory. A limit with a label fits the same data. No such limit exists yet. (corrected on 2026-12-24, see below) |
 | Measure network traffic | No change | The plugins have no server and no client of their own. |
 
 ## Limits
 
 We read the workflows, a part of the script and the report of two pull requests. We ran none of the benchmarks. Several other pull requests had a comment with no result for the last commit.
+
+## Corrections of December 24, 2026
+
+- A failed check for text that grows: the page says that no such limit exists. If the names and descriptions of a plugin go over a fixed budget, [a test](https://github.com/Vasar007/vasar-plugins-marketplace/blob/main/tests/test_plugin_cli.py) fails. The repository has this test since October 2026. The bodies of the skills have no limit, so the verdict stays "Candidate".

@@ -15,6 +15,7 @@ The sources are two repositories of one team, and two texts of the same team tha
 - [Licenses](#licenses): Apache-2.0, CC BY-SA 4.0 for the text of the guide, and no license for the two texts.
 - [State of each candidate](#state-of-each-candidate): no candidate, so no change shipped.
 - [Not confirmed](#not-confirmed): the context limit, the share of one-shot tasks, and the wiring of the hooks.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): HL26, HL27, and one quote.
 
 ## What the sources are
 
@@ -69,8 +70,8 @@ Paths of the source: `RPI` means `apps/riptide-rpi-claude-plugin/skills/`, `AG` 
 | HL23 | On a mismatch with the plan, the implementer stops and reports what it expected, what it found, and why it matters (`AG/outline-implementer-agent.ts:33-37`). | already there | `commands/implement.md:72` and `:102` ask the user and forbid an improvised fix. |
 | HL24 | After each phase, stop for a manual test by a person, then commit (`RPI/implement-outline/SKILL.md:113`). | no change | The maintainer chose the partial mode as the default (`wm:20`). The interactive mode is there for a user who wants the stops. |
 | HL25 | When two files disagree, the later one wins. The live code wins over each document (`SW:31`, `:719-725`). | no change | The plan file is the source of truth (`RIRR:75`). No record shows a conflict between context files. |
-| HL26 | A reviewer compares the plan and the diff in four groups for the pull request (`AG/implementation-reviewer.ts`). | no change | `skills/compose-pr/SKILL.md:79` names planned work that the diff does not hold. An addition shows in the diff that the PR describes. No record shows a missed deviation. |
-| HL27 | A pull request of 300 or more lines in five or more files gets an HTML walkthrough (`SW:787`). | no change | `create-html-artifact` makes a review page on request. No user asked for it on each large PR. |
+| HL26 | A reviewer compares the plan and the diff in four groups for the pull request (`AG/implementation-reviewer.ts`). | no change | `skills/compose-pr/SKILL.md:79` names planned work that the diff does not hold. An addition shows in the diff that the PR describes. No record shows a missed deviation. (corrected on 2026-12-24, see below) |
+| HL27 | A pull request of 300 or more lines in five or more files gets an HTML walkthrough (`SW:787`). | no change | `create-html-artifact` makes a review page on request. No user asked for it on each large PR. (corrected on 2026-12-24, see below) |
 | HL28 | Pick the shortest workflow for the risk: one shot, RPI, or a product design first (`SW:160-173`, `wsff.md:581-585`). | already there | The division of labor of the workflows (`RIRR:9-15`). |
 | HL29 | Give each nontrivial step to a subagent, also a shell command with long output (`.claude/skills/subagent-orchestrator/SKILL.md:10`). | no change | If no test of Rule 1 holds, the work stays in the main loop (`so:30-42`). It is a design choice. |
 | HL30 | Do not run agents in the background (`RPI/create-structure-outline/SKILL.md:36`). | no change | Rule 3 runs independent agents at the same time and waits for each notification (`so:82-86`). |
@@ -120,10 +121,16 @@ No point became a candidate, so no change shipped and no eval ran. If a real run
 ## Not confirmed
 
 - The limit of 40 to 60 percent of the context window. The first text gives no measure.
-- The share "~40% of tasks get oneshot" of the second text. It is a guess of the author.
+- The share "~40% of tasks get oneshot" of the second text. It is a guess of the author. (corrected on 2026-12-24, see below)
 - That models plan in layers by default. The second text gives no measure.
 - The results of the BAML example and the monthly cost in the first text. The analysis did not open the linked pull requests.
 - That the two hooks of `.claude/hooks/` run in the sessions of the team. The committed `.claude/settings.json` has no `hooks` key.
 - The old command files that the first text links are not at the head of the repository. The analysis read the current skills in their place.
 - The analysis did not read the RPI skills for the design discussion, the PRD, the TDD, the PR description, the worktree, and each `iterate-*` skill. The reference `SW` describes each of them.
 - The analysis did not watch the talks of the team, and did not view the pictures of the 12 factors.
+
+## Corrections of December 24, 2026
+
+- HL26: the page said that a reviewer compares the plan and the diff for the pull request. The agent file exists, but no skill of the plugin calls it. Also, `describe-pr/SKILL.md` forbids plan-deviation sections (line 40, commit `08f6748`).
+- HL27: the docs describe an HTML walkthrough for a large pull request. The shipped skill `describe-pr` forbids walkthrough artifacts, at the same line.
+- Share of one-shot tasks: the quote was cut. The second text says "~40% of tasks get oneshot or oneshot w/ 1-2 rounds of light feedback" (`wsff.md`, line 583). This is a rough guess.

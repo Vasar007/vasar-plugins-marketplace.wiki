@@ -7,6 +7,7 @@ The source is the article ["How Uber Evals 1 Million Agent Skill Invocations a M
 - [What was useful](#what-was-useful): U30, a papercut line in the final report, was a candidate with a low priority. It closed with no change.
 - [What was not useful](#what-was-not-useful): the marketplace already has the small form of most practices, and the rest needs many users.
 - [What was done](#what-was-done): no change. In the base probe of U30, 6 of 6 replies named the defect of the unit with no rule.
+- [Corrections of December 24, 2026](#corrections-of-december-24-2026): the reason of U27.
 
 ## Summary of the source
 
@@ -54,7 +55,7 @@ A skill teaches an agent one workflow. The company keeps thousands of skills in 
 | U24 | Use code for steps that never vary. | Step 5 moves fixed steps into scripts with unit tests. |
 | U25 | Run a skill in a subagent on a cheaper model. | `subagent-orchestration` picks a small model for routine reads and sends large MCP results to a subagent. |
 | U26 | Run a script at the load of the skill and put its output into the prompt. | The skills are long workflows, so one saved turn is a small share, and the form adds a shell risk. |
-| U27 | Move polling to a background agent. | Only the CI wait of `merge-pr` polls, and its gate must read the results in the session that merges. |
+| U27 | Move polling to a background agent. | Only the CI wait of `merge-pr` polls, and its gate must read the results in the session that merges. (corrected on 2026-12-24, see below) |
 | U28 | Call tools from scripts, and ship no `.mcp.json` in a plugin. | No plugin ships an `.mcp.json`, and `subagent-orchestration` keeps large MCP results out of the main session. |
 | U29 | Shared script packages for other skills. | The plugins share reference files already. A package system needs a company gateway. |
 | U31 | A loop from a papercut to a case, a fix, and a rerun. | The workflow of the repository is the same loop: an issue, a case that fails at the base, a fix, and a review. |
@@ -76,6 +77,11 @@ No change was made.
 ## Not confirmed
 
 - The analysis has no proof that Claude Code defers the schemas of MCP tools in every version. It saw that only in the tool list of its own session.
-- The analysis has no trace of a real CI wait of `merge-pr`, so the turn cost of the wait is not known.
+- The analysis has no trace of a real CI wait of `merge-pr`, so the turn cost of the wait is not known. (state on 2026-12-24: measured, see below)
 - The savings in the article, for example 46% for one skill and 1.4M against 900 tokens for one query, are claims of the source. The article says that its token counts are estimates.
 - Four figures of the article were not read. Two of them are counts over time, and two show the install CLI of the company. Two animated figures were read only as their first frame.
+
+## Corrections of December 24, 2026
+
+- U27: the page says that only the CI wait of `merge-pr` polls. `process-pr-comments` polled too, with its `loop` flag ([file](https://github.com/Vasar007/vasar-plugins-marketplace/blob/9cb4d5d1/essentials/dev-essentials/skills/process-pr-comments/SKILL.md#L281)). The verdict "no change" stands.
+- Cost of the wait: the session records of Claude Code on one computer now hold 31 loads of `merge-pr`. In 29 of them, the session made at most 2 CI reads in a row, because it waits inside one command. No other client was measured, and the cost of a `loop` cycle is not measured.

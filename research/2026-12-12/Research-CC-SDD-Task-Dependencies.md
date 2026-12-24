@@ -2,7 +2,7 @@
 
 ## Summary
 
-Test one case before a change to implement. A selected phase can rely on an earlier result that the checkout lacks. A task number alone proves no dependency.
+Test one case before a change to implement. A selected phase can rely on an earlier result that the checkout lacks. A task number alone proves no dependency. (state on 2026-12-24: tested, no change).
 
 [Source](#what-the-source-is)
 
@@ -17,6 +17,8 @@ Test one case before a change to implement. A selected phase can rely on an earl
 [Limits](#what-is-not-proven)
 
 [Related](#related)
+
+[Corrections](#corrections-of-december-24-2026)
 
 ## What the source is
 
@@ -52,7 +54,7 @@ Marketplace paths start at `essentials/dev-essentials/`. Here `F` means `skills/
 | Require an observable result per task. See `tasks-generation.md:84–99`. | already there | `spec.md:169–194,230–245`. |
 | Look for shared mutable resources before parallel work. See `tasks-parallel-analysis.md:14,37`. | no change | Combine with the GSD audit case. There is no separate change here. |
 | Read approval state before work. See `impl:33–42`. | no change | Adding a separate approval file duplicates the plan and the mode gates. |
-| Inspect prerequisites of the selection. See `impl:54–70` and Claude Code `impl:73`. | candidate | `commands/implement.md:61–74,103` filters tasks but gives no explicit test for a missing prerequisite outside the selection. |
+| Inspect prerequisites of the selection. See `impl:54–70` and Claude Code `impl:73`. | candidate | `commands/implement.md:61–74,103` filters tasks but gives no explicit test for a missing prerequisite outside the selection. (state on 2026-12-24: closed, no change) |
 | Run prerequisite tasks first. See `impl:70`. | no change | An automatic expansion violates `commands/implement.md:103`. A warning alone can leave a broken phase. |
 | Reread the task list before each step. See `impl:79`. | no change | `commands/implement.md:74,106` updates the plan. No concurrent plan writer justifies an extra read per task. |
 | Demand a fixed response before review. See `impl:101,130`. | no change | The one-file command has no mandatory worker process. |
@@ -78,6 +80,10 @@ The comparison uses the [Claude Code guide](https://code.claude.com/docs/en/skil
 ## What is not proven
 
 The study covers both implementation templates and the Codex planning path. I sampled the install tests. I did not read every translation, deprecated wrapper, host adapter, internal maintenance skill or example. I did not test a client installation or run the approval loop.
+
+## Corrections of December 24, 2026
+
+- The candidate: the page shows it as open. It closed on December 13, 2026, with no change: two read-only runs found the missing prerequisite with no new rule. No run made an edit, and one reply also offered to go on without it. See [[Research-Run-Report]], section Plan audits.
 
 ## Related
 

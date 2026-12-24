@@ -2,14 +2,14 @@
 
 Tool definitions of an MCP server no longer fill the context, because Claude Code and Codex load them on first use.
 A GitHub task still costs more through MCP tools than through the `gh` CLI. The same holds for a Trello read against the REST API.
-The skills will name `gh` first, so that one text works in each client.
+The skills will name `gh` first, so that one text works in each client. (state on 2026-12-24: shipped in 9.0.0)
 
 - [Method](#method) gives the clients, the tasks and the numbers that each run reports.
 - [Cost of the tool definitions](#cost-of-the-tool-definitions) shows what a connected server costs before use.
 - [GitHub](#github) compares `gh`, the GitHub MCP server and a hosted connection on four tasks.
 - [Trello](#trello) compares two MCP servers with one REST call.
 - [Public sources](#public-sources) lists earlier measurements and their dates.
-- [State of the candidates](#state-of-the-candidates) gives the planned changes and the limits of the evidence.
+- [State of the candidates](#state-of-the-candidates) gives the planned changes and the limits of the evidence. (state on 2026-12-24: changes shipped)
 
 ## Method
 
@@ -130,11 +130,11 @@ The [GitHub MCP server](https://github.com/github/github-mcp-server/blob/main/do
 
 ## State of the candidates
 
-Two changes are planned for the skills under `essentials/dev-essentials/`.
+Two changes are planned for the skills under `essentials/dev-essentials/`. (state on 2026-12-24: shipped in 9.0.0 and 9.1.0)
 
 1. The GitHub conventions skill names `gh` first and gives a field recipe for each call: `--json` with `--jq`, `gh api --paginate --jq`, and a count in the shell.
    If `gh` is missing or has no sign-in, a run tries a GitHub MCP server. If that route fails too, it reports the failure.
-2. The other skills name no tool of one client. A Codex session has no `mcp__plugin_github_github__*` tools, so that text works only in Claude Code today.
+2. The other skills name no tool of one client. A Codex session has no `mcp__plugin_github_github__*` tools, so that text works only in Claude Code today. (state on 2026-12-24: changed in 9.1.0)
 
 The REST list of review comments has no thread state. A workflow that needs it reads `isResolved` with `gh api graphql`.
 
@@ -143,3 +143,7 @@ A Trello skill with REST recipes is a candidate only. No test of it ran.
 The evidence has limits. Each cell has one or two runs, one model for each client, and read-only tasks.
 The two clients use different tokenizers, so compare routes inside one client only.
 No run used a cloud session, where `gh` needs its own sign-in.
+
+## Corrections of December 24, 2026
+
+- State of the two changes: the page calls them planned. [Release 9.0.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.0.0) made `gh` the first route, and [release 9.1.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v9.1.0) moved the GitHub steps of the other units to that route.

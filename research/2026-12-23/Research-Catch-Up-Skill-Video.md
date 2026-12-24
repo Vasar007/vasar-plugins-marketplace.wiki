@@ -19,7 +19,7 @@ Line numbers are from commit [`6eaa32b5`](https://github.com/Vasar007/vasar-plug
 | --- | --- | --- |
 | Find out what is still needed before a resume | No change | No skill does this. It starts as a personal workflow note, see [[Research-Skill-Or-Workflow-Note]]. It can become a skill after real use |
 | Close pull requests and force-push with no question | No change | Conflict with the hard stops in `S/work-modes/SKILL.md:40` |
-| Let three models review until each gives 10 of 10 (`council`) | No change | `S/review-loop/SKILL.md:90` has two reviewers, and `:23` limits the cycles |
+| Let three models review until each gives 10 of 10 (`council`) | No change | `S/review-loop/SKILL.md:90` has two reviewers, and `:23` limits the cycles (corrected on 2026-12-24, see below) |
 | Stop a review that makes the change grow | Already there | `S/review-loop/SKILL.md:20` and `:108` |
 | Treat a handoff as context, not as proof (`takeover`) | Already there | `S/engineering-discipline/SKILL.md:55` |
 | Finish a pull request, but never merge it (`full-stop`) | Already there | `S/work-modes/references/finish.md:10` |
@@ -27,3 +27,7 @@ Line numbers are from commit [`6eaa32b5`](https://github.com/Vasar007/vasar-plug
 ## Limits
 
 Theo says that more than half of the old threads go away after `catch-up`, with no count. We read the captions and samples of the frames, and six of the skills. Neither of our two branches ended as "continue", so that path is untested.
+
+## Corrections of December 24, 2026
+
+- `council`: the page says that the reviews run until each model gives 10 of 10. The [skill](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/council/SKILL.md) runs new rounds until each model gives the asked score or is satisfied. The verdict stays "No change".

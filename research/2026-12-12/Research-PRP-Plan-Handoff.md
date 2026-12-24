@@ -2,7 +2,7 @@
 
 ## Summary
 
-Use the missing prerequisite as a control for the selected phase test. The complete PRP workflow also publishes plans and delivers changes. Those actions exceed a local plan request.
+Use the missing prerequisite as a control for the selected phase test (state on 2026-12-24: tested, no change). The complete PRP workflow also publishes plans and delivers changes. Those actions exceed a local plan request.
 
 [Source](#what-the-source-is)
 
@@ -15,6 +15,8 @@ Use the missing prerequisite as a control for the selected phase test. The compl
 [Installation](#installation-and-maintenance)
 
 [Limits](#what-is-not-proven)
+
+[Corrections](#corrections-of-december-24-2026)
 
 [Related](#related)
 
@@ -73,6 +75,10 @@ The comparison uses the [Claude Code guide](https://code.claude.com/docs/en/skil
 ## What is not proven
 
 I examined the current plan and implementation paths, task template, hook and sync script. I sampled adjacent roles. I excluded the old command archive, experiments, historical plans and most agent bodies. I did not run hooks, compare generated files byte for byte or test any network action.
+
+## Corrections of December 24, 2026
+
+- The selected phase test: the page shows it as open. It ran on December 13, 2026. Two read-only runs found the missing prerequisite with no new rule, so it closed with no change. No run made an edit, and one reply also offered to go on without it. See [[Research-Run-Report]], section Plan audits.
 
 ## Related
 

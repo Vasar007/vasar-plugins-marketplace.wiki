@@ -4,7 +4,7 @@ The source is the video ["Fable 5.2 or Opus? When to use each model in Claude Co
 
 ## Summary of the source
 
-Most work starts on Opus at medium effort, the daily driver for complex coding. If the result falls short, raise the effort first, because that is a smaller step than a new model. Ambitious, open-ended work where judgment matters goes to Fable, at twice the price of Opus for each token. Give Fable the goal and the non-negotiables. Well-scoped work goes down to Sonnet, at half the price of Opus. High-volume, cost-sensitive work such as classification goes to Haiku. One job can also run on several models: Fable leads a large migration, and Sonnet subagents do the well-scoped parts. Last, measure each model on your own tasks.
+Most work starts on Opus at medium effort, the daily driver for complex coding. If the result falls short, raise the effort first, because that is a smaller step than a new model. Ambitious, open-ended work where judgment matters goes to Fable, at twice the price of Opus for each token. (corrected on December 24, 2026, see below) Give Fable the goal and the non-negotiables. Well-scoped work goes down to Sonnet, at half the price of Opus. High-volume, cost-sensitive work such as classification goes to Haiku. One job can also run on several models: Fable leads a large migration, and Sonnet subagents do the well-scoped parts. Last, measure each model on your own tasks.
 
 ## What was useful
 
@@ -37,6 +37,12 @@ No candidate, so no change was made.
 
 ## Not confirmed
 
-- The analysis did not confirm that a raise of the effort keeps the prompt cache in Claude Code (FO2). The Fable 5.2 prompting guide says that a new effort value can invalidate the cache, unless the per-message effort feature is used.
-- The analysis did not compare the prices of the video with the pricing page.
+- The analysis did not confirm that a raise of the effort keeps the prompt cache in Claude Code (FO2). The Fable 5.2 prompting guide says that a new effort value can invalidate the cache, unless the per-message effort feature is used. (state on December 24, 2026: settled by the effort docs)
+- The analysis did not compare the prices of the video with the pricing page. (state on December 24, 2026: compared)
 - The frames of the video were not viewed. No verdict depends on the screen.
+
+## Corrections of December 24, 2026
+
+- Price of Fable: the page said twice the price of Opus for each token. Fable costs twice as much for input and output, but a cache read costs 0.20 USD for a million tokens on both models ([prices](https://platform.claude.com/docs/en/about-claude/pricing)).
+- Prices of the video: the same page settles them. Sonnet 5.6 costs 2 and 10 USD for a million input and output tokens, which is half of Opus 5.6.
+- Cache after a raise of the effort: the [effort docs](https://platform.claude.com/docs/en/build-with-claude/effort) settle it. A new top-level effort value can invalidate the cache, and a change for one message keeps it. No verdict depends on it.

@@ -2,7 +2,7 @@
 
 On December 12, 2026 the study compared [Impeccable](https://impeccable.style/) by Paul Bakaus with `create-html-artifact` in `dev-essentials` 7.0.0.
 The read used [commit d5d8b75](https://github.com/pbakaus/impeccable/tree/d5d8b7526ed8818e8715ae446ed60dc3d949c900), skill 4.13.8 and engine 0.1.42.
-The proposed test covers a page after a user action. No installation or eval ran.
+The proposed test covers a page after a user action (state on 2026-12-24: the base passed, no change). No installation or eval ran.
 
 ## What the source is
 
@@ -41,5 +41,11 @@ The field must keep its height and text. The count must show one answer. A reade
 On a narrow screen, open the detail section and trace the effect of an answer. If a label hides the arrow, fail the result.
 
 Compare the current skill, the small change and an isolated Impeccable trial with the same page, tools and model.
-Grade the file and observe the interaction. Record setup effort, missing steps and cost. If the current skill already passes, drop the change.
+Grade the file and observe the interaction. Record setup effort, missing steps and cost. If the current skill already passes, drop the change. (state on 2026-12-24: it passed)
 This source review gives no measured winner.
+
+## Corrections of December 24, 2026
+
+- The form test: the page shows it as open. It ran on December 12 and 13, 2026. All four forms of the matched runs kept the note, its size and the count of answers, so the skill got no step for forms.
+- For illustrated guides, [pull request #485](https://github.com/Vasar007/vasar-plugins-marketplace/pull/485) gave [release 8.2.0](https://github.com/Vasar007/vasar-plugins-marketplace/releases/tag/v8.2.0) tests of the saved page. See [[Research-Run-Report]], section Illustrated guides in the HTML skill.
+- No isolated trial of Impeccable ran.
