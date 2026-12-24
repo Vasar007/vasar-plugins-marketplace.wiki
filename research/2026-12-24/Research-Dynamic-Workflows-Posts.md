@@ -13,16 +13,18 @@ The first article is the primary source. It names three failures of a long run i
 
 One pattern is worth a habit: search until a round finds nothing new. The skill `bug-hunt` searches each area one time by default. We tested a second equal round on the rating code of a C# project. The first hunter found 19 bugs. The second one got that list and reported 4 more, 3 of them of medium severity. We proved one of the 4 in the code.
 
-A blind test then compared two leads on three other libraries of that project. A judge read the code for each finding.
+Two blind tests then compared two leads on other libraries of that project. A judge read the code for each finding.
 
-| Request | Hunters | Different real bugs |
-| --- | ---: | ---: |
-| One pass | 1 | 19 |
-| Passes until nothing new comes up | 6 | 30 |
+| Libraries | Request | Hunters | Different real bugs |
+| --- | --- | ---: | ---: |
+| Input, pipeline and output | One pass | 1 | 19 |
+| Input, pipeline and output | Passes until nothing new comes up | 6 | 30 |
+| Login, HTTP clients and job start | One pass | 1 | 7 |
+| Login, HTTP clients and job start | Two passes | 2 | 11 |
 
-The six passes gave 23, 3, 2, 1, 1 and 0 new real bugs. The judge matched all 19 bugs of the single pass to the longer list. After the third pass, each hunter gave one bug or none, for six hunters in place of one. This was one pair of runs, so it shows a direction and no rate.
+The six passes gave 23, 3, 2, 1, 1 and 0 new real bugs. After the third pass, each hunter gave one bug or none. So two passes are a fair choice for an area with money, secrets or outside services. A part of the gain is chance, because the first passes of the two leads differ too. Two pairs of runs show a direction and no rate.
 
-The skill needs no change for this. We added this sentence to a request: "Search the area again until a pass finds nothing new". The present skill passed 3 of 3 runs. Each run sent a second hunter and stopped after a pass with no new bug. An option for the count of rounds does not exist. The skill then stops and asks, also in 3 of 3 runs.
+The skill needs no change for this. We first added this sentence to a request: "Search the area again until a pass finds nothing new". The present skill passed 3 of 3 runs. Each run sent a second hunter and stopped after a pass with no new bug. An option for the count of rounds does not exist. The skill then stops and asks, also in 3 of 3 runs.
 
 The six patterns are now in the `workflow-authoring` skill of Claude Code. A copy in the plugins adds nothing.
 
