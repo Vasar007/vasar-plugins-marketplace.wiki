@@ -16,6 +16,10 @@
 - **Research**
   - [[Research]]
   - [[Research-Run-Report]]
+  - 2026-12-25
+    - [[Research-Theo-Agent-History-And-Limits]]
+    - [[Research-Open-Knowledge-Format]]
+    - [[Research-Sound-And-Video-For-Agents]]
   - 2026-12-24
     - [[Research-HTML-And-Playground-Posts]]
     - [[Research-Prompt-Tree-Post]]

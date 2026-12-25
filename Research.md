@@ -10,6 +10,14 @@ The pages are in groups. Each group has the start date of its research run as it
 | --- | --- | --- |
 | All runs | Findings, changes and open tests from November through December 24, 2026. | [[Research-Run-Report]] |
 
+## 2026-12-25
+
+| Source | Result | Page |
+| --- | --- | --- |
+| Theo on usage limits and agent history | Keep the history, turn repeated failures into evals, then shorten the text. CI now runs its test modules at the same time. | [[Research-Theo-Agent-History-And-Limits]] |
+| The Open Knowledge Format 0.3 | A tidy folder of Markdown notes is already close to the format. The plugins need no change. | [[Research-Open-Knowledge-Format]] |
+| GPT-Live-1.2 and sound for agents | GPT-6.3 Astra in Codex hears a finished file on a ChatGPT plan. GPT-Live works on live calls only. | [[Research-Sound-And-Video-For-Agents]] |
+
 ## 2026-12-24
 
 | Source | Result | Page |
