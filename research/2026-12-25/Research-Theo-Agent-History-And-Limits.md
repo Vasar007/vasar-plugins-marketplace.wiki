@@ -36,7 +36,7 @@ One change came directly out of it: a faster CI for this repository, in [#549](h
 | Claim no success without a proof | Already there | `S/engineering-discipline/SKILL.md:55` |
 | Take eval cases from repeated failures in the history | Done once | A study of our history gave two cases that fail in the same way as real runs. One sentence in two skills repairs them, in [#553](https://github.com/Vasar007/vasar-plugins-marketplace/pull/553). The rules of the repository stay as they are |
 | Run each eval in Claude Code | No change | `AGENTS.md:45` allows one client for behavior that both clients share |
-| Try low and medium effort on old tasks | No change yet | We compared `medium`, `high` and `xhigh` for reviews of two scripts only, and kept the levels. We did not test `low` |
+| Try low and medium effort on old tasks | No change yet | We compared `medium`, `high` and `xhigh` for reviews of two scripts only, and kept the levels. On ten short synthetic tasks we compared `low`, `medium` and `high`. `medium` had no miss on either model. Long and vague tasks are not measured |
 | Audit a whole repository for useless code | No change | The skills judge new code. One prompt starts such an audit, see also [[Research-Code-Slop-Scanners]] |
 | Delete tests that never caught a fault | No change | A useful test can wait years for its fault. Ask for a proof before you delete it |
 | Search the history for slow tools and for a lack of CPU or memory | No change | One prompt does it |
