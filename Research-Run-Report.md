@@ -18,6 +18,8 @@ The [proof study of December 14](#algorithm-proofs-on-2026-12-14) tests the guar
 
 The [run of December 21, 2026](#run-of-2026-12-21) shortens the skills for the newest models and moves fixed rules into scripts.
 
+The [run of December 25, 2026](#run-of-2026-12-25) reads three sources, takes eval cases from the agent history and shortens the most used skill.
+
 The [run of December 24, 2026](#run-of-2026-12-24) reads twelve sources and makes pages from old templates fit a phone. The [second look](#second-look-of-2026-12-24) of the same day tests all earlier studies.
 
 The November run had two parts. The first part analyzed three texts and made three changes. It ran on a machine with no sandbox, so two of its changes waited as draft pull requests. The second part ran the missing evals, merged the two drafts, and analyzed the eight other sources.
@@ -1108,3 +1110,45 @@ No decision on a candidate was wrong in this check. Each corrected or outdated p
 ### Eval spend of the second look
 
 180 runs for 45.86 USD at list prices, all for pull request 546. The probes of the regular expression engine made no model call. The runs in Codex used the subscription.
+
+## Run of 2026-12-25
+
+Two agents read three sources: a video on usage limits and agent history, the Open Knowledge Format 0.3, and GPT-Live-1.2. [[Research]] lists the three pages. Two more agents looked for repeated failures in the agent history of the maintainer, and shortened agent text. The report names counts only, because the history is private.
+
+### Changes of the December 25 run
+
+| Change | Proof | Where |
+| --- | --- | --- |
+| CI runs its test modules at the same time | The Windows job went from 602 to 311 seconds, and the Linux job from 443 to 293. No test is lost | [Pull request 549](https://github.com/Vasar007/vasar-plugins-marketplace/pull/549), release 9.6.5 |
+| The linter test works with SimpleEnglish 3.0.3 | The test failed on each branch before, and it passes after | [Pull request 551](https://github.com/Vasar007/vasar-plugins-marketplace/pull/551), release 9.6.5 |
+| If Windows still holds the folder of a stopped process, the cleanup of `bug-hunt` tries again | Three new tests. Nobody reproduced the real fault, so its cause is only probable | [Pull request 556](https://github.com/Vasar007/vasar-plugins-marketplace/pull/556), release 9.6.5 |
+| `subagent-orchestration` and `dotnet-conventions` name `engineering-discipline` for each code change | On GPT-6.3 Astra, the skill started before the first edit in 1 of 10 runs before and in 10 of 10 after. Opus 5.6 passed on both sides | [Pull request 553](https://github.com/Vasar007/vasar-plugins-marketplace/pull/553), release 9.6.6 |
+| `write-markdown` is about 60 percent shorter | Two new cases pass in all runs on both models, with the old and the new text | [Pull request 554](https://github.com/Vasar007/vasar-plugins-marketplace/pull/554), release 9.6.7 |
+
+### Closed candidates of the December 25 run
+
+- Three more cases from the history passed on both models with the present text. So they are gone: a second run of a slow test suite, a report that hides a lost feature, and idle time during a long job.
+- Shorter descriptions of the skills. The list of skills already fills its fixed budget at the start of a session. A shorter description only makes room for another one.
+
+### What the December 25 run taught
+
+- Prove that a case from the history fails before you change a text. Three of five cases did not.
+- Codex shows the model only the names of the skills. If a skill has to start, name it in a text that the agent reads.
+- A parallel test run finds old races. Two tests of this repository depended on a quiet machine.
+- A small case can hide a real failure. Opus passed the cases of `engineering-discipline`, but in real sessions it seldom loaded the skill first.
+
+### Open points of the December 25 run
+
+- On Opus, no case shows the missed start of `engineering-discipline`.
+- On ten short tasks, `medium` effort had no miss on either model. Long and vague tasks are not measured.
+
+### Eval spend of the December 25 run
+
+| Part | USD, list prices |
+| --- | ---: |
+| Cases from the history, both models | about 93 |
+| Effort levels on ten short tasks, both models | about 46 |
+| Last comparison of `write-markdown`, 24 runs on both models | 3.42 |
+| `style-compare` with the old and the new copy of SimpleEnglish, on Opus | 13.37 |
+
+The sum is about 156 USD. It does not include the work of the agents that read, wrote and reviewed. The prices for GPT-6.3 Astra come from pages of third parties.
